@@ -30,22 +30,22 @@ def crop_at(img, W, H, fx, fy, zoom):
     y = min(max(fy * ih - ch / 2, 0), ih - ch)
     return img.resize((W, H), Image.LANCZOS, box=(x, y, x + cw, y + ch))
 
-def render(W, H, name, end_logo):
+def render(W, H, name, end_logo, web=False):
     random.seed(7)
     imgs = [(grade(Image.open(os.path.join(SRC, f))), fx, fy) for f, fx, fy in SHOTS]
     # ritmo: cortes de 5-9 fotogramas, con un "respiro" más largo cada vuelta
     cuts = []
     for loop in range(5):
         for i in range(len(imgs)):
-            dur = random.choice([5, 6, 7, 8]) if i < len(imgs) - 1 else 12
+            dur = random.choice([5, 6, 7, 8]) if i < len(imgs) - 1 else (8 if web else 12)
             zoom = 1.0
             jx, jy = 0.0, 0.0
             cuts.append((i, dur, zoom, jx, jy))
     ff = subprocess.Popen([
         "ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24",
         "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
-        "-vf", "noise=alls=4:allf=t,format=yuv420p",
-        "-c:v", "libx264", "-preset", "slow", "-crf", "24", "-movflags", "+faststart",
+        "-vf", "format=yuv420p" if web else "noise=alls=4:allf=t,format=yuv420p",
+        "-c:v", "libx264", "-preset", "slow", "-crf", "29" if web else "24", "-movflags", "+faststart",
         "-an", os.path.join(OUT, name)], stdin=subprocess.PIPE)
     cache = {}
     for (i, dur, zoom, jx, jy) in cuts:
@@ -68,3 +68,6 @@ def render(W, H, name, end_logo):
 os.makedirs(OUT, exist_ok=True)
 render(1920, 1080, "silverstudios_rapido_16x9.mp4", end_logo=False)
 render(1080, 1920, "silverstudios_rapido_9x16.mp4", end_logo=True)
+# portada de la tienda: bucle continuo, sin tarjeta final ni grano (pesa menos y carga rápido)
+render(1920, 1080, "portada_web_ordenador.mp4", end_logo=False, web=True)
+render(1080, 1920, "portada_web_movil.mp4", end_logo=False, web=True)
