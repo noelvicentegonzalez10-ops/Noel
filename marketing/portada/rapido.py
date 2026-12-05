@@ -38,8 +38,8 @@ def render(W, H, name, end_logo):
     for loop in range(5):
         for i in range(len(imgs)):
             dur = random.choice([5, 6, 7, 8]) if i < len(imgs) - 1 else 12
-            zoom = random.choice([1.0, 1.15, 1.35, 1.6])
-            jx, jy = random.uniform(-0.12, 0.12), random.uniform(-0.12, 0.12)
+            zoom = 1.0
+            jx, jy = 0.0, 0.0
             cuts.append((i, dur, zoom, jx, jy))
     ff = subprocess.Popen([
         "ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24",
@@ -51,7 +51,7 @@ def render(W, H, name, end_logo):
     for (i, dur, zoom, jx, jy) in cuts:
         img, fx, fy = imgs[i]
         for k in range(dur):
-            z = zoom * (1 + 0.006 * k)  # empuje mínimo dentro de cada corte
+            z = zoom  # sin zoom
             key = (i, round(z, 3), jx, jy)
             frame = crop_at(img, W, H, fx + jx, fy + jy, z)
             ff.stdin.write(frame.tobytes())
