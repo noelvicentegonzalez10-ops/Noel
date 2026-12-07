@@ -1,0 +1,40 @@
+{
+  "tienda_origen": "lesilver-store.myshopify.com",
+  "productos": [
+    {
+      "title": "LESILVER PANTS",
+      "handle": "lesilver-pants",
+      "status": "ACTIVE",
+      "vendor": "LE SILVER — STUDIOS",
+      "productType": "Pants",
+      "tags": ["essentials", "pants", "shorts", "washed black"],
+      "seo": {
+        "title": "LESILVER PANTS — Washed Black | LE SILVER — STUDIOS",
+        "description": "Short de corte amplio con lavado vintage en negro desgastado, cordón en contraste, costuras expuestas y monograma SS. Spanish luxury athletic essentials."
+      },
+      "descriptionHtml": "<p><strong>LESILVER PANTS — Washed Black.</strong></p><p>El básico que no se quita en todo el verano. Tejido tipo sudadera con lavado vintage que le da ese negro desgastado, como si llevara años contigo desde el primer día.</p><p>Corte amplio que cae por debajo de la rodilla, cintura elástica con cordón blanco en contraste y costuras expuestas en diagonal que dibujan la pierna. El monograma <strong>SS</strong> en la pernera firma la prenda sin necesidad de decir nada más.</p><ul>\n<li>Lavado vintage, negro desgastado</li>\n<li>Fit amplio y relajado</li>\n<li>Cintura elástica con cordón en contraste</li>\n<li>Bolsillos laterales</li>\n<li>Costuras expuestas en diagonal</li>\n<li>Monograma SS en la pernera</li>\n</ul><p><em>Spanish luxury. Le Silver athletic essentials.</em></p>",
+      "option": "Talla",
+      "variants": [
+        {"talla": "S", "price": "35.64", "stock": 0},
+        {"talla": "M", "price": "35.64", "stock": 0},
+        {"talla": "L", "price": "35.64", "stock": 2},
+        {"talla": "XL", "price": "35.64", "stock": 7}
+      ],
+      "inventoryPolicy": "DENY",
+      "media": [
+        {"file": "imagenes/193ecb16-7be7-4d75-9631-ee6a1d4beeba.jpg", "alt": "LESILVER PANTS washed black, vista frontal con cordón blanco y monograma SS"},
+        {"file": "imagenes/538904d7-0b68-41ef-8b3a-592d1f541d5a.jpg", "alt": "LESILVER PANTS washed black, vista trasera con costuras expuestas"},
+        {"file": "imagenes/IMG_2757.jpg", "alt": "Dos LESILVER PANTS en negro desgastado sobre el suelo"},
+        {"file": "imagenes/IMG_2759.jpg", "alt": "LESILVER PANTS puestos, junto a una bicicleta en la calle"},
+        {"file": "imagenes/IMG_2758.jpg", "alt": "LESILVER PANTS puestos, sentado en unas escaleras junto al paseo"}
+      ]
+    }
+  ],
+  "menus": {
+    "main-menu": [["Inicio", "/"], ["Catálogo", "/collections/all"], ["Contacto", "/pages/contact"]],
+    "footer": [["Buscar", "/search"]]
+  },
+  "paginas": [{"title": "Contacto", "handle": "contact"}],
+  "tema": "Dwell (Theme Store 3623), con cambios: logo SVG, portada, barra de anuncios, ficha de producto, pie",
+  "videos_portada": ["../marketing/portada/portada_web_movil.mp4", "../marketing/portada/portada_web_ordenador.mp4"]
+}
