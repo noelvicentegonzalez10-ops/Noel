@@ -1,5 +1,5 @@
 """Vídeo vertical para TikTok / Reels de LESILVER PANTS: cortes rápidos, sin zoom, con textos.
-Uso: python3 tiktok.py <salida.mp4>
+Uso: python3 tiktok.py <salida.mp4> [9x16|4x5]
 """
 import subprocess, sys, os, random
 from PIL import Image, ImageOps, ImageEnhance, ImageDraw, ImageFont
@@ -8,7 +8,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 FOT = os.path.join(HERE, "fotos")
 TB = os.path.join(HERE, "..", "..", "tienda_backup", "imagenes")
 OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, "tiktok_lesilver_pants.mp4")
-W, H, FPS = 1080, 1920, 30
+FPS = 30
+# 2º argumento opcional: "9x16" (TikTok / Reels, por defecto) o "4x5" (feed de Instagram)
+W, H = (1080, 1350) if len(sys.argv) > 2 and sys.argv[2] == "4x5" else (1080, 1920)
 BOLD = "/usr/share/fonts/opentype/inter/Inter-ExtraBold.otf"
 MED = "/usr/share/fonts/opentype/inter/Inter-Medium.otf"
 
@@ -71,7 +73,7 @@ def caption(frame, lines, y_frac=0.70, font=f_big):
 def mark(frame, dark=False):
     d = ImageDraw.Draw(frame)
     c = (20, 20, 20) if dark else (240, 240, 240)
-    d.text((W // 2, 150), "LE SILVER — STUDIOS®", font=f_small, fill=c, anchor="mm")
+    d.text((W // 2, int(H * 0.078)), "LE SILVER — STUDIOS®", font=f_small, fill=c, anchor="mm")
     return frame
 
 # (imagen, fotogramas, texto, fuente)
