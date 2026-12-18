@@ -2,7 +2,7 @@
 Fondo hueso, tinta negra, tipografía mono, fotos en una ventana que cambia de forma,
 y el producto anotado como un plano técnico (las líneas se invierten sobre la prenda).
 
-Uso: python3 minimal.py <salida.mp4> [9x16|4x5]
+Uso: python3 minimal.py <salida.mp4> [9x16|4x5] [largo]
 """
 import subprocess, sys, os, random
 from PIL import Image, ImageOps, ImageEnhance, ImageDraw, ImageFont, ImageChops
@@ -13,6 +13,8 @@ TB = os.path.join(HERE, "..", "..", "tienda_backup", "imagenes")
 OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, "minimal_archivo001_9x16.mp4")
 W, H = (1080, 1350) if len(sys.argv) > 2 and sys.argv[2] == "4x5" else (1080, 1920)
 FPS = 30
+LARGO = "largo" in sys.argv[3:]
+SLOW = 1.5 if LARGO else 1.0  # en la versión larga todo respira más
 PAPER = (242, 242, 240)
 INK = (12, 12, 12)
 MONO = "/usr/share/fonts/truetype/jetbrains-mono/JetBrainsMono-Medium.ttf"
@@ -141,20 +143,56 @@ for i in range(n_cuts):
     d.text(((W + w) // 2, yb), f"{w}×{h}", font=f_xs, fill=INK, anchor="ra")
     hold(fr, random.choice([4, 5, 5, 6]))
 
+# 2b. (solo versión larga) lookbook: cada look se queda un momento en una ventana grande
+if LARGO:
+    pants_looks = [0, 1, 3, 4, 5, 6]  # índices de "looks" donde se ve el pantalón
+    for j, li in enumerate(pants_looks):
+        img, fx, fy = looks[li]
+        w, h = int(W * 0.80), int(H * 0.50)
+        cap = f"LOOK {j + 1:02d} / {len(pants_looks):02d}"
+        for c in range(0, len(cap) + 1, 2):
+            fr = chrome(blank(), "LOOKBOOK")
+            fr.paste(cover_to(img, w, h, fx, fy), ((W - w) // 2, int(H * 0.44) - h // 2))
+            d = ImageDraw.Draw(fr)
+            d.text(((W - w) // 2, int(H * 0.44) + h // 2 + 22), cap[:c], font=f_s, fill=INK)
+            hold(fr, 1)
+        hold(fr, 26)
+
 # 3. plano técnico delantero: los marcadores aparecen uno a uno
 legend_y = fr_rect[1] + fr_rect[3] + int(H * 0.05)
 base = chrome(front.copy(), "FIG. A — DELANTERO", "LESILVER PANTS")
 hold(base, 10)
 for s in range(1, len(FRONT_PTS) + 1):
-    hold(annotate(base, fr_rect, FRONT_PTS, s, 1, legend_y), 16)
-hold(annotate(base, fr_rect, FRONT_PTS, len(FRONT_PTS), 1, legend_y), 18)
+    hold(annotate(base, fr_rect, FRONT_PTS, s, 1, legend_y), int(16 * SLOW))
+hold(annotate(base, fr_rect, FRONT_PTS, len(FRONT_PTS), 1, legend_y), int(18 * SLOW))
 
 # 4. trasero
 base = chrome(back.copy(), "FIG. B — TRASERO", "LESILVER PANTS")
 hold(base, 6)
 for s in range(1, len(BACK_PTS) + 1):
-    hold(annotate(base, bk_rect, BACK_PTS, s, 5, legend_y), 16)
-hold(annotate(base, bk_rect, BACK_PTS, len(BACK_PTS), 5, legend_y), 14)
+    hold(annotate(base, bk_rect, BACK_PTS, s, 5, legend_y), int(16 * SLOW))
+hold(annotate(base, bk_rect, BACK_PTS, len(BACK_PTS), 5, legend_y), int(14 * SLOW))
+
+# 4b. (solo versión larga) detalles: recortes fijos de la prenda, sin zoom animado
+if LARGO:
+    src = ImageEnhance.Contrast(ImageOps.exif_transpose(Image.open(T("193ecb16-7be7-4d75-9631-ee6a1d4beeba.jpg"))).convert("L")).enhance(1.05).convert("RGB")
+    bb = ImageOps.invert(src.convert("L")).point(lambda v: 255 if v > 18 else 0).getbbox()
+    src = src.crop(bb)
+    for n, ((fx, fy), label) in enumerate(FRONT_PTS, 1):
+        side = int(src.width * 0.26)
+        cx, cy = int(fx * src.width), int(fy * src.height)
+        x = min(max(cx - side // 2, 0), src.width - side)
+        y = min(max(cy - side // 2, 0), src.height - side)
+        ws = int(W * 0.70)
+        crop = src.resize((ws, ws), Image.LANCZOS, box=(x, y, x + side, y + side))
+        fr = chrome(blank(), f"DETALLE {n:02d}", "LESILVER PANTS")
+        px, py = (W - ws) // 2, int(H * 0.43) - ws // 2
+        region = fr.crop((px, py, px + ws, py + ws))
+        fr.paste(ImageChops.multiply(region, crop), (px, py))
+        d = ImageDraw.Draw(fr)
+        d.rectangle((px, py, px + ws, py + ws), outline=INK, width=2)
+        d.text((px, py + ws + 24), f"{n:02d} — {label}", font=f_s, fill=INK)
+        hold(fr, 36)
 
 # 5. ficha: las líneas se teclean
 spec = [("COLOR", "WASHED BLACK"), ("FIT", "AMPLIO"), ("TALLAS", "S / M / L / XL"),
@@ -176,9 +214,10 @@ def spec_frame(chars):
         y += 64
     return fr
 total = sum(len(f"{k} " + "." * (14 - len(k)) + f" {v}") for k, v in spec)
-for c in range(0, total + 1, 4):
+step = 2 if LARGO else 4
+for c in range(0, total + 1, step):
     hold(spec_frame(c), 1)
-hold(spec_frame(total), 30)
+hold(spec_frame(total), int(30 * SLOW))
 
 # 6. cierre: logo negro sobre papel
 logo = Image.open(os.path.join(HERE, "logo_lesilver_negro.png")).convert("RGBA")
@@ -190,7 +229,7 @@ d = ImageDraw.Draw(end)
 d.line((M, H // 2 + 40, W - M, H // 2 + 40), fill=INK, width=2)
 d.text((M, H // 2 + 64), "LINK EN LA BIO", font=f_s, fill=INK)
 d.text((W - M, H // 2 + 64), "001", font=f_s, fill=INK, anchor="ra")
-hold(end, 54)
+hold(end, int(54 * SLOW))
 
 ff = subprocess.Popen([
     "ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24",
