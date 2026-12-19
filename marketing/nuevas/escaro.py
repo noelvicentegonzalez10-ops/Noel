@@ -64,7 +64,7 @@ def calc_card(fr, value):
     d.text((x0 + 30, y0 + 26), "SILVERSTUDIOS PANTS", font=ImageFont.truetype(F_M, 20), fill=(150, 150, 150))
     return fr
 
-GASTOS = ["Diseños", "Muestras", "Producción", "Fotos", "Web (cada mes)", "Autónomos", "Envíos"]
+GASTOS = ["Diseños", "Muestras", "Producción", "Fotos", "Web (cada mes)", "Envíos"]
 def gastos_card(fr, done):
     d = ImageDraw.Draw(fr)
     w = 380
@@ -114,11 +114,15 @@ seg(6, ["hay que pagar", "todo esto."], 1.3, done=0)
 
 # 2. la lista de gastos se va marcando
 items = [(4, ["Los diseños."]), (5, ["Las muestras."]), (7, ["La producción."]), (8, ["Las fotos."]),
-         (10, ["La web,", "cada mes."]), (2, ["La cuota", "de autónomos."]), (1, ["Los envíos."])]
+         (10, ["La web,", "cada mes."]), (1, ["Los envíos."])]
 for i, (p, lines) in enumerate(items, 1):
     seg(p, lines, 1.1, done=i)
 
 seg(3, ["Y todo lo", "que nadie ve."], 1.6, done=len(GASTOS))
+# calidad: fabricado en Portugal
+seg(2, ["Y además,", "viene de Portugal."], 1.6)
+seg(5, ["Fabricado con", "la mejor calidad."], 1.6)
+seg(8, ["Para que te dure", "años, no meses."], 1.6)
 seg(6, ["Por eso hacemos", "pocas unidades."], 1.6)
 seg(9, ["Y cada una cuenta."], 1.4)
 
@@ -130,7 +134,8 @@ end = Image.new("RGB", (W, H), (8, 8, 8))
 end.paste(logo, ((W - lw) // 2, H // 2 - logo.height - 30), logo)
 d = ImageDraw.Draw(end)
 d.text((W // 2, H // 2 + 40), "SILVERSTUDIOS PANTS — 49,83 €", font=ImageFont.truetype(F_B, 44), fill=(255, 255, 255), anchor="ma")
-d.text((W // 2, H // 2 + 110), "LESILVERSTUDIOS.COM", font=f_small, fill=(160, 160, 160), anchor="ma")
+d.text((W // 2, H // 2 + 110), "MADE IN PORTUGAL", font=f_small, fill=(200, 200, 200), anchor="ma")
+d.text((W // 2, H // 2 + 160), "LESILVERSTUDIOS.COM", font=f_small, fill=(160, 160, 160), anchor="ma")
 hold(end, 66)
 
 ff = subprocess.Popen([
