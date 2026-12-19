@@ -1,7 +1,7 @@
 """Vídeo "¿ES CARO?": formato de subtítulos tipo TikTok sobre las fotos del SILVERSTUDIOS PANTS,
 con una calculadora que sube hasta el precio y una lista de gastos que se va marcando.
 
-Uso: python3 escaro.py <salida.mp4>
+Uso: python3 escaro.py <salida.mp4> [voz_piper.onnx]
 """
 import subprocess, sys, os
 from PIL import Image, ImageOps, ImageDraw, ImageFont, ImageFilter
@@ -97,7 +97,50 @@ def seg(n_photo, lines, secs, calc=None, done=None):
     subtitle(fr, lines)
     hold(fr, int(secs * FPS))
 
+# ---------- voz (opcional): Piper, gratuito y local ----------
+# python3 escaro.py <salida.mp4> <voz.onnx>   -> con voz; sin el 2º argumento sale sin sonido
+VOICE = sys.argv[2] if len(sys.argv) > 2 else None
+import wave, tempfile
+TMP = tempfile.mkdtemp()
+def speak(text):
+    """Genera la frase con Piper y devuelve (ruta_wav, segundos)."""
+    path = os.path.join(TMP, f"v{len(os.listdir(TMP)):02d}.wav")
+    subprocess.run([sys.executable, "-m", "piper", "-m", VOICE, "-f", path,
+                    "--length-scale", "0.92", "--sentence-silence", "0.1"],
+                   input=text.encode("utf-8"), check=True, capture_output=True)
+    with wave.open(path) as w:
+        return path, w.getnframes() / w.getframerate()
+
+clips = []      # (ruta_wav, segundo en que empieza)
+clock = [0.0]   # tiempo acumulado del vídeo
+def add_frames(img, n):
+    hold(img, n)
+    clock[0] += n / FPS
+
+def group(speech, visuals, min_secs):
+    """visuals: lista de (foto, líneas, kwargs, peso). La duración la marca la voz si la hay."""
+    total = min_secs
+    if VOICE:
+        path, dur = speak(speech)
+        clips.append((path, clock[0] + 0.05))
+        total = max(min_secs, dur + 0.30)
+    wsum = sum(v[3] for v in visuals)
+    for ph, lines, kw, wgt in visuals:
+        fr = photo(ph).copy()
+        if kw.get("calc") is not None:
+            calc_card(fr, kw["calc"])
+        if kw.get("done") is not None:
+            gastos_card(fr, kw["done"])
+        subtitle(fr, lines)
+        add_frames(fr, max(1, round(total * wgt / wsum * FPS)))
+
 # 1. gancho: la calculadora sube hasta el precio
+hook = "¿Un pantalón de cuarenta y nueve euros con ochenta y tres es caro?"
+hook_secs = 31 / FPS + 1.2
+if VOICE:
+    hp, hd = speak(hook)
+    clips.append((hp, 0.05))
+    hook_secs = max(hook_secs, hd + 0.35)
 steps = 30
 for k in range(steps + 1):
     t = k / steps
@@ -105,26 +148,29 @@ for k in range(steps + 1):
     fr = photo(3).copy()
     calc_card(fr, v)
     subtitle(fr, ["¿Un pantalón de", "49,83 € es caro?"])
-    hold(fr, 1)
-seg(3, ["¿Un pantalón de", "49,83 € es caro?"], 1.2, calc=PRICE)
-seg(1, ["La gente se piensa"], 1.2, calc=PRICE)
-seg(2, ["que todo es beneficio."], 1.4, calc=PRICE)
-seg(9, ["Pero antes de ver", "un solo euro…"], 1.6)
-seg(6, ["hay que pagar", "todo esto."], 1.3, done=0)
+    add_frames(fr, 1)
+fr = photo(3).copy(); calc_card(fr, PRICE); subtitle(fr, ["¿Un pantalón de", "49,83 € es caro?"])
+add_frames(fr, max(1, round((hook_secs - 31 / FPS) * FPS)))
+
+group("La gente se piensa que todo es beneficio.",
+      [(1, ["La gente se piensa"], {"calc": PRICE}, 1), (2, ["que todo es beneficio."], {"calc": PRICE}, 1.2)], 2.6)
+group("Pero antes de ver un solo euro, hay que pagar todo esto.",
+      [(9, ["Pero antes de ver", "un solo euro…"], {}, 1.2), (6, ["hay que pagar", "todo esto."], {"done": 0}, 1)], 2.9)
 
 # 2. la lista de gastos se va marcando
-items = [(4, ["Los diseños."]), (5, ["Las muestras."]), (7, ["La producción."]), (8, ["Las fotos."]),
-         (10, ["La web,", "cada mes."]), (1, ["Los envíos."])]
-for i, (p, lines) in enumerate(items, 1):
-    seg(p, lines, 1.1, done=i)
+items = [(4, "Los diseños.", ["Los diseños."]), (5, "Las muestras.", ["Las muestras."]),
+         (7, "La producción.", ["La producción."]), (8, "Las fotos.", ["Las fotos."]),
+         (10, "La web, cada mes.", ["La web,", "cada mes."]), (1, "Los envíos.", ["Los envíos."])]
+for i, (p, spoken, lines) in enumerate(items, 1):
+    group(spoken, [(p, lines, {"done": i}, 1)], 1.1)
 
-seg(3, ["Y todo lo", "que nadie ve."], 1.6, done=len(GASTOS))
+group("Y todo lo que nadie ve.", [(3, ["Y todo lo", "que nadie ve."], {"done": len(GASTOS)}, 1)], 1.6)
 # calidad: fabricado en Portugal
-seg(2, ["Y además,", "viene de Portugal."], 1.6)
-seg(5, ["Fabricado con", "la mejor calidad."], 1.6)
-seg(8, ["Para que te dure", "años, no meses."], 1.6)
-seg(6, ["Por eso hacemos", "pocas unidades."], 1.6)
-seg(9, ["Y cada una cuenta."], 1.4)
+group("Y además, viene de Portugal.", [(2, ["Y además,", "viene de Portugal."], {}, 1)], 1.6)
+group("Fabricado con la mejor calidad.", [(5, ["Fabricado con", "la mejor calidad."], {}, 1)], 1.6)
+group("Para que te dure años, no meses.", [(8, ["Para que te dure", "años, no meses."], {}, 1)], 1.6)
+group("Por eso hacemos pocas unidades.", [(6, ["Por eso hacemos", "pocas unidades."], {}, 1)], 1.6)
+group("Y cada una cuenta.", [(9, ["Y cada una cuenta."], {}, 1)], 1.4)
 
 # 3. cierre
 logo = Image.open(os.path.join(ROOT, "marketing/portada/logo_lesilver_blanco.png")).convert("RGBA")
@@ -136,14 +182,38 @@ d = ImageDraw.Draw(end)
 d.text((W // 2, H // 2 + 40), "SILVERSTUDIOS PANTS — 49,83 €", font=ImageFont.truetype(F_B, 44), fill=(255, 255, 255), anchor="ma")
 d.text((W // 2, H // 2 + 110), "MADE IN PORTUGAL", font=f_small, fill=(200, 200, 200), anchor="ma")
 d.text((W // 2, H // 2 + 160), "LESILVERSTUDIOS.COM", font=f_small, fill=(160, 160, 160), anchor="ma")
-hold(end, 66)
+end_secs = 2.2
+if VOICE:
+    ep, ed = speak("Le Sílver Stúdios. Link en la bio.")
+    clips.append((ep, clock[0] + 0.2))
+    end_secs = max(end_secs, ed + 0.8)
+add_frames(end, round(end_secs * FPS))
 
-ff = subprocess.Popen([
-    "ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24",
-    "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
-    "-vf", "format=yuv420p",
-    "-c:v", "libx264", "-preset", "slow", "-crf", "20", "-movflags", "+faststart",
-    "-an", OUT], stdin=subprocess.PIPE)
+# pista de audio: cada frase en su momento
+AUDIO = None
+if VOICE:
+    with wave.open(clips[0][0]) as w0:
+        rate, sw, ch = w0.getframerate(), w0.getsampwidth(), w0.getnchannels()
+    buf = bytearray(int(clock[0] * rate) * sw * ch)
+    for path, start in clips:
+        with wave.open(path) as w:
+            data = w.readframes(w.getnframes())
+        off = int(start * rate) * sw * ch
+        end_ = min(len(buf), off + len(data))
+        buf[off:end_] = data[: end_ - off]
+    AUDIO = os.path.join(TMP, "voz.wav")
+    with wave.open(AUDIO, "wb") as w:
+        w.setnchannels(ch); w.setsampwidth(sw); w.setframerate(rate); w.writeframes(bytes(buf))
+
+cmd = ["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24",
+       "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-"]
+if AUDIO:
+    cmd += ["-i", AUDIO, "-c:a", "aac", "-b:a", "160k", "-af", "highpass=f=70,loudnorm=I=-14:TP=-1.5"]
+else:
+    cmd += ["-an"]
+cmd += ["-vf", "format=yuv420p", "-c:v", "libx264", "-preset", "slow", "-crf", "20",
+        "-movflags", "+faststart", "-shortest", OUT]
+ff = subprocess.Popen(cmd, stdin=subprocess.PIPE)
 for img, n in frames:
     b = img.tobytes()
     for _ in range(n):
