@@ -1,0 +1,29 @@
+<!doctype html><meta charset="utf8"><style>@font-face{font-family:Lilita;src:url(lilita.woff2)}</style><canvas id="c" width="1080" height="1920"></canvas>
+<script src="personajes.js"></script>
+<script>
+const COL = { paco: '#ffd23f', manolo: '#7ff0c0', lavadora: '#ff9b85', humano: '#ffffff' };
+let T; g = document.getElementById('c').getContext('2d');
+function trozos(f) {                       // subtítulos en grupos cortos, según longitud del texto
+  const w = f.texto.split(' '), out = []; let l = [];
+  for (const p of w) { if (l.length && (l.join(' ').length + p.length > 15 || /[.!?]$/.test(l[l.length - 1]))) { out.push(l); l = []; } l.push(p); } if (l.length) out.push(l);
+  const n = f.texto.length + w.length; let c = 0;
+  return out.map(ws => { const i = c; const pal = ws.map(p => { const q = c; c += p.length + 2; return { p, t: f.ini + (f.fin - f.ini) * q / n }; }); return { pal, ini: f.ini + (f.fin - f.ini) * i / n, fin: f.ini + (f.fin - f.ini) * c / n }; });
+}
+function subt(t) {
+  const f = T.frases.find(f => t >= f.ini - .03 && t < f.fin + .15); if (!f) return;
+  const tr = trozos(f), k = tr.find(q => t < q.fin) || tr[tr.length - 1];
+  const s = .9 + .1 * back((t - k.ini) / .14); g.save(); g.font = '88px Lilita'; g.textAlign = 'left'; g.textBaseline = 'alphabetic';
+  const ws = k.pal.map(p => p.p.toUpperCase()), an = g.measureText(ws.join(' ')).width, z = Math.min(1, 900 / an) * s;
+  g.translate(540, T.subY || 300); g.scale(z, z); let x = -an / 2; g.lineJoin = 'round';
+  g.lineWidth = 28; g.strokeStyle = INK; g.strokeText(ws.join(' '), x, 6);
+  k.pal.forEach((p, i) => { g.fillStyle = t >= p.t - .03 ? COL[f.quien] : '#cfcbe0'; g.fillText(ws[i], x, 0); x += g.measureText(ws[i] + ' ').width; }); g.restore();
+}
+function cuadro(t) {
+  const e = T.escenas.find(e => t < e.fin) || T.escenas[T.escenas.length - 1], fr = T.frases.filter(f => f.escena === e.id);
+  const de = (q, i) => fr.filter(f => f.quien === q)[i];
+  const a = { t, e, ini: (q, i) => de(q, i).ini, fin: (q, i) => de(q, i).fin,
+    boca: q => { const f = fr.find(f => f.quien === q && t >= f.ini && t < f.fin); if (!f) return 0; const k = (t - f.ini) * 30, i = Math.floor(k), v = lerp(f.env[i] || 0, f.env[i + 1] || 0, k - i); return v < .12 ? 0 : v; } };
+  g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, 1080, 1920); g.save(); ESCENAS[e.id](t - e.ini, e.fin - e.ini, a); g.restore(); subt(t);
+  return g.canvas.toDataURL('image/jpeg', .95);
+}
+</script>

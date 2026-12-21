@@ -1,0 +1,28 @@
+{
+  "titulo": "La verdad sobre los calcetines perdidos",
+  "voces": {
+    "paco":     {"eleven": "IKne3meq5aSn9XLyUdCD", "estabilidad": 0.3, "tono": 4,  "ritmo": 1.0},
+    "lavadora": {"eleven": "nPczCjzI2devNBz1zQrb", "estabilidad": 0.45, "tono": -4, "ritmo": 1.0},
+    "manolo":   {"eleven": "N2lVS1w4EtoT3dr4eOWO", "estabilidad": 0.4, "tono": 2,  "ritmo": 1.1},
+    "humano":   {"eleven": "nPczCjzI2devNBz1zQrb", "estabilidad": 0.4, "tono": 0,  "ritmo": 0.95}
+  },
+  "escenas": [
+    {"id": "cesto",   "musica": "misterio", "antes": 0.15, "despues": 0.25, "frases": [
+      ["paco", "¡Mi hermano entró en la lavadora, y no volvió a salir!"]]},
+    {"id": "interrogatorio", "musica": "misterio", "antes": 0.35, "despues": 0.35, "frases": [
+      ["paco", "¡Habla, lavadora! ¿Dónde está Manolo?"],
+      ["lavadora", "Yo solo doy vueltas, amigo."]]},
+    {"id": "corcho",  "musica": "misterio", "antes": 0.3, "despues": 0.3, "frases": [
+      ["paco", "¡Catorce desaparecidos este año! ¿Casualidad?"]]},
+    {"id": "puerta",  "musica": "misterio", "antes": 0.4, "despues": 1.5, "frases": [
+      ["lavadora", "Está bien. ¿Quieres la verdad? Mira dentro."]]},
+    {"id": "tunel",   "musica": "", "antes": 1.7, "despues": 0, "frases": []},
+    {"id": "playa",   "musica": "playa", "antes": 1.1, "despues": 1.7, "frases": [
+      ["manolo", "¡Paco! ¡Bienvenido! ¡Aquí no hay pies!"],
+      ["paco", "¿Ni olor?"],
+      ["manolo", "Ni olor."]]},
+    {"id": "humano",  "musica": "misterio", "antes": 0.5, "despues": 2.4, "frases": [
+      ["humano", "¿Pero cómo? ¡Si ahora faltan los dos!"],
+      ["lavadora", "A mí no me mires."]]}
+  ]
+}
