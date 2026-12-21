@@ -46,15 +46,16 @@ def voz(quien, texto):
 t = 0.; frases = []; escenas = []; pistas = []
 for e in ep["escenas"]:
     ini = t; t += e["antes"]
-    for i, (q, txt) in enumerate(e["frases"]):
+    for i, (q, txt, *dicho) in enumerate(e["frases"]):   # dicho: cómo se pronuncia, si difiere del subtítulo
         if i: t += .22
-        x = voz(q, txt); d = len(x) / SR
+        x = voz(q, dicho[0] if dicho else txt); d = len(x) / SR
         n = int(np.ceil(d * 30)) + 1
         env = [float(np.sqrt(np.mean(x[int(k*SR/30):int((k+1)*SR/30)+1] ** 2 + 1e-12))) for k in range(n) if int(k*SR/30) < len(x)]
         m = np.percentile(env, 92)
         frases.append(dict(quien=q, texto=txt, ini=t, fin=t+d, env=[round(min(1, v/m), 3) for v in env], escena=e["id"]))
         pistas.append((t, x)); t += d
     t += e["despues"]
+    if "dura" in e: assert t <= ini + e["dura"], (e["id"], t - ini); t = ini + e["dura"]
     escenas.append(dict(id=e["id"], ini=ini, fin=t, musica=e["musica"]))
 total = t; N = int(total * SR) + SR
 vz, mu, fx = np.zeros(N), np.zeros(N), np.zeros(N); rng = np.random.default_rng(3)
