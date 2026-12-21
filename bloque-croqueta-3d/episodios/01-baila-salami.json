@@ -1,0 +1,20 @@
+{
+  "titulo": "Baila, Salami",
+  "voces": {
+    "salami": {"eleven": "IKne3meq5aSn9XLyUdCD", "estabilidad": 0.3, "tono": 0, "ritmo": 0.95, "locutor": null},
+    "mila":   {"eleven": "XrExE9yKIg1WjnnlVkGX", "estabilidad": 0.35, "tono": 2, "ritmo": 1.12, "locutor": 1},
+    "vecino": {"eleven": "nPczCjzI2devNBz1zQrb", "estabilidad": 0.3, "tono": -3, "ritmo": 0.9, "locutor": null}
+  },
+  "escenas": [
+    {"id": "llega",  "musica": "tranqui", "antes": 0.35, "despues": 0.2, "frases": [["salami", "Doña Milagritos, necesito dinero. ¡Debo catorce meses de comunidad!"]]},
+    {"id": "trato",  "musica": "tranqui", "antes": 0.3, "despues": 0.25, "frases": [["mila", "¿Dinero? Pues baila, hijo. ¡Baila!"], ["salami", "¿Que baile? ¿Yo?"]]},
+    {"id": "palmas", "musica": "", "antes": 1.5, "despues": 0, "frases": []},
+    {"id": "baile1", "musica": "merengue", "antes": 4.6, "despues": 0, "frases": []},
+    {"id": "ole",    "musica": "merengue", "antes": 0.2, "despues": 0.35, "frases": [["mila", "¡Ole, ole! ¡Más alegría, Salami!"]]},
+    {"id": "baile2", "musica": "merengue", "antes": 4.4, "despues": 0, "frases": []},
+    {"id": "crack",  "musica": "", "antes": 0.75, "despues": 0.3, "frases": [["salami", "¡Ay! ¡Mi espalda!"]]},
+    {"id": "pago",   "musica": "tranqui", "antes": 0.25, "despues": 2.0, "frases": [["mila", "Toma, hijo. ¡Te lo has ganado!"]]},
+    {"id": "monton", "musica": "tranqui", "antes": 0.7, "despues": 0.7, "frases": [["salami", "¡Cuánta pasta! ¿De dónde la ha sacado?"], ["mila", "Del bote del ascensor."]]},
+    {"id": "final",  "musica": "", "antes": 0.7, "despues": 2.0, "frases": [["vecino", "¿Quién ha robado el dinero del ascensor?"], ["mila", "¡Ha sido él!"]]}
+  ]
+}
