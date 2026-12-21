@@ -1,0 +1,45 @@
+# Guion para grabar la voz — Doña Remedios
+
+Lee cada frase empezando en el segundo indicado (entre paréntesis, cuánto dura).
+
+- `0:00.35` (3.6 s): A Doña Remedios la han pillado saliendo de una JOYERÍA... con una JAULA VACÍA.
+- `0:04.17` (2.9 s): Dentro iba un LORO que se sabe la combinación de la CAJA FUERTE.
+- `0:07.26` (2.0 s): Y ella no piensa decir dónde lo ha ESCONDIDO.
+- `0:09.48` (2.7 s): Así que la sientas en un CEPO, le quitas las zapatillas...
+- `0:12.39` (1.2 s): y le acercas un PLUMERO.
+- `0:13.73` (1.7 s): ¿Cuánto aguantaría antes de CONFESAR?
+- `0:15.58` (0.6 s): Minuto uno.
+- `0:16.40` (1.0 s): Se ríe. MUCHÍSIMO.
+- `0:17.58` (2.0 s): Pero ojo: reírse no significa que le GUSTE.
+- `0:19.79` (2.8 s): Las cosquillas son casi un REFLEJO. Una alarma del cuerpo.
+- `0:22.81` (2.4 s): Puede estar riéndose y suplicando que PARES, a la vez.
+- `0:25.42` (0.5 s): Hora dos.
+- `0:26.08` (2.0 s): El plumero encuentra las PLANTAS de los pies.
+- `0:28.28` (3.7 s): Y esto no es solo cosa de humanos. Los CHIMPANCÉS también se ríen con las cosquillas.
+- `0:32.20` (2.2 s): Jadean, como si dijeran: ¡JA, JA, JA!
+- `0:34.57` (3.2 s): Y sus puntos débiles son los mismos que los nuestros: AXILAS y PIES.
+- `0:37.92` (2.9 s): Hora nueve. A Remedios le duelen las COSTILLAS de tanto reírse.
+- `0:40.97` (1.5 s): Entonces se le ocurre un TRUCO.
+- `0:42.68` (2.6 s): Agarra el plumero y se hace cosquillas ELLA MISMA.
+- `0:45.48` (1.5 s): ¿Y sabes qué siente? NADA.
+- `0:47.16` (2.2 s): ¿Por qué? Tu CEREBRO ya sabe lo que vas a hacer.
+- `0:49.52` (2.2 s): PREDICE el movimiento y APAGA la sensación.
+- `0:51.87` (2.4 s): Por eso no puedes hacerte cosquillas A TI MISMO.
+- `0:54.41` (1.7 s): Así que atas el plumero a una MÁQUINA.
+- `0:56.28` (3.8 s): En un experimento real, unos científicos usaron un ROBOT que hacía cosquillas.
+- `1:00.29` (4.2 s): Si la persona lo movía, casi no notaba NADA. Si lo movía otro... se partía de RISA.
+- `1:04.66` (1.3 s): Día dos. Apagas la máquina.
+- `1:06.16` (0.6 s): SILENCIO.
+- `1:06.89` (1.9 s): Pero Remedios sigue encogiendo LOS DEDOS.
+- `1:08.94` (4.8 s): En otro estudio, solo con AVISAR de las cosquillas, el cerebro se encendía como si ya las SINTIERA.
+- `1:13.88` (1.4 s): Día tres. Ya ni la TOCAS.
+- `1:15.43` (1.4 s): Solo le ENSEÑAS el plumero.
+- `1:16.96` (1.4 s) **(voz de Remedios)**: ¡NO, NO, NO! ¡POR FAVOR!
+- `1:18.53` (1.4 s): Y se le escapa la CONFESIÓN:
+- `1:20.15` (1.8 s): El loro... está en la CAJA FUERTE.
+- `1:22.08` (1.5 s): ¿En la caja fuerte? ¿DÓNDE?
+- `1:23.80` (1.0 s) **(voz de loro)**: ¡Uno, dos, tres, cuatro!
+- `1:25.01` (2.1 s): La próxima víctima eres TÚ. ¿Qué eliges?
+- `1:27.27` (1.5 s): A: un GUANTE lleno de HORMIGAS.
+- `1:28.97` (2.0 s): O B: un MOSQUITO en la oreja toda la noche.
+- `1:31.19` (1.1 s): Te leo en COMENTARIOS.
