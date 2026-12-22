@@ -1,3 +1,4 @@
 *.frames/
 __pycache__/
 *.mp4.wav
+noticias/voz/

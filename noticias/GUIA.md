@@ -1,6 +1,6 @@
 # Te afecta: guía de la cuenta
 
-Noticias de España explicadas en 21 segundos: qué cambia, cuánto y si te afecta.
+Noticias de España explicadas en medio minuto, con voz: qué cambia, cuánto y si te afecta.
 
 ## Perfil (copiar y pegar)
 - **Nombre:** Te afecta
@@ -8,42 +8,57 @@ Noticias de España explicadas en 21 segundos: qué cambia, cuánto y si te afec
 - **Bio:** Las noticias que cambian algo en tu día a día. Con datos y con fuente.
 - **Foto:** `marca/avatar.png`
 
+## Cómo lo hace En Plata (visto en su web el 22-12-2026)
+- Vídeos de un minuto con voz, hechos con IA. Los lleva una persona, Alejandro Lozano, desde Málaga.
+- Empieza por lo que te cambia a ti, da cifras cortas, cierra con un resumen ("En plata: ...") y a veces con una pregunta A, B o C para que comenten.
+- Cada vídeo tiene su página con las fuentes enlazadas. Suele publicar entre una y cuatro noticias al día.
+- Capta correos con un resumen semanal, busca patrocinadores y vende formación.
+- Dice tener más de 230.000 seguidores entre todas sus redes. Sus vídeos más vistos son de política en campaña electoral.
+
+**Qué copiamos:** el método. **Qué no:** nombre, logo, colores, rayos, frases ni guiones.
+
 ## Estructura de cada vídeo
-1. Pregunta de portada (3 s)
-2. El dato grande (4 s)
-3. Antes y después (4,5 s)
-4. ¿Te afecta? SÍ / NO / OJO (6 s)
-5. Fuente y "Síguenos" (3 s)
+1. Pregunta de portada
+2. El dato grande
+3. Antes y después
+4. ¿Te afecta? SÍ / NO / OJO
+5. Cierre, "Síguenos" y fuente
+
+Cada escena dura lo que tarda la voz en leerla.
 
 ## Los 4 primeros vídeos
 
 ### 01-pensiones
-**Voz:** ¿Tu pensión sube en enero? Las contributivas suben un tres coma cinco por ciento. Si cobras mil doscientos euros, pasarás a mil doscientos cuarenta y dos. Las mínimas y las no contributivas suben más: entre un ocho coma ocho y un catorce coma dos. ¿Conoces a alguien que cobre pensión? Pásaselo.  
-**Texto:** Las pensiones suben en 2027. Mira cuánto te toca 👇 #pensiones #jubilacion #noticias #españa
+**Voz:** ¿Tu pensión sube en enero? El Congreso ya lo ha aprobado. Las pensiones contributivas suben un tres coma cinco por ciento, desde el uno de enero. Si ahora cobras mil doscientos euros, pasarás a cobrar mil doscientos cuarenta y dos. Son cuarenta y dos euros más cada mes. Si tu pensión es contributiva, te afecta. Si es una mínima o no contributiva, sube más: entre un ocho coma ocho y un catorce coma dos por ciento. Y la máxima tiene un tope: tres mil cuatrocientos ochenta y un euros al mes. Si conoces a alguien que cobre pensión, pásaselo.  
+**Texto:** Las pensiones suben en 2027. Mira cuánto te toca 👇 ¿Te parece A) bien, B) poco o C) me da igual? #pensiones #jubilacion #noticias #españa
 
 ### 02-smi
-**Voz:** ¿Cobras el mínimo? En enero sube a mil doscientos ochenta y seis euros brutos al mes, en catorce pagas. Son sesenta y cinco más que ahora. A media jornada, seiscientos cuarenta y tres. Y si cobras en doce pagas, mil quinientos euros. Revisa tu nómina de enero.  
-**Texto:** Nuevo salario mínimo 2027: 1.286 €. Revisa tu nómina 👇 #smi #salariominimo #nomina #trabajo
+**Voz:** ¿Cobras el salario mínimo? En enero cambia. Pasa a mil doscientos ochenta y seis euros brutos al mes, en catorce pagas. Ahora son mil doscientos veintiuno. Eso son sesenta y cinco euros más al mes, y novecientos diez más al año. A jornada completa, te afecta. A media jornada también, en proporción: seiscientos cuarenta y tres euros. Y ojo: si cobras en doce pagas, el mínimo es de mil quinientos euros al mes. Guárdalo, y revisa tu nómina de enero.  
+**Texto:** Nuevo salario mínimo 2027: 1.286 €. ¿Cobras en A) 12 pagas o B) 14? Te leo 👇 #smi #salariominimo #nomina #trabajo
 
 ### 03-loteria
-**Voz:** ¿Te ha tocado el Gordo? No te lo llevas entero. De los cuatrocientos mil euros del décimo, Hacienda se queda setenta y dos mil. Los primeros cuarenta mil no pagan, y del resto, el veinte por ciento. ¿Premio más pequeño? Hasta cuarenta mil lo cobras entero.  
-**Texto:** Lo que se queda Hacienda de tu décimo 👇 #loteriadenavidad #elgordo #hacienda
+**Voz:** ¿Te ha tocado el Gordo? Pues no te lo llevas entero. De cada décimo, Hacienda se queda setenta y dos mil euros. Es el veinte por ciento de lo que supera los cuarenta mil. El premio es de cuatrocientos mil euros, y tú cobras trescientos veintiocho mil. Si tu premio pasa de cuarenta mil euros, te afecta. Si es menor, lo cobras entero. Y ojo si compartes el décimo: esos cuarenta mil euros sin impuestos se reparten entre todos. Si compartes décimo con alguien, pásaselo.  
+**Texto:** Lo que se queda Hacienda de tu décimo. ¿Con quién lo compartías? 👇 #loteriadenavidad #elgordo #hacienda
 
 ### 04-permiso
-**Voz:** ¿Cuántos días te dan si fallece alguien? Para tu pareja, tus padres o tus hijos, ahora son diez días laborables. Antes eran dos. Para hermanos y abuelos son tres, o cinco si tienes que viajar. Guárdalo, por si lo necesitas.  
+**Voz:** ¿Cuántos días te dan en el trabajo si fallece alguien? Ha cambiado. Ahora son diez días laborables, si es tu pareja, tu padre, tu madre o un hijo. Antes eran solo dos días. O cuatro, si tenías que viajar. Para tu cónyuge o tu pareja de hecho, diez días. Para padres e hijos, también diez. Y ojo: para hermanos y abuelos son tres días, o cinco si tienes que viajar. Guárdalo, por si algún día lo necesitas.  
 **Texto:** El permiso por fallecimiento ha cambiado. Guárdalo 👇 #trabajo #derechoslaborales #permisos
 
 **Orden:** publica `03-loteria` primero, porque es la noticia del día. Después 01, 04 y 02.
 
 ## De dónde salen los datos
-Contrastados el 22-12-2026 en resúmenes de búsqueda de prensa y webs jurídicas. **El BOE no se pudo abrir: compruébalo antes de publicar**, sobre todo los días para hermanos y abuelos, en los que las fuentes no coinciden del todo.
+Contrastados el 22-12-2026 en resúmenes de búsqueda de prensa y webs jurídicas. **El BOE no se pudo abrir desde aquí: échale un vistazo antes de publicar.**
 - 01: RDL 46/2026 · [Infobae](https://www.infobae.com/espana/agencias/2026/12/22/congreso-convalida-la-subida-del-35-de-pensiones-con-el-apoyo-de-todos-grupos-menos-vox/) · [Deia](https://www.deia.eus/economia/2026/12/16/subiran-pensiones-2027-tipo-prestacion-11861445.html)
 - 02: RD 1013/2026 · [BOE](https://www.boe.es/boe/dias/2026/11/19/pdfs/BOE-A-2026-24189.pdf) · [El Derecho](https://elderecho.com/publicado-en-el-boe-el-decreto-que-eleva-el-smi-en-un-53-para-2027-hasta-los-1-286-euros-mensuales)
 - 03: [Agencia Tributaria](https://sede.agenciatributaria.gob.es/Sede/no-residentes/irnr-sin-establecimiento-permanente/gravamen-especial-sobre-premios-loterias-apuestas.html) · [Artículo 14](https://www.articulo14.es/economia/loteria-de-navidad-2026-cuanto-se-lleva-hacienda-del-gordo-y-cuanto-queda-de-cada-premio-20261215.html)
 - 04: RDL 42/2026 · [Noticias de Navarra](https://www.noticiasdenavarra.com/politica/2026/12/22/diez-dias-fallecimiento-semana-nacimiento-permisos-11884841.html) · [ECIJA](https://advisory.ecija.com/nuevos-permisos-laborales-en-2026-cambios-en-el-permiso-por-fallecimiento-cuidados-paliativos-y-nacimiento/)
 
 ## Hacer un vídeo nuevo
-Añade una noticia a `noticias.json` y ejecuta `node generar.js 05-mi-noticia`. Iconos: `hucha`, `nomina`, `decimo`, `calendario`.
+Añade una noticia a `noticias.json` (en `voz`, una frase por escena, con los números en letra) y ejecuta `node generar.js 05-mi-noticia`.
+
+Hace falta `pip install piper-tts numpy` y el modelo [es_ES davefx](https://huggingface.co/rhasspy/piper-voices/tree/main/es/es_ES/davefx/medium) (voz libre, CC0) guardado con su `.json` en `voz/`, o su ruta en `PIPER_MODELO`.
+
+ Iconos: `hucha`, `nomina`, `decimo`, `calendario`.
 
 ## Reglas
 - Cada cifra, con dos fuentes; una de ellas oficial.

@@ -41,10 +41,10 @@ nomina:`<rect x="130" y="50" width="340" height="450" rx="30" fill="${W}" ${I}/>
 decimo:`<g transform="rotate(-8 300 280)"><path d="M50 130h500v100a46 46 0 0 0 0 92v110H50V322a46 46 0 0 0 0-92z" fill="${W}" ${I}/><path d="M400 150v262" stroke-dasharray="4 34" fill="none" ${I}/>${tx(240,265,60,'DÉCIMO')}${tx(240,370,88,'20 €',V)}<path d="M475 220l18 38 42 5-31 29 8 42-37-21-37 21 8-42-31-29 42-5z" fill="${S}" stroke="${T}" stroke-width="10" stroke-linejoin="round"/></g>`,
 calendario:`<rect x="90" y="90" width="420" height="400" rx="36" fill="${W}" ${I}/><path d="M90 200V126a36 36 0 0 1 36-36h348a36 36 0 0 1 36 36v74z" fill="${V}" ${I}/><path d="M190 50v80M410 50v80" ${I}/>${[0,1,2,3,4,5,6,7,8,9].map(i=>`<rect x="${128+(i%5)*72}" y="${250+(i/5|0)*100}" width="56" height="70" rx="12" fill="${i<2?T:S}"/>`).join('')}`};
 const $=q=>document.querySelector(q),cl=x=>Math.max(0,Math.min(1,x)),eo=x=>1-Math.pow(1-cl(x),3),bk=x=>{x=cl(x);return 1+2.2*Math.pow(x-1,3)+1.2*Math.pow(x-1,2)};
-const DUR=[3,4.2,4.5,6,3.3];window.TOTAL=DUR.reduce((a,b)=>a+b);let N;
+let DUR=[3,4.2,4.5,6,3.3],N;window.total=()=>DUR.reduce((a,b)=>a+b);
 const fmt=(v,d)=>{let s=v.toFixed(d).split('.');s[0]=s[0].replace(/\B(?=(\d{3})+$)/g,'.');return s.join(',')};
 const enc=(el,max)=>{el.style.fontSize=max+'px';while(el.scrollWidth>el.clientWidth&&max>40)el.style.fontSize=(max-=4)+'px'};
-window.carga=n=>{N=n;$('.tit').innerHTML=n.titulo.map(l=>`<div style="white-space:nowrap">${l.replace(/\*(.+?)\*/g,'<em>$1</em>')}</div>`).join('');
+window.carga=n=>{N=n;if(n.dur)DUR=n.dur;$('.tit').innerHTML=n.titulo.map(l=>`<div style="white-space:nowrap">${l.replace(/\*(.+?)\*/g,'<em>$1</em>')}</div>`).join('');
  let f=122;$('#e0').style.display='block';while([...document.querySelectorAll('.tit div')].some(d=>d.scrollWidth>960)&&f>60)$('.tit').style.fontSize=(f-=3)+'px';
  $('#sub .pill').textContent=n.sub;$('.ico').innerHTML=`<svg viewBox="0 0 600 560" width="600" height="560">${IC[n.icono]}</svg>`;
  $('.peg').textContent=n.pegatina;$('.peg').style.left=(990-$('.peg').offsetWidth)+'px';
@@ -56,10 +56,10 @@ const pop=(el,t,r=0)=>{el.style.opacity=cl(t*8);el.style.transform=`scale(${.7+.
 window.pinta=T0=>{let i=0,t=T0;while(i<4&&t>=DUR[i]){t-=DUR[i];i++}
  for(let k=0;k<5;k++)$('#e'+k).style.display=k==i?'block':'none';
  let o='';for(let k=9;k>=0;k--){const r=(k+(T0*.35)%1)*150;o+=`<circle cx="540" cy="1080" r="${r}" fill="none" stroke="#9FE5CC" stroke-width="${46}" opacity="${cl(r/150)}"/>`}$('#ondas').innerHTML=o;
- $('#prog').style.width=T0/TOTAL*100+'%';
+ $('#prog').style.width=T0/total()*100+'%';
  if(i==0){$('.ico').style.transform=`translateY(${Math.sin(t*3)*12}px) rotate(${Math.sin(t*2)*2}deg)`;$('.peg').style.transform=`rotate(-5deg) scale(${1+.05*Math.sin(t*5)})`}
  if(i==1){pop($('.pre'),t+.1);const k=eo((t-.4)/1.3);$('.num').style.opacity=cl((t-.3)*6);$('.num').textContent=fmt(N.dato.n*k,N.dato.dec)+N.dato.suf;$('.num').style.transform=`scale(${1+.07*Math.sin(cl((t-1.7)/.35)*Math.PI)})`;pop($('.post'),t-1.7)}
  if(i==2){pop($('#e2 .h2'),t+.1);const m=Math.max(N.comp.a[1],N.comp.b[1]);[['a',.3],['b',1.2]].forEach(([q,d])=>{const h=620*N.comp[q][1]/m*bk((t-d)/.7);$('#b'+q).style.height=Math.max(0,h)+'px';$('#b'+q).style.opacity=t>d?1:0;const v=$('#v'+q);v.style.bottom=(580+Math.max(0,h))+'px';v.style.opacity=cl((t-d-.3)*5);$('#l'+q).style.opacity=cl((t-d)*6)});pop($('.pie'),t-2.1)}
- if(i==3){pop($('#e3 .h2'),t+.1);[...document.querySelectorAll('.fila')].forEach((f,k)=>{const u=t-.5-k*1.1;f.style.opacity=cl(u*6);f.style.transform=`translateX(${(1-eo(u/.4))*200}px)`;f.firstChild.style.transform=`scale(${u<.35?0:1+.6*(1-eo((u-.35)/.25))}) rotate(-6deg)`})}
+ if(i==3){pop($('#e3 .h2'),t+.1);[...document.querySelectorAll('.fila')].forEach((f,k)=>{const u=t-.4-k*(DUR[3]-1.5)/3;f.style.opacity=cl(u*6);f.style.transform=`translateX(${(1-eo(u/.4))*200}px)`;f.firstChild.style.transform=`scale(${u<.35?0:1+.6*(1-eo((u-.35)/.25))}) rotate(-6deg)`})}
  if(i==4){$('#sig').style.transform=`scale(${1+.05*Math.sin(t*6)})`}};
 </script></body></html>
