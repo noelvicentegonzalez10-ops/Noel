@@ -1,0 +1,22 @@
+[
+ {"id":"01-pensiones","titulo":["¿Tu pensión","*sube* en enero?"],"sub":"Aprobado en el Congreso","pegatina":"+3,5 %","icono":"hucha",
+  "dato":{"pre":"Las pensiones contributivas suben un","n":3.5,"dec":1,"suf":" %","post":"desde el 1 de enero de 2027"},
+  "comp":{"tit":"Si cobras 1.200 €","a":["Ahora",1200,"1.200 €"],"b":["En enero",1242,"1.242 €"],"pie":"42 € más cada mes (brutos)"},
+  "afecta":[["si","Pensión contributiva","+3,5 %"],["si","Mínima o no contributiva","entre +8,8 % y +14,2 %"],["ojo","Pensión máxima","tope de 3.481 € al mes"]],
+  "fuente":"Real Decreto-ley 46/2026","tono":0,"bpm":112},
+ {"id":"02-smi","titulo":["¿Cobras el","*mínimo*?"],"sub":"Cambia el 1 de enero","pegatina":"+65 €/mes","icono":"nomina",
+  "dato":{"pre":"El salario mínimo de 2027 será de","n":1286,"dec":0,"suf":" €","post":"brutos al mes, en 14 pagas"},
+  "comp":{"tit":"Al mes, en 14 pagas","a":["2026",1221,"1.221 €"],"b":["2027",1286,"1.286 €"],"pie":"910 € más al año (brutos)"},
+  "afecta":[["si","Jornada completa","1.286 € en 14 pagas"],["si","Media jornada","643 €, en proporción"],["ojo","¿Cobras en 12 pagas?","son 1.500,33 € al mes"]],
+  "fuente":"Real Decreto 1013/2026","tono":3,"bpm":116},
+ {"id":"03-loteria","titulo":["¿Te ha tocado","el *Gordo*?"],"sub":"No te lo llevas entero","pegatina":"−72.000 €","icono":"decimo",
+  "dato":{"pre":"De un décimo del Gordo, Hacienda se queda","n":72000,"dec":0,"suf":" €","post":"el 20 % de lo que supera los 40.000 €"},
+  "comp":{"tit":"Un décimo del Gordo","a":["Premio",400000,"400.000 €"],"b":["Cobras",328000,"328.000 €"],"pie":"Los primeros 40.000 € no pagan"},
+  "afecta":[["si","Más de 40.000 €","pagas el 20 % del exceso"],["no","Hasta 40.000 €","lo cobras entero"],["ojo","Décimo compartido","los 40.000 € se reparten"]],
+  "fuente":"Agencia Tributaria","tono":5,"bpm":120},
+ {"id":"04-permiso","titulo":["¿Cuántos días","si *fallece* alguien?"],"sub":"El permiso ha cambiado","pegatina":"10 días","icono":"calendario",
+  "dato":{"pre":"El permiso por fallecimiento pasa a","n":10,"dec":0,"suf":" días","post":"laborables, si es tu pareja, tu padre, tu madre o un hijo"},
+  "comp":{"tit":"Días de permiso","a":["Antes",2,"2 días"],"b":["Ahora",10,"10 días"],"pie":"Antes eran 4 si había que viajar"},
+  "afecta":[["si","Cónyuge o pareja","10 días"],["si","Padres e hijos","10 días"],["ojo","Hermanos y abuelos","3 días, 5 si hay que viajar"]],
+  "fuente":"Real Decreto-ley 42/2026","tono":-3,"bpm":92}
+]
