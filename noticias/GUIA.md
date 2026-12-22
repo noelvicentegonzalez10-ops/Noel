@@ -1,6 +1,6 @@
 # Te afecta: guía de la cuenta
 
-Noticias de España explicadas en medio minuto, con voz: qué cambia, cuánto y si te afecta.
+Noticias de España explicadas en medio minuto: qué cambia, cuánto y si te afecta.
 
 ## Perfil (copiar y pegar)
 - **Nombre:** Te afecta
@@ -22,11 +22,13 @@ Noticias de España explicadas en medio minuto, con voz: qué cambia, cuánto y 
 2. El dato grande
 3. Antes y después
 4. ¿Te afecta? SÍ / NO / OJO
-5. Cierre, "Síguenos" y fuente
+5. Pregunta A o B para que comenten
+6. Cierre, "Síguenos" y fuente
 
-Cada escena dura lo que tarda la voz en leerla.
+Los vídeos sin audio duran 23 segundos y están en `videos/sin-audio/`. Al subirlos, añade un sonido en tendencia desde TikTok.
+En `videos/` quedan los cuatro primeros con voz, con el diseño anterior.
 
-## Los 4 primeros vídeos
+## Los 9 primeros vídeos
 
 ### 01-pensiones
 **Voz:** ¿Tu pensión sube en enero? El Congreso ya lo ha aprobado. Las pensiones contributivas suben un tres coma cinco por ciento, desde el uno de enero. Si ahora cobras mil doscientos euros, pasarás a cobrar mil doscientos cuarenta y dos. Son cuarenta y dos euros más cada mes. Si tu pensión es contributiva, te afecta. Si es una mínima o no contributiva, sube más: entre un ocho coma ocho y un catorce coma dos por ciento. Y la máxima tiene un tope: tres mil cuatrocientos ochenta y un euros al mes. Si conoces a alguien que cobre pensión, pásaselo.  
@@ -44,7 +46,24 @@ Cada escena dura lo que tarda la voz en leerla.
 **Voz:** ¿Cuántos días te dan en el trabajo si fallece alguien? Ha cambiado. Ahora son diez días laborables, si es tu pareja, tu padre, tu madre o un hijo. Antes eran solo dos días. O cuatro, si tenías que viajar. Para tu cónyuge o tu pareja de hecho, diez días. Para padres e hijos, también diez. Y ojo: para hermanos y abuelos son tres días, o cinco si tienes que viajar. Guárdalo, por si algún día lo necesitas.  
 **Texto:** El permiso por fallecimiento ha cambiado. Guárdalo 👇 #trabajo #derechoslaborales #permisos
 
-**Orden:** publica `03-loteria` primero, porque es la noticia del día. Después 01, 04 y 02.
+### 05-nacimiento
+**Texto:** El permiso por nacimiento sube a 20 semanas, pero no para todos 👇 #maternidad #paternidad #bebe #permisos
+
+### 06-transporte
+**Texto:** Lo que cuesta ir en tren y bus en 2027 👇 #transportepublico #cercanias #renfe #abonounico
+
+### 07-autonomos
+**Texto:** Autónomos: así queda la cuota de 2027 👇 #autonomos #cuotaautonomos #emprender
+
+### 08-devoluciones
+**Texto:** Antes de devolver un regalo, mira esto 👇 #devoluciones #navidad #regalos #consumo
+
+### 09-hipoteca
+**Texto:** Hipoteca variable: mira cuánto sube. Dato provisional de diciembre 👇 #hipoteca #euribor #vivienda
+
+**Orden:** publica `03-loteria` primero, porque es la noticia del día. Después, dos al día: 01 y 08, 09 y 04, 02 y 06, 07 y 05. El 08 funciona mejor justo después de Navidad y de Reyes.
+
+**Ojo con 09:** la media del euríbor es la del 22 de diciembre. Si lo publicas en enero, actualiza la cifra.
 
 ## De dónde salen los datos
 Contrastados el 22-12-2026 en resúmenes de búsqueda de prensa y webs jurídicas. **El BOE no se pudo abrir desde aquí: échale un vistazo antes de publicar.**
@@ -53,12 +72,18 @@ Contrastados el 22-12-2026 en resúmenes de búsqueda de prensa y webs jurídica
 - 03: [Agencia Tributaria](https://sede.agenciatributaria.gob.es/Sede/no-residentes/irnr-sin-establecimiento-permanente/gravamen-especial-sobre-premios-loterias-apuestas.html) · [Artículo 14](https://www.articulo14.es/economia/loteria-de-navidad-2026-cuanto-se-lleva-hacienda-del-gordo-y-cuanto-queda-de-cada-premio-20261215.html)
 - 04: RDL 42/2026 · [Noticias de Navarra](https://www.noticiasdenavarra.com/politica/2026/12/22/diez-dias-fallecimiento-semana-nacimiento-permisos-11884841.html) · [ECIJA](https://advisory.ecija.com/nuevos-permisos-laborales-en-2026-cambios-en-el-permiso-por-fallecimiento-cuidados-paliativos-y-nacimiento/)
 
+- 05: RDL 42/2026 · [Moncloa.com](https://www.moncloa.com/2026/11/26/permiso-nacimiento-20-semanas-requisitos-3475041/) · [INEAF](https://www.ineaf.es/tribuna/permiso-por-nacimiento/)
+- 06: [Ministerio de Transportes](https://www.transportes.gob.es/ministerio/comunicacion/sala-prensa/mar-24112026-1321) · [elDiario.es](https://www.eldiario.es/economia/gobierno-prorroga-ayudas-transporte-mantiene-abono-unico-jovenes_1_13688832.html)
+- 07: RDL 46/2026 · [Deia](https://www.deia.eus/economia/2026/12/16/boe-publica-mantenimiento-cuotas-autonomos-11861718.html) · [Telecinco](https://www.telecinco.es/noticias/economia/empleo/20261216/cuotas-autonomos-2027-tarifa-plana-prorroga-tablas-cotizacion_18_020979259.html)
+- 08: [Consumo](https://portal-cec.consumo.gob.es/sites/default/files/documentos/FOLLETO_DERECHO_DESISTIMIENTO_JULIO_2026.pdf) · [Comunidad de Madrid](https://www.comunidad.madrid/servicios/consumo/cambios-devoluciones-consejos-utiles)
+- 09: [Euribordiario](https://www.euribordiario.es/noticias/euribor-diario-22-diciembre-2026-cede-media-3323). Las cuotas están calculadas con la fórmula de préstamo francés.
+
 ## Hacer un vídeo nuevo
 Añade una noticia a `noticias.json` (en `voz`, una frase por escena, con los números en letra) y ejecuta `node generar.js 05-mi-noticia`.
 
-Hace falta `pip install piper-tts numpy` y el modelo [es_ES davefx](https://huggingface.co/rhasspy/piper-voices/tree/main/es/es_ES/davefx/medium) (voz libre, CC0) guardado con su `.json` en `voz/`, o su ruta en `PIPER_MODELO`.
+Sale sin audio. Con `--con-voz` lleva locución: hace falta `pip install piper-tts numpy` y el modelo [es_ES davefx](https://huggingface.co/rhasspy/piper-voices/tree/main/es/es_ES/davefx/medium) (voz libre, CC0) guardado con su `.json` en `voz/`, o su ruta en `PIPER_MODELO`.
 
- Iconos: `hucha`, `nomina`, `decimo`, `calendario`.
+ Iconos: `hucha`, `nomina`, `decimo`, `calendario`, `biberon`, `tren`, `tienda`, `regalo`, `casa`.
 
 ## Reglas
 - Cada cifra, con dos fuentes; una de ellas oficial.
