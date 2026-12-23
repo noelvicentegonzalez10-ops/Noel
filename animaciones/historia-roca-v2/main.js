@@ -3,7 +3,7 @@ import { build, C, G, parts, setChunks } from './world.js';
 import SHOTS from './shots.js';
 import * as D from './puppet.js';
 const TM = await (await fetch('timing.json')).json();
-const W = 1080, H = 1920, SS = 1, FOV = 35, TAN = Math.tan(FOV / 2 * Math.PI / 180), RAD = Math.PI / 180, K = D.CAST;
+const [W, H] = window.SIZE || [1080, 1920],  SS = 1, FOV = 35, TAN = Math.tan(FOV / 2 * Math.PI / 180), RAD = Math.PI / 180, K = D.CAST;
 const cv = document.getElementById('c'), out = cv.getContext('2d'); cv.width = W; cv.height = H;
 const gl = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true }); gl.setSize(W * SS, H * SS, false); gl.outputColorSpace = THREE.LinearSRGBColorSpace;
 const cam = new THREE.PerspectiveCamera(FOV, W / H, .05, 80), scene = build();
@@ -97,6 +97,7 @@ SUB.forEach((s, i) => { s.a -= .03; const n = SUB[i + 1]; s.b = n ? Math.min(n.a
 function subs(t) { const s = SUB.find(s => t >= s.a && t < s.b); if (!s) return; const k = back((t - s.a) / .13, 2.2), z = .86 + .14 * k; out.save(); out.translate(W / 2, H * .715); out.scale(z, z); out.font = '700 92px Fredoka'; const w = out.measureText(s.x).width; if (w > 940) out.scale(940 / w, 940 / w); out.textAlign = 'center'; out.textBaseline = 'middle'; out.lineJoin = 'round'; out.shadowColor = 'rgba(0,0,0,.55)'; out.shadowBlur = 14; out.shadowOffsetY = 7; out.strokeStyle = '#2a2320'; out.lineWidth = 17; out.strokeText(s.x, 0, 0); out.shadowColor = 'transparent'; out.fillStyle = '#fff'; out.fillText(s.x, 0, 0); out.restore(); }
 
 const HX = { D, K, G, C, W, HH: H, mix, back, ramp, ss, io, bump, cl, S, def, laugh, person, waterer, farmerBowl, layer, mat, pt, crackAt, talk, quake, sign, boom, creak, glints, dust, burst, spray, w0, turn, proj, rays, setChunks, speed, out, lx, toC, sd }, SH = SHOTS(HX);
+window.HX = HX; window.still = shot => { SH.splice(0, SH.length, { b: 99, env: {}, ...shot }); frame(0); };
 window.shots = SH.map(s => s.b); window.dur = TM.dur;
 window.frame = t => {
   T = t; const i = SH.findIndex(s => t < s.b), s = SH[i], a = i ? SH[i - 1].b : 0, b = Math.min(s.b, TM.dur), u = cl((t - a) / (b - a)); setCam(s.cam(t, u)); setChunks(0); const e = typeof s.env === 'function' ? s.env(t) : s.env;
@@ -104,7 +105,7 @@ window.frame = t => {
   const op = e.open || 0; parts.whole.visible = !op; parts.L.visible = parts.R.visible = parts.fall.visible = !!op; for (const [p, sg] of [[parts.L, -1], [parts.R, 1]]) { p.position.copy(parts.CEN).addScaledVector(parts.T, sg * .30 * op); p.rotation.z = -sg * .10 * op; p.position.y -= .06 * op; }
   setChunks(e.chunk || 0); gl.render(scene, cam);
   out.setTransform(1, 0, 0, 1, 0, 0); out.globalCompositeOperation = 'source-over'; out.globalAlpha = 1; out.drawImage(gl.domElement, 0, 0, W, H);
-  s.draw(t, u); out.setTransform(1, 0, 0, 1, 0, 0);
+  s.draw(t, u); out.setTransform(1, 0, 0, 1, 0, 0); if (s.flat) return;
   const sn = typeof s.snow === 'function' ? s.snow(t) : s.snow || 0; if (warm < .5) flakes(t, sn ? 40 + 150 * sn : V[2] > 1.4 ? 26 : 0, sn ? 1.2 + 2.2 * sn : 1);
   const n = tint, GP = proj(C.x, C.y, C.z), [gx, gy] = V[0] > -4 && V[0] < 4 ? [cl(GP.x, -200, W + 200), cl(GP.y, 0, H)] : [W * .5, H * .4]; out.globalCompositeOperation = 'soft-light'; let q = out.createRadialGradient(gx - 60, gy - 120, 60, gx - 60, gy - 120, 1300); q.addColorStop(0, warm ? 'rgba(255,240,200,.5)' : `rgba(225,255,240,${.45 - .15 * n})`); q.addColorStop(.5, warm ? 'rgba(255,200,150,.12)' : 'rgba(120,200,195,.12)'); q.addColorStop(1, warm ? 'rgba(60,20,50,.45)' : 'rgba(5,30,45,.6)'); out.fillStyle = q; out.fillRect(0, 0, W, H);
   out.globalCompositeOperation = 'multiply'; q = out.createRadialGradient(W / 2, H * .47, H * .33, W / 2, H * .47, H * .64); q.addColorStop(0, '#fff'); q.addColorStop(1, warm ? 'rgb(160,125,130)' : 'rgb(95,130,142)'); out.fillStyle = q; out.fillRect(0, 0, W, H); out.globalCompositeOperation = 'source-over';
