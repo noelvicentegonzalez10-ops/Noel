@@ -1,7 +1,7 @@
-"""Voz (Piper), música original y efectos de "Vito". Uso: python audio.py voz.onnx carpeta_salida"""
+"""Voz (Piper), música original y efectos de "Vito". Uso: python audio.py voz.onnx carpeta_salida [intro.wav mono 44.1k]"""
 import sys,json,subprocess,wave,os
 import numpy as np
-voz,out=sys.argv[1:3]; os.makedirs(out,exist_ok=True); SR=44100
+voz,out=sys.argv[1:3]; INTRO=sys.argv[3] if len(sys.argv)>3 else None; os.makedirs(out,exist_ok=True); SR=44100
 # (texto, [(trozo EN, *clave*)], subtítulo ES, pausa posterior)
 L=[
 ("Your family was just wiped out, by this guy!",["Your *FAMILY*","was just *WIPED OUT*","by this *GUY.*"],"A tu familia la acaba de liquidar este tipo.",.75),
@@ -15,7 +15,7 @@ L=[
 ("Ten years. No tricks.",["*TEN* years.","No *TRICKS.*"],"Diez años. Sin trucos.",1.9)]
 def tts(i,txt):
     f=f"{out}/v{i}.wav"
-    subprocess.run([sys.executable,"-m","piper","-m",voz,"-f",f,"--length-scale","0.95"],input=txt.encode(),check=True,stderr=subprocess.DEVNULL)
+    if not os.path.exists(f): subprocess.run([sys.executable,"-m","piper","-m",voz,"-f",f,"--length-scale","0.95"],input=txt.encode(),check=True,stderr=subprocess.DEVNULL)
     w=wave.open(f); a=np.frombuffer(w.readframes(w.getnframes()),np.int16)/32768; r=w.getframerate()
     k=np.where(abs(a)>.015)[0]; a=a[max(0,k[0]-200):k[-1]+900]
     return np.interp(np.arange(int(len(a)*SR/r))*r/SR,np.arange(len(a)),a)
@@ -66,7 +66,9 @@ def clunk(): x=tt(.2); return (np.sin(2*np.pi*310*x)+np.sin(2*np.pi*487*x)*.7+no
 def slide(a,b,d): x=tt(d); f=a*(b/a)**(x/d); p=2*np.pi*np.cumsum(f)/SR; return np.sign(np.sin(p))*.3*np.minimum(1,(d-x)/.05)
 def snore(): x=tt(.75); return np.convolve(noise(.75),np.ones(40)/40,"same")[:len(x)]*(1+np.sin(2*np.pi*28*x))*np.sin(np.pi*x/.75)*2.2
 c=[q[0] for q in tl[0]["en"]]
-tema(0,s[1]); sigilo(s[1],s[3]); sigilo(s[3],s[4])
+if INTRO:
+    w=wave.open(INTRO); a=np.frombuffer(w.readframes(w.getnframes()),np.int16)/32768; add(mus,0,a/np.sqrt((a**2).mean())*.24); sigilo(len(a)/SR-.1,s[3])
+else: tema(0,s[1]); sigilo(s[1],s[3]); sigilo(s[3],s[4])
 for k,m in enumerate([57,60,64,69,68,69]): add(mus,s[4]+k*E*.9,brass(m,E*.85 if k<5 else .8),.26); add(mus,s[4]+k*E*.9,kick(),.5)
 c5=tl[5]["en"][1][0]; x=tt(c5-s[5]); add(mus,s[5],np.sin(2*np.pi*70*x)*x/x[-1],.4)
 tema(s[6],s[7])
