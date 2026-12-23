@@ -101,7 +101,7 @@ window.HX = HX; window.still = shot => { SH.splice(0, SH.length, { b: 99, env: {
 window.shots = SH.map(s => s.b); window.dur = TM.dur;
 window.frame = t => {
   T = t; const i = SH.findIndex(s => t < s.b), s = SH[i], a = i ? SH[i - 1].b : 0, b = Math.min(s.b, TM.dur), u = cl((t - a) / (b - a)); setCam(s.cam(t, u)); setChunks(0); const e = typeof s.env === 'function' ? s.env(t) : s.env;
-  for (const k of ['night', 'dawn', 'ice', 'wcr', 'bigcr', 'water', 'wet']) G[k].value = e[k] || 0; G.time.value = t; G.cen.value.set(...(e.cen || [.3, .3])); tint = e.night || 0; warm = e.dawn || 0;
+  for (const k of ['night', 'dawn', 'ice', 'wcr', 'bigcr', 'water', 'wet']) G[k].value = e[k] || 0; G.time.value = t; G.cen.value.set(...(e.cen || [.3, .3])); tint = e.tint ?? (e.night || 0); warm = e.dawn || 0;
   const op = e.open || 0; parts.whole.visible = !op; parts.L.visible = parts.R.visible = parts.fall.visible = !!op; for (const [p, sg] of [[parts.L, -1], [parts.R, 1]]) { p.position.copy(parts.CEN).addScaledVector(parts.T, sg * .30 * op); p.rotation.z = -sg * .10 * op; p.position.y -= .06 * op; }
   setChunks(e.chunk || 0); gl.render(scene, cam);
   out.setTransform(1, 0, 0, 1, 0, 0); out.globalCompositeOperation = 'source-over'; out.globalAlpha = 1; out.drawImage(gl.domElement, 0, 0, W, H);
