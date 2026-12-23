@@ -87,7 +87,7 @@ def rag(a,b,lead=1,e=.148):
         t+=e;k+=1
 if INTRO:  # wav mono 44.1k: su bajada de ritmo (segundo CAIDA) se alinea con el final del gancho
     w=wave.open(INTRO); a=np.frombuffer(w.readframes(w.getnframes()),np.int16)/32768; CAIDA=float(sys.argv[4]); a=a[int((CAIDA-s[1])*SR):].copy()
-    n=int(.5*SR); a[-n:]*=np.linspace(1,0,n); a[:200]*=np.linspace(0,1,200); add(mus,0,a/np.sqrt((a[:int(s[1]*SR)]**2).mean())*.27); sigilo(len(a)/SR-.35,s[4])
+    n=int(.5*SR); a[-n:]*=np.linspace(1,0,n); a[:200]*=np.linspace(0,1,200); cancion=a/np.sqrt((a[:int(s[1]*SR)]**2).mean())*.27; add(mus,0,cancion); sigilo(len(a)/SR-.35,s[4])
 else: rag(0,s[3]); sigilo(s[3],s[4])
 c5=tl[5]["en"][1][0]; x=tt(c5-s[4]); add(mus,s[4],np.sin(2*np.pi*65*x)*(.4+.6*(np.sin(2*np.pi*2.2*x)>0))*x/x[-1],.4)
 rag(c5+.25,DUR-.8)
@@ -103,13 +103,14 @@ for k in range(4): add(fx,tl[6]["en"][1][0]+k*.32,slide(700,1000,.16),.2); add(f
 add(fx,s[7]+.02,clunk(),1); add(fx,s[7]+.05,boom(),.4); add(fx,tl[7]["fin"]+.18,bell(98,.8),.35); add(fx,DUR-.75,boom(),.9)
 for t,a in vs: add(voc,t,a/np.sqrt((a**2).mean())*.17)
 env=np.convolve(np.abs(voc)>.02,np.ones(6000)/6000,"same"); mix=voc+mus*(.55-.33*np.minimum(1,env*1.6))+fx*.5
-if os.environ.get("SOLO_FX"):  # sin voz ni música: efectos + pop en cada subtítulo + ambiente
+if os.environ.get("SOLO_FX"):  # sin voz: canción de arranque + efectos + pop en cada subtítulo + ambiente
     X=np.arange(len(fx))/SR
     def ruido(fc): z=np.fft.rfft(np.random.default_rng(3).standard_normal(len(fx))); z[int(fc*len(fx)/SR):]=0; z=np.fft.irfft(z,len(fx)); return z/z.std()
     amb=ruido(220)*.04*(X<tl[6]['t'])+ruido(220)*.012; [add(fx,k*.9+d,clunk(),.13) for k in range(int(tl[6]['t']/.9)) for d in(0,.16)]
     for l in tl:
         for q in l["en"]: add(fx,q[0],pop(420 if "*" in q[1] else 330),.32)
     mix=fx*.8+amb
+    if INTRO: mix[:len(cancion)]+=cancion*.6  # la canción solo al principio
 mix=np.tanh(mix[:int(DUR*SR)]*1.35); mix/=abs(mix).max()/.93
 w=wave.open(f"{out}/"+("fx.wav" if os.environ.get("SOLO_FX") else "mix.wav"),"wb"); w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((mix*32767).astype(np.int16).tobytes()); w.close()
 print(DUR); [print(l["t"],l["fin"],l["en"]) for l in tl]
