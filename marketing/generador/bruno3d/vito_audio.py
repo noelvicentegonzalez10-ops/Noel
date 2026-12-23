@@ -125,7 +125,7 @@ env=np.convolve(np.abs(voc)>.02,np.ones(6000)/6000,"same"); mix=voc+mus*(.55-.33
 if os.environ.get("SOLO_FX"):  # sin voz ni música: efectos + pop en cada subtítulo + ambiente
     X=np.arange(len(fx))/SR
     def ruido(fc): z=np.fft.rfft(np.random.default_rng(3).standard_normal(len(fx))); z[int(fc*len(fx)/SR):]=0; z=np.fft.irfft(z,len(fx)); return z/z.std()
-    amb=ruido(500)*.05*(1+.5*np.sin(2*np.pi*.13*X)); [add(fx,k*2.7+1.1,slide(2300,3100,.07),.05) for k in range(int(DUR/2.7))]
+    amb=ruido(500)*.014*(1+.5*np.sin(2*np.pi*.13*X)); [add(fx,k*2.7+1.1,slide(2300,3100,.07),.05) for k in range(int(DUR/2.7))]
     for l in tl:
         for q in l["en"]: add(fx,q[0],pop(420 if "*" in q[1] else 330),.32)
     mix=fx*.8+amb
