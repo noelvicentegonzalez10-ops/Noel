@@ -18,13 +18,13 @@ const F={menta:['#B9F0DC','#9FE5CC'],sol:['#FFDF3D','#F7CF1E'],violeta:['#6B3DF5
 const em=s=>s.replace(/\*(.+?)\*/g,'<em>$1</em>');let ES=[],TOT=0,act=-1;window.total=()=>TOT;
 window.carga=()=>{let T0=0;ES=HISTORIA.escenas.map((e,i)=>{let t=i?.25:.1,ps=[],ev={};
   for(let w of e.v.split(/\s+/)){w=w.replace(/\{(\w+)\}/g,(m,k)=>{ev[k]=i==0&&t<.2?-1:Math.max(0,t-.12);return ''});if(!w)continue;
-   const d=.115+.043*w.replace(/[^\p{L}\d]/gu,'').length;ps.push({w,a:t,b:t+d});t+=d+(/[.?!:]$/.test(w)?.34:/,$/.test(w)?.16:0)}
+   const [vis,voz=vis]=w.split('~');w=vis+(voz!=vis&&/[.?!:,]$/.test(voz)?voz.slice(-1):'');const d=.115+.043*voz.replace(/[^\p{L}\d]/gu,'').length;ps.push({w,a:t,b:t+d});t+=d+(/[.?!:]$/.test(w)?.34:/,$/.test(w)?.16:0)}
   // grupos de subtítulo: hasta 4 palabras o 23 letras; corta en la puntuación
   let g=[],gs=[];for(const p of ps){if(g.length&&(g.length>=4||g.map(q=>q.w).join(' ').length+p.w.length>22)){gs.push(g);g=[]}g.push(p);if(/[.?!,:]$/.test(p.w)){gs.push(g);g=[]}}if(g.length)gs.push(g);
   const r={...e,ini:T0,dur:t+.12,gs,ev};T0+=r.dur;return r});ES.push({f:'menta',fin:1,ini:T0,dur:3.6});TOT=T0+3.6};
-window.guion=()=>ES.filter(e=>!e.fin).map(e=>[e.ini,e.v.replace(/\{\w+\}/g,'').trim()]);
+window.guion=()=>ES.filter(e=>!e.fin).map(e=>[e.ini,e.v.replace(/\{\w+\}/g,'').replace(/~[^\s.,:?!]+/g,'').trim()]);
 const monta=i=>{const e=ES[i];act=i;$('#esc').className=e.f=='violeta'?'osc':'';
- if(e.fin){$('#esc').innerHTML=`<div class="fin" style="top:430px"><div class="lg" style="color:#141B3C;font-size:140px">Te <b style="background:#6B3DF5;color:#fff">afecta</b></div></div><div class="fin" style="top:730px;font-weight:900;font-size:100px;line-height:1.15;letter-spacing:-3px">${HISTORIA.cierre.map(em).join('<br>').replace(/<em>/g,'<em style="font-style:normal;color:#6B3DF5">')}</div><div class="fin" style="top:1030px"><span id="sig" style="display:inline-block;background:#141B3C;color:#fff;border-radius:60px;font-weight:900;font-size:64px;padding:20px 60px">Síguenos</span></div><div class="fin" style="top:1230px;font-weight:500;font-size:40px;line-height:1.35;text-wrap:balance">${HISTORIA.fuente}</div>`;return}
+ if(e.fin){$('#esc').innerHTML=`<div class="fin" style="top:430px"><div class="lg" style="color:#141B3C;font-size:140px">Te <b style="background:#6B3DF5;color:#fff">afecta</b></div></div><div class="fin" style="top:730px;font-weight:900;font-size:100px;line-height:1.15;letter-spacing:-3px">${HISTORIA.cierre.map(l=>`<div class="lin" style="white-space:nowrap">${em(l)}</div>`).join('').replace(/<em>/g,'<em style="font-style:normal;color:#6B3DF5">')}</div><div class="fin" style="top:1030px"><span id="sig" style="display:inline-block;background:#141B3C;color:#fff;border-radius:60px;font-weight:900;font-size:64px;padding:20px 60px">Síguenos</span></div><div class="fin" style="top:1230px;font-weight:500;font-size:40px;line-height:1.35;text-wrap:balance">${HISTORIA.fuente}</div>`;document.querySelectorAll('.lin').forEach(l=>{let f=100;while(l.scrollWidth>980&&f>50)l.style.fontSize=(f-=3)+'px'});return}
  $('#esc').innerHTML=(e.t?`<div class="tit">${em(e.t)}</div>`:'')+Object.entries(e.o).map(([k,o])=>`<div class="obj" data-k="${k}" style="left:${o[1]}px;top:${o[2]}px;width:${o[3]}px">${o[0]}</div>`).join('')+'<div id="sub"></div>';
  const ti=$('.tit');if(ti){let f=112;while(ti.scrollWidth>1000&&f>60)ti.style.fontSize=(f-=4)+'px'}};
 window.pinta=T=>{let i=ES.findIndex(e=>T<e.ini+e.dur);if(i<0)i=ES.length-1;if(i!=act)monta(i);const e=ES[i],t=T-e.ini,[c,o]=F[e.f],p=i?F[ES[i-1].f][0]:c,R=i?eo(t/.42)*1450:1450;
@@ -33,7 +33,7 @@ window.pinta=T=>{let i=ES.findIndex(e=>T<e.ini+e.dur);if(i<0)i=ES.length-1;if(i!
  $('#prog').style.width=T/TOT*100+'%';
  if(e.fin){$('#sig').style.transform=`scale(${1+.05*Math.sin(t*6)})`;return}
  const ti=$('.tit');if(ti&&i){ti.style.opacity=cl(t*7);ti.style.transform=`translateY(${(1-eo(t/.3))*-50}px)`}
- document.querySelectorAll('.obj').forEach((d,n)=>{const q=e.o[d.dataset.k],u=t-e.ev[d.dataset.k],k=q[5]||'pop',fl=Math.sin(t*3+n*1.7);let tx=0,sc=1,ro=(q[4]||0)+fl*1.5,op=cl(u*12);
+ document.querySelectorAll('.obj').forEach((d,n)=>{const q=e.o[d.dataset.k],u=t-(e.ev[d.dataset.k]??e.ev[d.dataset.k.slice(0,-1)]+.18),k=q[5]||'pop',fl=Math.sin(t*3+n*1.7);let tx=0,sc=1,ro=(q[4]||0)+fl*1.5,op=cl(u*12);
   if(k=='pop')sc=.4+.6*bk(u/.36);if(k=='izq')tx=-(1-eo(u/.35))*700;if(k=='der')tx=(1-eo(u/.35))*700;if(k=='sello'){sc=1+1.3*(1-eo(u/.2));op=cl(u*9);ro=q[4]||0}
   d.style.opacity=op;d.style.transform=`translate(${tx}px,${k=='sello'?0:fl*6}px) rotate(${ro}deg) scale(${sc})`});
  const g=e.gs.filter(g=>g[0].a<=t+.08).pop()||e.gs[0];$('#sub').innerHTML=g.map(p=>`<span class="${t>=p.a?(t<p.b+.05?'on':'ya'):''}">${p.w}</span>`).join('')};

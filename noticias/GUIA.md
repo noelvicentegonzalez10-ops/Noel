@@ -38,6 +38,16 @@ Aprendido de un vídeo viral de En Plata: un dibujo nuevo casi cada segundo, jus
 **Texto:** Antes de cocinar en Nochebuena, mira el bote de pimienta. Lista de lotes en aesan.gob.es 👇 #alertaalimentaria #pimienta #nochebuena #cocina
 **Fuentes:** AESAN, [aviso general](https://www.aesan.gob.es/actualidad/actualidad-noticias/marcas-por-presencia-de-semillas-de-Abrus-precatorius), [pimienta](https://www.aesan.gob.es/alertas/2026_94_amp) y [sazonadores](https://www.aesan.gob.es/alertas/2026_95). Vuelve a mirarlas antes de publicar: la lista cambia.
 
+### 11-gordo (sustituye al 03)
+**Texto:** ¿Te ha tocado el Gordo? Mira esto antes de ir al banco 👇 #loteriadenavidad #elgordo #hacienda #decimo
+**Fuentes:** [Agencia Tributaria](https://sede.agenciatributaria.gob.es/Sede/no-residentes/irnr-sin-establecimiento-permanente/gravamen-especial-sobre-premios-loterias-apuestas.html), [OCU](https://www.ocu.org/consumo-familia/derechos-consumidor/consejos/compartir-loteria-navidad), [elDiario.es](https://www.eldiario.es/loteria-de-navidad/cobrar-premios-loteria-navidad-2026_1_13740797.html), [El Diario de Madrid](https://www.eldiariodemadrid.es/economia/decimo-compartido-loteria-navidad-2026-cobrar-hacienda-donaciones/20261218093444149870.html)
+
+### 12-pensiones (sustituye al 01)
+**Texto:** Tu pensión sube en enero. Mira cuánto te toca 👇 #pensiones #jubilacion #jubilados #españa
+**Fuentes:** [Ministerio](https://www.inclusion.gob.es/w/mas-de-10-6-millones-de-pensiones-contributivas-subiran-el-3-5-y-las-minimas-y-no-contributivas-lo-haran-entre-el-8-8-y-el-14-2-en-2027), [Hoy Aragón](https://www.hoyaragon.es/bolsillo/pension-minima-conyuge-cargo-1434-euros-2027/20261217091217155867.html), [Moncloa.com](https://www.moncloa.com/2026/12/17/pension-2027-pension-minima-3487944/)
+
+En los guiones, `72.000~setentaydosmil` muestra lo primero y usa lo segundo para calcular cuánto tarda la voz.
+
 ## Los 9 primeros vídeos
 
 ### 01-pensiones
