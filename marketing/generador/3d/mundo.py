@@ -225,7 +225,7 @@ class Perro:
         s.mo=empty((0,-.765,.24),s.head); 
         for rad,co,y,z in((.2,'#5a1518',0,0),(.115,'#f0707a',-.012,-.075)):
             V=[(rad*cos(pi+pi*i/16),y-.012,z*.3+rad*1.0*sin(pi+pi*i/16)*(1 if z==0 else .85)) for i in range(17)]; V+=[(x,y+.03,q) for x,_,q in V]; s_=17
-            poly(V,[tuple(range(17)),tuple(range(17,34))[::-1]]+[(i,i+17,i+18,i+1) for i in range(16)]+[(16,33,17,0)],mat(co),s.mo,(0,0,.06 if z==0 else z))
+            s.len=poly(V,[tuple(range(17)),tuple(range(17,34))[::-1]]+[(i,i+17,i+18,i+1) for i in range(16)]+[(16,33,17,0)],mat(co),s.mo,(0,0,.06 if z==0 else z))
         s.mt=box((.3,.03,.045),mat('#fffdf5',.3),(0,-.005,.045),s.mo,.01)
         s.mg=empty((0,-.77,.22),s.head); box((.38,.05,.15),mat('#fffdf5',.3),(0,0,0),s.mg,.02)
         for x in(-.1,0,.1): box((.014,.06,.15),K,(x,0,0),s.mg,0)
@@ -253,6 +253,7 @@ class Perro:
         for x,b in s.brows: b.rotation_euler=(0,x*{"angry":-.45,"sad":.45,"scared":.35}.get(face,.08),0); b.location.z=.9+{"angry":-.05,"scared":.1}.get(face,.02)
         op={"happy":1,"scared":1.15}.get(face,0)
         s.mo.scale=((1,1,.55+.5*talk) if face!='scared' else (.8,1,1.35)) if op else (0,0,0)
+        sc=face=='scared'; s.mo.rotation_euler=(0,pi if sc else 0,0); s.mo.location.z=.1 if sc else .24; s.mt.scale=(0,0,0) if sc else (1,1,1); s.len.scale=s.mt.scale
         s.mg.scale=(1,1,1) if face=="angry" else (0,0,0); s.ml.scale=(1,1,1) if face=="sad" else (0,0,0)
         return s
     def hide(s): s.root.location=(0,0,-500)

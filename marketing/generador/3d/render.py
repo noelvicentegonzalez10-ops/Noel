@@ -197,7 +197,7 @@ def cara(c,s):
     sundir(s,200,42); g=Dragon(); d=Perro()
     def f(u,t):
         k=E(u*1.6-.25); j=.025*sin(t*60)*(1-k); g.pose((-62.2,12.6,0),pi/2-.35,t,.95,flap=.15,head=(.75+.05*sin(t*6),.25*sin(t*4)*k,0),jaw=.12+.12*abs(sin(t*9))*k,pitch=0)
-        d.pose((-55.6+j,13,0),pi*1.5,face="scared" if u<.62 else "happy",armR=(1.9,-.2) if u<.62 else (.2,.15),armL=(1.9,-.2) if u<.62 else (.2,.15),t=t,talk=.6,blink=u>.6,head=(-.35,0,.0)); look(c,L((-57.2,-3.8,2.8),(-57.6,-2.2,3),E(u)),(-58.7,13,3.5),48)
+        d.pose((-56.5+j,12.6,0),pi*1.5,face="scared" if u<.62 else "happy",armR=(1.9,-.2) if u<.62 else (.2,.15),armL=(1.9,-.2) if u<.62 else (.2,.15),t=t,talk=.6,blink=u>.6,head=(-.35,0,.0)); look(c,L((-57.2,-3.8,2.8),(-57.6,-2.2,3),E(u)),(-58.7,13,3.5),48)
     return f
 @shot()
 def premio(c,s):
@@ -207,7 +207,7 @@ def premio(c,s):
     for i in range(6): e=empty(); m=mat('#ff4f74',.35,emit=.4); ball(.2,m,(-.14,0,.1),e,sub=2);ball(.2,m,(.14,0,.1),e,sub=2); box((.36,.3,.36),m,(0,0,-.05),e,.05,(0,pi/4,0)); H.append(e)
     def f(u,t):
         rel=E((u-.3)/.22); g.pose((-62.2,12.6,0),pi/2-.35,t,.95,flap=.2+.45*sin(t*11)*E(u*3-1),head=(.7-.25*rel,0,0),jaw=.4*(1-E(u*5-2.6))+.12*abs(sin(t*16))*(u>.55),bob=.5*abs(sin(t*9))*(u>.55))
-        d.pose((-55.4,13,0),pi*1.5,armR=(1.2+1.6*E(u*4),.1),armL=(1.2+1.6*E(u*4-1),.1),t=t,talk=.8,head=(-.3,0,0),scale=1); p0=Vector((-56.4,12.9,2.6));p1=Vector((-59.2,13,4.4)); p=p0.lerp(p1,rel); p.z+=1.3*sin(pi*rel); o.location=p; o.rotation_euler=(0,-t*10,0); o.scale=(1.1 if u<.54 else .001,)*3
+        d.pose((-56.4,12.6,0),pi*1.5,armR=(1.2+1.6*E(u*4),.1),armL=(1.2+1.6*E(u*4-1),.1),t=t,talk=.8,head=(-.3,0,0),scale=1); p0=Vector((-57.4,12.5,2.6));p1=Vector((-59.6,12.6,4.4)); p=p0.lerp(p1,rel); p.z+=1.3*sin(pi*rel); o.location=p; o.rotation_euler=(0,-t*10,0); o.scale=(1.1 if u<.54 else .001,)*3
         for i,h in enumerate(H): q=max(0,min(1,(u-.55)*2.6-i*.09)); h.location=(-61.5+i*.75+.2*sin(t*5+i),12,6.2+q*2.2); h.scale=(max(.001,1.3*sin(pi*min(1,q*1.05+.0))),)*3
         look(c,L((-57.2,-2.8,3),(-57.6,-1.8,3.2),E(u)),(-58.7,13,3.8),50)
     return f
