@@ -1,4 +1,4 @@
-// Uso: node historia.js 10-pimienta [--muestra carpeta]   -> videos/sin-audio/ID.mp4, portadas/ID.png y guion con tiempos
+// Uso: node historia.js 10-pimienta [--muestra carpeta]   -> videos/sin-audio/ID.mp4, y guion con tiempos (portada: portada.js)
 const {chromium}=require('playwright'),{spawn,execFileSync}=require('child_process'),fs=require('fs'),os=require('os'),path=require('path');
 const D=__dirname,id=process.argv[2],mu=process.argv[4],FPS=30,N=mu?1:4;
 (async()=>{const br=await Promise.all([...Array(N)].map(()=>chromium.launch()));
@@ -7,7 +7,6 @@ const D=__dirname,id=process.argv[2],mu=process.argv[4],FPS=30,N=mu?1:4;
  console.log('duración',tot.toFixed(1));
  if(mu){const fin=await ps[0].evaluate(()=>ES.map(e=>e.ini+e.dur-.15));let k=0;for(const t of [0,...fin]){await ps[0].evaluate(t=>pinta(t),t);await ps[0].screenshot({path:`${mu}/h_${String(k++).padStart(2,'0')}.png`})}}
  else{fs.writeFileSync(`${D}/historias/${id}-guion.txt`,g.map(([t,v])=>`${String(Math.floor(t/60))}:${String(Math.floor(t%60)).padStart(2,'0')}  ${v}`).join('\n')+'\n');
-  await ps[0].evaluate(()=>pinta(ES[0].dur-.1));await ps[0].screenshot({path:`${D}/portadas/${id}.png`});
   const n=Math.round(tot*FPS),tmp=fs.mkdtempSync(path.join(os.tmpdir(),'hist-'));
   // cada navegador hace un tramo; luego se unen
   await Promise.all(ps.map(async(p,j)=>{const a=Math.floor(n*j/N),b=Math.floor(n*(j+1)/N),ff=spawn('ffmpeg',['-y','-loglevel','error','-f','image2pipe','-c:v','mjpeg','-r',FPS,'-i','-','-an','-c:v','libx264','-preset','veryfast','-threads','1','-crf','19','-pix_fmt','yuv420p',`${tmp}/${j}.mp4`],{stdio:['pipe','inherit','inherit']}),ok=new Promise((r,x)=>ff.on('close',c=>c?x(Error('ffmpeg '+c)):r()));
