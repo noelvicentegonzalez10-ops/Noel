@@ -1,7 +1,8 @@
 <!DOCTYPE html><html lang="es"><meta charset="utf-8"><style>
 @font-face{font-family:Rubik;src:url(fuentes/rubik-latin-wght-normal.woff2);font-weight:300 900}
 *{box-sizing:border-box;margin:0}body{width:1080px;height:1920px;overflow:hidden;font-family:Rubik;color:#141B3C;position:relative}
-#fondo,#esc{position:absolute;inset:0}.obj{position:absolute;zoom:.91;transform-origin:50% 60%}
+#fondo,#esc{position:absolute;inset:0}/* Alejar o acercar todo el contenido: 1 = tamaño completo */
+#esc{transform:scale(.9);transform-origin:491px 820px}.obj{position:absolute;zoom:.91;transform-origin:50% 60%}
 .tit{position:absolute;left:40px;right:138px;top:262px;text-align:center;font-weight:900;font-size:112px;letter-spacing:-3px;white-space:nowrap}
 .tit em{font-style:normal;background:#6B3DF5;color:#fff;border-radius:26px;padding:0 24px 6px}.osc .tit{color:#fff}.osc .tit em{background:#FFDF3D;color:#141B3C}
 /* Zona libre de TikTok: x 40-930, y 180-1500 (derecha: botones; abajo: descripción) */
