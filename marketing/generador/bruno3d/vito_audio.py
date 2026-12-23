@@ -1,18 +1,21 @@
-"""Voz (Piper), música original y efectos de "Vito". Uso: python audio.py voz.onnx carpeta_salida [intro.wav mono 44.1k]"""
+"""Voz (Piper), música original y efectos de "Vito". Uso: python audio.py voz.onnx carpeta_salida"""
 import sys,json,subprocess,wave,os
 import numpy as np
-voz,out=sys.argv[1:3]; INTRO=sys.argv[3] if len(sys.argv)>3 else None; os.makedirs(out,exist_ok=True); SR=44100
+voz,out=sys.argv[1:3]; os.makedirs(out,exist_ok=True); SR=44100
 # (texto, [(trozo EN, *clave*)], subtítulo ES, pausa posterior)
 L=[
 ("Your family was just wiped out, by this guy!",["Your *FAMILY*","was just *WIPED OUT*","by this *GUY.*"],"A tu familia la acaba de liquidar este tipo.",.75),
 ("His name is Vito. Three cups. One ball.",["His name is *VITO.*","*THREE* cups.","*ONE* ball."],"Se llama Vito. Tres cubiletes. Una bola.",.6),
 ("Grandma bet all your savings.",["*GRANDMA* bet","all your *SAVINGS.*"],"La abuela apostó todos tus ahorros.",.7),
 ("But the ball is never there.",["But the *BALL*","is *NEVER* there."],"Pero la bola nunca está ahí.",.9),
-("So grandma, brings her own cups.",["So *GRANDMA*","brings her *OWN* cups."],"Así que la abuela trae sus cubiletes.",.8),
-("Much, bigger cups.",["*MUCH*","*BIGGER* cups."],"Mucho más grandes.",.9),
-("Round, and round, and round.",["*ROUND*","and *ROUND*","and *ROUND.*"],"Vueltas, y vueltas, y vueltas.",.5),
-("Where is Vito?",["Where is *VITO?*"],"¿Dónde está Vito?",1.5),
-("Ten years. No tricks.",["*TEN* years.","No *TRICKS.*"],"Diez años. Sin trucos.",1.9)]
+("But he forgot, about the dog.",["But he *FORGOT*","about the *DOG.*"],"",.8),
+("So the dog, puts on a suit.",["So the dog","puts on a *SUIT.*"],"",1.0),
+("And a dog, can smell the ball.",["And a dog","can *SMELL* the ball."],"",.8),
+("He wins the money. The hat. Even the pants!",["He wins the *MONEY.*","The *HAT.*","Even the *PANTS.*"],"",.9),
+("So Vito wants, one last prize.",["So Vito wants","one last *PRIZE.*"],"",1.0),
+("Surprise! It's the police.",["*SURPRISE!*","It's the *POLICE.*"],"",1.2),
+("Your family is free.",["Your family is *FREE.*"],"",.8),
+("Ten years. No tricks.",["*TEN* years.","No *TRICKS.*"],"",1.9)]
 def tts(i,txt):
     f=f"{out}/v{i}.wav"
     if not os.path.exists(f): subprocess.run([sys.executable,"-m","piper","-m",voz,"-f",f,"--length-scale","0.95"],input=txt.encode(),check=True,stderr=subprocess.DEVNULL)
@@ -66,15 +69,30 @@ def clunk(): x=tt(.2); return (np.sin(2*np.pi*310*x)+np.sin(2*np.pi*487*x)*.7+no
 def slide(a,b,d): x=tt(d); f=a*(b/a)**(x/d); p=2*np.pi*np.cumsum(f)/SR; return np.sign(np.sin(p))*.3*np.minimum(1,(d-x)/.05)
 def snore(): x=tt(.75); return np.convolve(noise(.75),np.ones(40)/40,"same")[:len(x)]*(1+np.sin(2*np.pi*28*x))*np.sin(np.pi*x/.75)*2.2
 c=[q[0] for q in tl[0]["en"]]
-if INTRO:
-    w=wave.open(INTRO); a=np.frombuffer(w.readframes(w.getnframes()),np.int16)/32768; add(mus,0,a/np.sqrt((a**2).mean())*.24); sigilo(len(a)/SR-.1,s[3])
-else: tema(0,s[1]); sigilo(s[1],s[3]); sigilo(s[3],s[4])
-for k,m in enumerate([57,60,64,69,68,69]): add(mus,s[4]+k*E*.9,brass(m,E*.85 if k<5 else .8),.26); add(mus,s[4]+k*E*.9,kick(),.5)
-c5=tl[5]["en"][1][0]; x=tt(c5-s[5]); add(mus,s[5],np.sin(2*np.pi*70*x)*x/x[-1],.4)
-tema(s[6],s[7])
-for k in range(8): add(mus,s[7]+k*.12,snare(),.12+.02*k)
-for k,m in enumerate([69,73,76,81]): add(mus,s[7]+1.0+k*.12,brass(m,.14 if k<3 else .7),.28)
-tema(s[8],DUR-.8)
+# tema de trilero: ragtime alegre original (tuba, banjo, clarinete y palmas)
+RAG=[[48,(64,67,72)],[45,(61,64,67)],[50,(66,69,72)],[43,(65,67,71)],[48,(64,67,72)],[45,(61,64,67)],[50,(66,69,72)],[43,(65,67,71)]]
+RM=[76,75,76,79,None,76,72,None, 73,None,76,79,81,79,76,73, 74,73,74,78,None,81,78,74, 77,76,74,71,67,None,69,71,
+    72,None,76,79,84,None,79,76, 81,80,81,79,76,None,73,76, 78,None,81,78,74,76,78,81, 79,77,74,71,72,None,84,None]
+def clar(m,d):
+    x=tt(d); f=mf(m)*(1-.05*np.exp(-x*45))*(1+.005*np.sin(2*np.pi*6*x)); p=2*np.pi*np.cumsum(f)/SR
+    return (np.sin(p)+.42*np.sin(3*p)+.2*np.sin(5*p)+.08*np.sin(2*p))*np.minimum(1,x/.012)*np.minimum(1,(d-x)/.03)*.55
+def palma(): x=tt(.09); return noise(.09)[:len(x)]*np.exp(-x*45)
+def rag(a,b,lead=1,e=.148):
+    k=0;t=a
+    while t<b-.03:
+        r,ch=RAG[(k//8)%8]; h=t+(.022 if k%2 else 0)
+        if k%4==0: add(mus,h,pizz(r-(5 if k%8==4 else 0),.4),.8); add(mus,h,kick(),.35)
+        if k%4==2:
+            for n,c in enumerate(ch): add(mus,h+n*.006,pizz(c,.18),.24)
+            add(mus,h,palma(),.35*lead+.1)
+        if k%2: add(mus,h,hat(),.22)
+        m=RM[k%64]
+        if m and lead: add(mus,h,clar(m,e*.92),.3); add(mus,h,pizz(m,.2),.12)
+        t+=e;k+=1
+rag(0,s[3]); rag(s[3],s[4],0)
+for k,m in enumerate([60,64,67,72,76,79]): add(mus,s[4]+k*.15,clar(m,.14 if k<5 else .7),.35); add(mus,s[4]+k*.15,pizz(m-12),.4)
+sigilo(s[4]+1.0,s[5]); sigilo(s[5],s[6]); rag(s[6],s[7],0); rag(s[7],s[9])
+c9=s[9]+.5; add(mus,s[9],brass(50,.45),.3); rag(c9+.4,s[11],1); rag(s[11],DUR-.8,1)
 def pop(f=500): x=tt(.12); return np.sin(2*np.pi*(f*x+f*4*x*x))*np.exp(-x*22)
 add(fx,c[1]-.25,slide(1500,300,.3),.2); add(fx,c[1]+.05,boom(),1); add(fx,c[1]+.45,whoosh(.35),.8); add(fx,c[2],whoosh(),.5); add(fx,c[2]+.75,bell(98,.8),.3)
 e=tl[1]["en"]
@@ -83,12 +101,22 @@ for k in range(5): add(fx,e[1][0]+.6+k*.26,whoosh(.22),.5)
 add(fx,e[2][0],pop(700),.6); add(fx,tl[2]["en"][1][0]+.15,boom(),.4)
 for k in range(3): add(fx,s[3]+.15+k*.22,pop(380+k*70),.6)
 add(fx,tl[3]["en"][1][0]+.2,bell(93,.8),.35)
-add(fx,tl[4]["en"][1][0]+.05,whoosh(.4),.7); add(fx,tl[4]["en"][1][0]+.4,bell(98,.8),.35)
-add(fx,s[5],slide(1400,250,c5-s[5]+.05),.22); add(fx,c5+.08,boom(),1.3); add(fx,c5+.6,clunk(),.5); add(fx,c5+.75,clunk(),.5)
-k=0
-while s[6]+k*.27<s[7]-.1: add(fx,s[6]+k*.27,whoosh(.25),.6); k+=1
-for k in range(2): add(fx,s[7]+.27+k*.36,pop(330),.7)
-add(fx,s[7]+1.0,boom(),.6); add(fx,s[8]+.02,clunk(),1); add(fx,s[8]+.05,boom(),.4); add(fx,tl[8]["fin"]+.25,bell(98,.8),.35); add(fx,DUR-.75,boom(),.9)
+def guau(): x=tt(.16); f=420*np.exp(-x*5)+180; return np.tanh(3*np.sin(2*np.pi*np.cumsum(f)/SR))*np.sin(np.pi*x/.16)*.5
+add(fx,s[4]+.15,whoosh(.4),.5); add(fx,tl[4]["fin"]+.12,guau(),.7); add(fx,tl[4]["fin"]+.34,guau(),.7)
+e=tl[5]["en"][1][0]; add(fx,e-.05,whoosh(.4),.9); add(fx,e+.05,pop(300),.7); add(fx,e+.45,bell(98,.8),.35)
+for k in range(5): add(fx,s[6]+.35+k*.13,noise(.06)*np.sin(np.pi*np.arange(int(.06*SR))/(.06*SR)),.22)
+e=tl[6]["en"][1][0]; add(fx,e,bell(93,.8),.4); add(fx,e+.05,guau(),.6)
+e=tl[7]["en"]
+for k in range(5): add(fx,e[0][0]+.4+k*.1,clunk(),.35)
+add(fx,e[1][0],whoosh(.4),.7); add(fx,e[2][0],slide(500,1500,.35),.25); add(fx,e[2][0]+.4,pop(260),.6)
+e=tl[8]
+for k in range(6): add(fx,e["en"][1][0]+.05+k*.12,clunk(),.2)
+for k in range(8): add(fx,s[8]+k*.17,bell(88+k%3*4,.4),.12)
+add(fx,e["fin"]+.52,clunk(),1.1); add(fx,e["fin"]+.54,boom(),.7)
+add(fx,s[9]+.4,whoosh(.4),.8); add(fx,s[9]+.86,boom(),1)
+for k in range(5): add(fx,s[9]+.95+k*.34,slide(700,1000,.17),.16); add(fx,s[9]+1.12+k*.34,slide(1000,700,.17),.16)
+add(fx,s[10]+.12,whoosh(.4),.8); add(fx,s[10]+.7,guau(),.5); add(fx,s[10]+.95,guau(),.5)
+add(fx,s[11]+.02,clunk(),1); add(fx,s[11]+.05,boom(),.4); add(fx,tl[11]["fin"]+.25,bell(98,.8),.35); add(fx,DUR-.75,boom(),.9)
 for t,a in vs: add(voc,t,a/np.sqrt((a**2).mean())*.17)
 env=np.convolve(np.abs(voc)>.02,np.ones(6000)/6000,"same"); mix=voc+mus*(.55-.33*np.minimum(1,env*1.6))+fx*.5
 mix=np.tanh(mix[:int(DUR*SR)]*1.35); mix/=abs(mix).max()/.93

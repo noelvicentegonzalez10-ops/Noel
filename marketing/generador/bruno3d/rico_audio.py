@@ -1,7 +1,7 @@
-"""Voz (Piper), música original y efectos de "Rico". Uso: python audio.py voz.onnx carpeta_salida [intro.wav mono 44.1k]"""
+"""Voz (Piper), música original y efectos de "Rico". Uso: python audio.py voz.onnx carpeta_salida"""
 import sys,json,subprocess,wave,os
 import numpy as np
-voz,out=sys.argv[1:3]; INTRO=sys.argv[3] if len(sys.argv)>3 else None; os.makedirs(out,exist_ok=True); SR=44100
+voz,out=sys.argv[1:3]; os.makedirs(out,exist_ok=True); SR=44100
 # (texto, [(trozo EN, *clave*)], subtítulo ES, pausa posterior)
 L=[
 ("Your mother's life was just taken, by this guy!",["Your *MOTHER'S* life","was just *TAKEN*","by this *GUY.*"],"",.75),
@@ -65,11 +65,29 @@ def clunk(): x=tt(.2); return (np.sin(2*np.pi*310*x)+np.sin(2*np.pi*487*x)*.7+no
 def slide(a,b,d): x=tt(d); f=a*(b/a)**(x/d); p=2*np.pi*np.cumsum(f)/SR; return np.sign(np.sin(p))*.3*np.minimum(1,(d-x)/.05)
 def snore(): x=tt(.75); return np.convolve(noise(.75),np.ones(40)/40,"same")[:len(x)]*(1+np.sin(2*np.pi*28*x))*np.sin(np.pi*x/.75)*2.2
 c=[q[0] for q in tl[0]["en"]]
-if INTRO:
-    w=wave.open(INTRO); a=np.frombuffer(w.readframes(w.getnframes()),np.int16)/32768; add(mus,0,a/np.sqrt((a**2).mean())*.24); sigilo(len(a)/SR-.1,s[4])
-else: tema(0,s[1]); sigilo(s[1],s[4])
+# tema de trilero: ragtime alegre original (tuba, banjo, clarinete y palmas)
+RAG=[[48,(64,67,72)],[45,(61,64,67)],[50,(66,69,72)],[43,(65,67,71)],[48,(64,67,72)],[45,(61,64,67)],[50,(66,69,72)],[43,(65,67,71)]]
+RM=[76,75,76,79,None,76,72,None, 73,None,76,79,81,79,76,73, 74,73,74,78,None,81,78,74, 77,76,74,71,67,None,69,71,
+    72,None,76,79,84,None,79,76, 81,80,81,79,76,None,73,76, 78,None,81,78,74,76,78,81, 79,77,74,71,72,None,84,None]
+def clar(m,d):
+    x=tt(d); f=mf(m)*(1-.05*np.exp(-x*45))*(1+.005*np.sin(2*np.pi*6*x)); p=2*np.pi*np.cumsum(f)/SR
+    return (np.sin(p)+.42*np.sin(3*p)+.2*np.sin(5*p)+.08*np.sin(2*p))*np.minimum(1,x/.012)*np.minimum(1,(d-x)/.03)*.55
+def palma(): x=tt(.09); return noise(.09)[:len(x)]*np.exp(-x*45)
+def rag(a,b,lead=1,e=.148):
+    k=0;t=a
+    while t<b-.03:
+        r,ch=RAG[(k//8)%8]; h=t+(.022 if k%2 else 0)
+        if k%4==0: add(mus,h,pizz(r-(5 if k%8==4 else 0),.4),.8); add(mus,h,kick(),.35)
+        if k%4==2:
+            for n,c in enumerate(ch): add(mus,h+n*.006,pizz(c,.18),.24)
+            add(mus,h,palma(),.35*lead+.1)
+        if k%2: add(mus,h,hat(),.22)
+        m=RM[k%64]
+        if m and lead: add(mus,h,clar(m,e*.92),.3); add(mus,h,pizz(m,.2),.12)
+        t+=e;k+=1
+rag(0,s[3]); sigilo(s[3],s[4])
 c5=tl[5]["en"][1][0]; x=tt(c5-s[4]); add(mus,s[4],np.sin(2*np.pi*65*x)*(.4+.6*(np.sin(2*np.pi*2.2*x)>0))*x/x[-1],.4)
-tema(c5+.1,DUR-.8)
+rag(c5+.25,DUR-.8)
 def pop(f=500): x=tt(.12); return np.sin(2*np.pi*(f*x+f*4*x*x))*np.exp(-x*22)
 add(fx,c[1]-.1,whoosh(.25),.9); add(fx,c[1]+.06,clunk(),.7); add(fx,c[1]+.25,whoosh(.4),.8); add(fx,c[2],whoosh(),.5); add(fx,c[2]+.75,bell(98,.8),.3)
 for k,q in enumerate(tl[1]["en"]): add(fx,q[0],pop(420+k*120),.7)
