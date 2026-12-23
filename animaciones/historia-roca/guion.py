@@ -1,0 +1,15 @@
+LINES=[
+"This thirsty farmer feeds his last water to a rock, and the whole village can't stop laughing.",
+"Every single night, spoon by spoon, he fills one tiny crack.",
+"Then he tucks the rock in, and kisses it goodnight.",
+"Is your rock still thirsty? asks the neighbor, chugging a whole jug in his face.",
+"The farmer licks his dry lips, and gives the rock his very last drop.",
+"Even the mayor comes to see. He laughs until he cries.",
+"If that rock ever gives you water, he roars, you can have my house!",
+"Ten thousand spoonfuls later, the farmer finally speaks. Tonight, it gets cold.",
+"That night, everything freezes. The neighbor's jug bursts with a bang!",
+"Then the rock starts to creak.",
+"Water grows when it turns to ice. And ten thousand spoonfuls just split the rock wide open!",
+"Behind it, a hidden spring, big enough for the whole village.",
+"Now the mayor is begging for a drink. So the farmer smiles, and hands him a spoon.",
+]
