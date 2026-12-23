@@ -1,0 +1,30 @@
+// Historia: cada escena tiene título, fondo y texto. {x} marca el momento exacto en que entra el objeto x.
+// Objeto: [dibujo, x, y, ancho, giro, entrada]   entrada: pop (por defecto) | izq | der | sello
+HISTORIA={id:"10-pimienta",cierre:["Mira el *lote*","antes de cocinar"],fuente:"Fuente: AESAN, alertas del 18 y el 21 de diciembre de 2026",
+escenas:[
+{f:'menta',t:"Mira tu *pimienta*",v:"{a}Si tienes en casa un bote de cinco pimientas, {b}no lo uses {c}sin mirar esto.",
+ o:{a:[DIB.molinillo(),290,450,500,-4],b:[DIB.alto(),90,820,280,-8],c:[DIB.lupa(),700,760,320,0,'der']}},
+{f:'sol',t:"Puede llevar *esto*",v:"{a}Dentro puede haber semillas {b}muy tóxicas. {c}Lo avisa Seguridad Alimentaria.",
+ o:{a:[DIB.semillas(),120,480,460],b:[DIB.peligro(),620,520,340,6],c:[sello('ALERTA OFICIAL'),230,990,620,-4,'sello']}},
+{f:'violeta',t:"",v:"{a}Te cuento {b}si te afecta.",o:{a:[DIB.logo(),90,600,900],b:[DIB.molinillo(),400,860,280,8]}},
+{f:'menta',t:"Qué ha *pasado*",v:"{a}La semilla se llama {b}Abrus precatorius. {c}Ha aparecido en pimienta rosa {d}que venía de Brasil.",
+ o:{a:[DIB.semilla(),90,480,250],b:[carta('Abrus precatorius',V,W,58),370,555,630],c:[DIB.rosa(),150,800,370,-4],d:[DIB.brasil(),590,810,360,5,'der']}},
+{f:'sol',t:"Dónde *está*",v:"Hay lotes afectados {a}de cinco pimientas, {b}de pimienta rosa, {c}de patés {d}y de un pollo preparado.",
+ o:{a:[DIB.molinillo(),160,450,330,-3],b:[DIB.rosa(),590,450,330,3],c:[DIB.pate(),160,830,330],d:[DIB.pollo(),590,830,350]}},
+{f:'menta',t:"Las *marcas*",v:"Hay lotes {a}de Carrefour, {b}Dani, {c}Bonpreu, {d}Dino, {e}Gourmet {f}o El Corte Inglés. {g}Y hay más.",
+ o:{a:[carta('Carrefour'),90,480,430],b:[carta('Dani'),560,480,430],c:[carta('Bonpreu'),90,660,430],d:[carta('Dino'),560,660,430],e:[carta('Gourmet'),90,840,430],f:[carta('El Corte Inglés',W,T,48),560,840,430],g:[sello('LA LISTA SIGUE',S),280,1035,520,-4,'sello']}},
+{f:'violeta',t:"Ojo: no *todos*",v:"{a}Pero no son todos los botes. {b}Lo que importa {c}es el número de lote.",
+ o:{a:[DIB.botes(),110,470,860],b:[DIB.lote(),190,850,700,-3],c:[DIB.circulo(),410,885,520,-3]}},
+{f:'menta',t:"Cómo *es*",v:"{a}La semilla es roja, {b}muy brillante, {c}y tiene una mancha negra. {d}Mide algo más de medio centímetro.",
+ o:{a:[DIB.semilla(),310,440,460],b:[DIB.brillo(),70,440,290],c:[DIB.flecha(),770,480,220,0,'der'],d:[DIB.regla(),200,975,680]}},
+{f:'sol',t:"Qué puede *darte*",v:"Puede dar {a}dolor de barriga, {b}vómitos {c}y diarrea. {d}Y suele tardar {e}de uno a tres días.",
+ o:{a:[DIB.barriga(),60,480,300],b:[DIB.mareo(),390,480,300],c:[DIB.papel(),730,490,260],d:[DIB.reloj(),110,880,250],e:[DIB.dias(),420,895,570,0,'der']}},
+{f:'menta',t:"Qué *haces*",v:"{a}Busca tu lote en la web {b}de la AESAN. {c}Si está en la lista, {d}no lo comas.",
+ o:{a:[DIB.web(),60,480,520],b:[carta('¿Tu lote?',S),120,900,400,-3],c:[DIB.molinillo(),640,560,330,3],d:[DIB.prohibido(),620,570,370,0,'sello']}},
+{f:'violeta',t:"¿Ya lo *comiste*?",v:"{a}Y si ya lo comiste {b}y te encuentras mal, {c}ve a un centro de salud.",
+ o:{a:[DIB.pollo(),70,540,330],b:[DIB.mareo(),390,700,340],c:[DIB.salud(),700,520,320,0,'der']}},
+{f:'sol',t:"¿Te *afecta*?",v:"{a}¿Tu lote está en la lista? Te afecta. {b}¿No está? De momento, no. {c}Pero vuelve a mirar: la lista va creciendo.",
+ o:{a:[fila('si','Tu lote está en la lista'),90,480,900,0,'der'],b:[fila('no','Tu lote no está, de momento'),90,710,900,0,'der'],c:[fila('ojo','La lista va creciendo'),90,940,900,0,'der']}},
+{f:'menta',t:"*Pásaselo*",v:"{a}Pásaselo a quien cocine {b}en Nochebuena.",
+ o:{a:[DIB.cocinero(),415,465,250],b:[DIB.cena(),120,800,840]}}
+]};

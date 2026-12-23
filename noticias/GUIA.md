@@ -28,6 +28,16 @@ Noticias de España explicadas en medio minuto: qué cambia, cuánto y si te afe
 Los vídeos sin audio duran 23 segundos y están en `videos/sin-audio/`. Al subirlos, añade un sonido en tendencia desde TikTok.
 En `videos/` quedan los cuatro primeros con voz, con el diseño anterior.
 
+## Formato nuevo: historia (a partir del vídeo 10)
+Aprendido de un vídeo viral de En Plata: un dibujo nuevo casi cada segundo, justo cuando se nombra; frases muy cortas; personajes; subtítulos palabra a palabra; y un final para compartir.
+- Guion y dibujos: `historias/10-pimienta.js`. `{a}` marca cuándo entra cada dibujo. Biblioteca en `dibujos.js`.
+- Generar: `node historia.js 10-pimienta`. También crea el guion con tiempos en `historias/`.
+- Voz: lee los subtítulos según se iluminan.
+
+### 10-pimienta
+**Texto:** Antes de cocinar en Nochebuena, mira el bote de pimienta. Lista de lotes en aesan.gob.es 👇 #alertaalimentaria #pimienta #nochebuena #cocina
+**Fuentes:** AESAN, [aviso general](https://www.aesan.gob.es/actualidad/actualidad-noticias/marcas-por-presencia-de-semillas-de-Abrus-precatorius), [pimienta](https://www.aesan.gob.es/alertas/2026_94_amp) y [sazonadores](https://www.aesan.gob.es/alertas/2026_95). Vuelve a mirarlas antes de publicar: la lista cambia.
+
 ## Los 9 primeros vídeos
 
 ### 01-pensiones
