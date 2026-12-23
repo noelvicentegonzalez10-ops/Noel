@@ -3,6 +3,7 @@ const {chromium}=require('playwright'),D=__dirname;
 const P={
 '10-pimienta':{f:'sol',t:['¿Tienes esta','*pimienta*?'],s:'Míralo antes de cocinar',o:"[[DIB.molinillo(),110,810,500,-6],[DIB.semillas(),590,790,370,8],[sello('ALERTA'),560,1190,420,-6]]"},
 '11-gordo':{f:'menta',t:['¿Te tocó','el *Gordo*?'],s:'No vayas al banco sin ver esto',o:"[[DIB.decimo(),130,830,820,-6],[DIB.monedas(),110,1140,290,0],[carta('−72.000 €',R,T,92),420,1230,560,-4]]"},
+'13-movil':{f:'sol',t:['Te suben','el *móvil*'],s:'Y puedes irte sin penalización',o:"[[DIB.telefono(),130,870,400,-7],[DIB.candado(),590,860,330,6],[carta('ENERO',R,T,120),440,1235,540,-5]]"},
 '12-pensiones':{f:'violeta',t:['Tu *pensión*','sube en enero'],s:'Mira cuánto te toca',o:"[[DIB.pareja(),110,830,640,0],[DIB.sube(),720,830,270,0],[carta('+3,5 %',S,T,120),470,1190,500,-5]]"}};
 (async()=>{const b=await chromium.launch(),ids=process.argv.slice(2);
  for(const id of ids.length?ids:Object.keys(P)){const p=await b.newPage({viewport:{width:1080,height:1920}});await p.goto('file://'+D+'/motor.html');

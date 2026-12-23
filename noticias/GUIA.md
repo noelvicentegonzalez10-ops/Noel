@@ -38,6 +38,11 @@ Aprendido de un vídeo viral de En Plata: un dibujo nuevo casi cada segundo, jus
 **Texto:** Si vas a cocinar en Nochebuena, mira antes el bote de pimienta 🌶️ Hay lotes con semillas tóxicas, pero no son todos. La lista oficial está en aesan.gob.es. ¿Tienes alguno en casa? Te leo 👇 #alertaalimentaria #pimienta #nochebuena #cocina #noticias
 **Fuentes:** AESAN, [aviso general](https://www.aesan.gob.es/actualidad/actualidad-noticias/marcas-por-presencia-de-semillas-de-Abrus-precatorius), [pimienta](https://www.aesan.gob.es/alertas/2026_94_amp) y [sazonadores](https://www.aesan.gob.es/alertas/2026_95). Vuelve a mirarlas antes de publicar: la lista cambia.
 
+### 13-movil
+**Texto:** En enero te suben el móvil 📱 Vodafone el 1, Orange el 11 y Movistar el 13. Y si no aceptas la subida, puedes irte sin penalización, aunque tengas permanencia. Mira la fecha de tu aviso. ¿Con qué compañía estás? 👇 #movil #movistar #vodafone #orange #noticias
+
+Fuentes (resúmenes de prensa, no los comunicados de las compañías): [Movilforum](https://movilforum.com/movistar-orange-y-vodafone-subiran-tarifas-en-enero-vodafone-aplicara-hasta-348-euros-mas-al-mes-desde-el-1-de-enero/) · [El Output](https://eloutput.com/noticias/general/movistar-orange-y-vodafone-suben-precios-en-enero-hasta-7-euros-mas-al-mes-en-orange/) · [Hoy Aragón](https://www.hoyaragon.es/innovacion/movistar-vodafone-orange-suben-precios-enero-2027/20261203071125154723.html)
+
 ### 11-gordo (sustituye al 03)
 **Texto:** ¿Te ha tocado el Gordo? No vayas al banco sin ver esto 💸 De 400.000 € te quedan 328.000 €. Y si lo compartes, que os apunten a todos. ¿Con quién llevabas tú el décimo? 👇 #loteriadenavidad #elgordo #hacienda #decimo #noticias
 **Fuentes:** [Agencia Tributaria](https://sede.agenciatributaria.gob.es/Sede/no-residentes/irnr-sin-establecimiento-permanente/gravamen-especial-sobre-premios-loterias-apuestas.html), [OCU](https://www.ocu.org/consumo-familia/derechos-consumidor/consejos/compartir-loteria-navidad), [elDiario.es](https://www.eldiario.es/loteria-de-navidad/cobrar-premios-loteria-navidad-2026_1_13740797.html), [El Diario de Madrid](https://www.eldiariodemadrid.es/economia/decimo-compartido-loteria-navidad-2026-cobrar-hacienda-donaciones/20261218093444149870.html)
