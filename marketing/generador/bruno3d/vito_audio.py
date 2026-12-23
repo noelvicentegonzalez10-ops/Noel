@@ -1,7 +1,7 @@
 """Voz (Piper), música original y efectos de "Vito". Uso: python audio.py voz.onnx carpeta_salida"""
 import sys,json,subprocess,wave,os
 import numpy as np
-voz,out=sys.argv[1:3]; os.makedirs(out,exist_ok=True); SR=44100
+voz,out=sys.argv[1:3]; INTRO=sys.argv[3] if len(sys.argv)>3 else None; os.makedirs(out,exist_ok=True); SR=44100
 # (texto, [(trozo EN, *clave*)], subtítulo ES, pausa posterior)
 L=[
 ("Your family was just wiped out, by this guy!",["Your *FAMILY*","was just *WIPED OUT*","by this *GUY.*"],"A tu familia la acaba de liquidar este tipo.",.75),
@@ -89,7 +89,10 @@ def rag(a,b,lead=1,e=.148):
         m=RM[k%64]
         if m and lead: add(mus,h,clar(m,e*.92),.3); add(mus,h,pizz(m,.2),.12)
         t+=e;k+=1
-rag(0,s[3]); rag(s[3],s[4],0)
+if INTRO:  # wav mono 44.1k: su bajada de ritmo (segundo CAIDA) se alinea con el final del gancho
+    w=wave.open(INTRO); a=np.frombuffer(w.readframes(w.getnframes()),np.int16)/32768; CAIDA=float(sys.argv[4]); a=a[int((CAIDA-s[1])*SR):].copy()
+    n=int(.5*SR); a[-n:]*=np.linspace(1,0,n); a[:200]*=np.linspace(0,1,200); add(mus,0,a/np.sqrt((a[:int(s[1]*SR)]**2).mean())*.27); sigilo(len(a)/SR-.35,s[4])
+else: rag(0,s[3]); rag(s[3],s[4],0)
 for k,m in enumerate([60,64,67,72,76,79]): add(mus,s[4]+k*.15,clar(m,.14 if k<5 else .7),.35); add(mus,s[4]+k*.15,pizz(m-12),.4)
 sigilo(s[4]+1.0,s[5]); sigilo(s[5],s[6]); rag(s[6],s[7],0); rag(s[7],s[9])
 c9=s[9]+.5; add(mus,s[9],brass(50,.45),.3); rag(c9+.4,s[11],1); rag(s[11],DUR-.8,1)
