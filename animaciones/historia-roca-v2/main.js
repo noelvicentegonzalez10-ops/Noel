@@ -96,7 +96,7 @@ const SUB = []; for (const l of TM.lines) { let c = []; const push = (end) => { 
 SUB.forEach((s, i) => { s.a -= .03; const n = SUB[i + 1]; s.b = n ? Math.min(n.a - .03, s.b + .35) : s.b + .8; });
 function subs(t) { const s = SUB.find(s => t >= s.a && t < s.b); if (!s) return; const k = back((t - s.a) / .13, 2.2), z = .86 + .14 * k; out.save(); out.translate(W / 2, H * .715); out.scale(z, z); out.font = '700 92px Fredoka'; const w = out.measureText(s.x).width; if (w > 940) out.scale(940 / w, 940 / w); out.textAlign = 'center'; out.textBaseline = 'middle'; out.lineJoin = 'round'; out.shadowColor = 'rgba(0,0,0,.55)'; out.shadowBlur = 14; out.shadowOffsetY = 7; out.strokeStyle = '#2a2320'; out.lineWidth = 17; out.strokeText(s.x, 0, 0); out.shadowColor = 'transparent'; out.fillStyle = '#fff'; out.fillText(s.x, 0, 0); out.restore(); }
 
-const HX = { D, K, G, C, W, HH: H, mix, back, ramp, ss, io, bump, cl, S, def, laugh, person, waterer, farmerBowl, layer, mat, pt, crackAt, talk, quake, sign, boom, creak, glints, dust, burst, spray, w0, turn, proj, rays, setChunks, speed, out, lx, toC, sd }, SH = SHOTS(HX);
+const HX = { D, K, G, C, W, HH: H, mix, back, ramp, ss, io, bump, cl, S, def, laugh, person, waterer, farmerBowl, layer, mat, pt, crackAt, talk, quake, sign, boom, creak, glints, dust, burst, spray, w0, turn, proj, rays, setChunks, speed, out, lx, toC, sd, setCam, setT: t => { T = t; }, cam3: cam }, SH = SHOTS(HX);
 window.HX = HX; window.still = shot => { SH.splice(0, SH.length, { b: 99, env: {}, ...shot }); frame(0); };
 window.shots = SH.map(s => s.b); window.dur = TM.dur;
 window.frame = t => {
