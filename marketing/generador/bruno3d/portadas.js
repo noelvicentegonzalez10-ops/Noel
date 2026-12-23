@@ -1,7 +1,7 @@
-// npm run build && node portadas.js carpeta_salida [es]   -> portada-{vito,rico,hugo}.png (1080x1920; lo importante cabe en el recorte 3:4 del perfil)
+// npm run build && node portadas.js carpeta_salida [es|en] [solo_una]   -> portada-{vito,rico,hugo}.png (1080x1920; lo importante cabe en el recorte 3:4 del perfil)
 const {chromium}=require('playwright'),fs=require('fs'),out=process.argv[2];fs.mkdirSync(out,{recursive:true});
-const P={vito:['HE WIPED OUT','YOUR *FAMILY*','VITO','THE HUSTLER'],rico:['HE TOOK YOUR',"*MOTHER'S LIFE*",'RICO','THE PICKPOCKET'],hugo:['HE BURIED YOUR','*BROTHER ALIVE*','HUGO','THE LANDLORD']};
-if(process.argv[3]=='es')Object.assign(P,{vito:['HA BORRADO','A TU *FAMILIA*','VITO','EL TRILERO'],rico:['LE HA QUITADO LA VIDA','*A TU MADRE*','RICO','EL CARTERISTA'],hugo:['HA ENTERRADO VIVO','*A TU HERMANO*','HUGO','EL CASERO']});const suf=process.argv[3]=='es'?'-es':'';
+const P={vito:['HE WIPED OUT','YOUR *FAMILY*','VITO','THE HUSTLER'],rico:['HE TOOK YOUR',"*MOTHER'S LIFE*",'RICO','THE PICKPOCKET'],hugo:['HE BURIED YOUR','*BROTHER ALIVE*','HUGO','THE LANDLORD'],dormir:['WHAT IF YOU','*NEVER SLEPT?*','YOUR BODY','AFTER 11 DAYS']};
+if(process.argv[3]=='es')Object.assign(P,{vito:['HA BORRADO','A TU *FAMILIA*','VITO','EL TRILERO'],rico:['LE HA QUITADO LA VIDA','*A TU MADRE*','RICO','EL CARTERISTA'],hugo:['HA ENTERRADO VIVO','*A TU HERMANO*','HUGO','EL CASERO'],dormir:['¿Y SI DEJAS','*DE DORMIR?*','TU CUERPO','TRAS 11 DÍAS']});if(process.argv[4])for(const k in P)if(k!=process.argv[4])delete P[k];const suf=process.argv[3]=='es'?'-es':'';
 (async()=>{const b=await chromium.launch({args:['--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});
 await Promise.all(Object.entries(P).map(async([k,[a,c,n,r]])=>{const p=await b.newPage({viewport:{width:1080,height:1920}});p.setDefaultTimeout(120000);p.on('pageerror',e=>console.log(k,e.message));await p.goto('file://'+__dirname+'/'+k+'.html');
 await p.evaluate(([a,c,n,r])=>{setTL({dur:9,lineas:[0,1].map(i=>({t:i*4,fin:i*4+3,en:[[i*4,''],[i*4+1,''],[i*4+2,'']]}))});render(-1);
