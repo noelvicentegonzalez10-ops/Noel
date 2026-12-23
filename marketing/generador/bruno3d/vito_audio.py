@@ -122,6 +122,13 @@ add(fx,s[10]+.12,whoosh(.4),.8); add(fx,s[10]+.7,guau(),.5); add(fx,s[10]+.95,gu
 add(fx,s[11]+.02,clunk(),1); add(fx,s[11]+.05,boom(),.4); add(fx,tl[11]["fin"]+.25,bell(98,.8),.35); add(fx,DUR-.75,boom(),.9)
 for t,a in vs: add(voc,t,a/np.sqrt((a**2).mean())*.17)
 env=np.convolve(np.abs(voc)>.02,np.ones(6000)/6000,"same"); mix=voc+mus*(.55-.33*np.minimum(1,env*1.6))+fx*.5
+if os.environ.get("SOLO_FX"):  # sin voz ni música: efectos + pop en cada subtítulo + ambiente
+    X=np.arange(len(fx))/SR
+    def ruido(fc): z=np.fft.rfft(np.random.default_rng(3).standard_normal(len(fx))); z[int(fc*len(fx)/SR):]=0; z=np.fft.irfft(z,len(fx)); return z/z.std()
+    amb=ruido(500)*.05*(1+.5*np.sin(2*np.pi*.13*X)); [add(fx,k*2.7+1.1,slide(2300,3100,.07),.05) for k in range(int(DUR/2.7))]
+    for l in tl:
+        for q in l["en"]: add(fx,q[0],pop(420 if "*" in q[1] else 330),.32)
+    mix=fx*.8+amb
 mix=np.tanh(mix[:int(DUR*SR)]*1.35); mix/=abs(mix).max()/.93
-w=wave.open(f"{out}/mix.wav","wb"); w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((mix*32767).astype(np.int16).tobytes()); w.close()
+w=wave.open(f"{out}/"+("fx.wav" if os.environ.get("SOLO_FX") else "mix.wav"),"wb"); w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((mix*32767).astype(np.int16).tobytes()); w.close()
 print(DUR); [print(l["t"],l["fin"],l["en"]) for l in tl]

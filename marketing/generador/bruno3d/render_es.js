@@ -1,0 +1,8 @@
+// ESCENA=hugo node render_es.js tl.json carpeta_salida [t1,t2,...]   versión española a partir de los fotogramas ingleses:
+// f/NNNNN.jpg = fotograma entero (escenas con carteles), s/NNNNN.jpg = solo la franja del subtítulo (y 1250-1450). Se montan con montar_es.py
+const {chromium}=require('playwright'),fs=require('fs');const [,,tl,out,ts]=process.argv,N=process.env.ESCENA,X=JSON.parse(fs.readFileSync(__dirname+'/es.json'))[N],d=JSON.parse(fs.readFileSync(tl));
+d.lineas.forEach((l,i)=>{if(l.en.length!=X.lineas[i].length)throw 'trozos '+i;l.sub=l.en.map((x,k)=>[x[0],X.lineas[i][k]])});for(const k of['f','s'])fs.mkdirSync(out+'/'+k,{recursive:true});
+const n=Math.round(d.dur*30),lin=t=>{let i=0;d.lineas.forEach((l,k)=>{if(t>=l.t)i=k});return i};
+const jobs=(ts?ts.split(',').map(t=>Math.round(t*30)):[...Array(n).keys()]).map(i=>[i/30,i,X.completo.includes(lin(i/30))?'f':'s']).filter(j=>!fs.existsSync(`${out}/${j[2]}/${String(j[1]).padStart(5,'0')}.jpg`));
+(async()=>{const b=await chromium.launch({args:['--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});await Promise.all([0,1,2].map(async()=>{const p=await b.newPage({viewport:{width:1080,height:1920}});p.setDefaultTimeout(120000);p.on('pageerror',e=>console.log(e.message));await p.goto('file://'+__dirname+'/'+N+'.html?es');await p.evaluate(d=>setTL(d),d);
+for(let j;j=jobs.shift();){const S=j[2]=='s';await p.evaluate(([t,S])=>{franja(S);render(t)},[j[0],S]);await p.screenshot({path:`${out}/${j[2]}/${String(j[1]).padStart(5,'0')}.jpg`,type:'jpeg',quality:95,...(S?{clip:{x:0,y:1250,width:1080,height:200}}:{})})}}));await b.close()})();
