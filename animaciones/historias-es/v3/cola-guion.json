@@ -1,0 +1,104 @@
+[
+ {
+  "g": 0.22,
+  "t": [
+   [
+    "N",
+    "This man has been standing in line for six hours. And he has no idea what it's for."
+   ]
+  ]
+ },
+ {
+  "g": 0.2,
+  "t": [
+   [
+    "N",
+    "He asked the lady in front."
+   ],
+   [
+    "W",
+    "No clue. But it must be good."
+   ]
+  ]
+ },
+ {
+  "g": 0.2,
+  "t": [
+   [
+    "N",
+    "So he stayed. It rained. It snowed. He didn't move."
+   ]
+  ]
+ },
+ {
+  "g": 0.22,
+  "t": [
+   [
+    "N",
+    "A rich man offered him a bag of gold for his spot. He said no."
+   ]
+  ]
+ },
+ {
+  "g": 0.22,
+  "t": [
+   [
+    "N",
+    "By sunset, there were two hundred people behind him. Someone was selling hot dogs. Someone got married."
+   ]
+  ]
+ },
+ {
+  "g": 0.3,
+  "t": [
+   [
+    "N",
+    "And then, finally, he was next. His heart was pounding. Six hours. One step."
+   ]
+  ]
+ },
+ {
+  "g": 0.5,
+  "t": [
+   [
+    "N",
+    "He tapped the first man on the shoulder."
+   ],
+   [
+    "F",
+    "Excuse me. What is this line for?"
+   ]
+  ]
+ },
+ {
+  "g": 0.9,
+  "t": [
+   [
+    "N",
+    "The man turned around."
+   ],
+   [
+    "K",
+    "Line? What line?"
+   ]
+  ]
+ },
+ {
+  "g": 0.6,
+  "t": [
+   [
+    "K",
+    "I just stopped to tie my shoe."
+   ]
+  ]
+ },
+ {
+  "g": 1.4,
+  "t": [
+   [
+    "N",
+    "Nobody said a word. And very quietly... he got back in line."
+   ]
+  ]
+ }
+]

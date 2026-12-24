@@ -1,0 +1,108 @@
+[
+ {
+  "g": 0.22,
+  "t": [
+   [
+    "N",
+    "This king paid one million gold coins for a painting. And it was completely blank."
+   ]
+  ]
+ },
+ {
+  "g": 0.2,
+  "t": [
+   [
+    "N",
+    "He was too embarrassed to say anything. So he called it a masterpiece."
+   ]
+  ]
+ },
+ {
+  "g": 0.2,
+  "t": [
+   [
+    "N",
+    "The mayor cried for an hour."
+   ],
+   [
+    "M",
+    "So deep!"
+   ]
+  ]
+ },
+ {
+  "g": 0.22,
+  "t": [
+   [
+    "N",
+    "An expert said it was about loneliness. Another one said it was about soup."
+   ]
+  ]
+ },
+ {
+  "g": 0.22,
+  "t": [
+   [
+    "N",
+    "People waited all night just to see it. One woman fainted. Twice."
+   ]
+  ]
+ },
+ {
+  "g": 0.22,
+  "t": [
+   [
+    "N",
+    "Two thieves broke in, looked at it, and left the painting. They stole the frame."
+   ]
+  ]
+ },
+ {
+  "g": 0.3,
+  "t": [
+   [
+    "N",
+    "Then one morning, a little man walked in, with a bucket and a brush."
+   ]
+  ]
+ },
+ {
+  "g": 0.5,
+  "t": [
+   [
+    "P",
+    "Sorry I'm late!"
+   ],
+   [
+    "N",
+    "he said."
+   ],
+   [
+    "P",
+    "I'm here to start the painting."
+   ]
+  ]
+ },
+ {
+  "g": 0.8,
+  "t": [
+   [
+    "N",
+    "Nobody moved. The king looked at the painter. The painter looked at the wall."
+   ]
+  ]
+ },
+ {
+  "g": 1.4,
+  "t": [
+   [
+    "R",
+    "Don't you dare touch it!"
+   ],
+   [
+    "N",
+    "And he paid him another million."
+   ]
+  ]
+ }
+]

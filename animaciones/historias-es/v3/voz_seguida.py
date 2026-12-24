@@ -2,6 +2,38 @@
 import json,sys,re,numpy as np,soundfile as sf,onnxruntime as ort
 from kokoro_onnx import Kokoro
 M,nom,vn,sp,O=sys.argv[1:6]; sp=float(sp); s=ort.InferenceSession(M+'/kd.onnx'); k=Kokoro(M+'/k.onnx',M+'/voices.bin'); tk=k.tokenizer; R=24000; V=k.get_voice_style(vn); G=json.load(open(nom+'-guion.json'))
+def ed(a,b):
+    p=list(range(len(b)+1))
+    for i,x in enumerate(a,1):
+        q=[i]
+        for j,y in enumerate(b,1): q.append(min(q[-1]+1,p[j]+1,p[j-1]+(x!=y)))
+        p=q
+    return p[-1]
+lim=lambda x:re.sub('[ˈˌ,.!?:;… ]','',x)
+def separa(ph,W):
+    """parte los grupos de fonemas que juntan dos o tres palabras (alineacion por distancia de edicion)"""
+    T=ph.split(' '); S=[lim(tk.phonemize(w,'en-us')) for w in W]; F={(0,0):(0,None)}
+    def corta(x,L):
+        if len(L)==1: return ed(lim(x),L[0]),[x]
+        b=(1e9,None)
+        for i in range(1,len(x)):
+            if x[i-1] in 'ˈˌ': continue
+            c,r=corta(x[i:],L[1:]); c+=ed(lim(x[:i]),L[0])
+            if c<b[0]: b=(c,[x[:i]]+r)
+        return b
+    for j in range(len(T)):
+        for i in range(len(W)):
+            if (i,j) not in F: continue
+            for n in (1,2,3):
+                if i+n>len(W): break
+                c,r=corta(T[j],S[i:i+n])
+                if r is None: continue
+                c+=F[i,j][0]+.3*(n-1)
+                if (i+n,j+1) not in F or c<F[i+n,j+1][0]: F[i+n,j+1]=(c,(i,j,r))
+    k=(len(W),len(T)); o=[]
+    if k not in F: return ph
+    while F[k][1]: i,j,r=F[k][1]; o=r+o; k=(i,j)
+    return ' '.join(o)
 t=.10; out=[np.zeros(int(.10*R),np.float32)]; J=[]
 for L in G:
     txt=' '.join(x for _,x in L['t']); W=txt.split(); who=sum([[v]*len(x.split()) for v,x in L['t']],[])
@@ -9,6 +41,7 @@ for L in G:
     # une fonemas de contracciones que el fonemizador junta con la palabra siguiente
     ph=ph.replace('fɚðə','fɚ ðə').replace('fɚɹə','fɚɹ ə').replace('ɪtɐ','ɪt ɐ').replace('ɔnðə','ɔn ðə').replace('ʌvðə','ʌv ðə').replace('ɪtwʌz','ɪt wʌz').replace('ðætwʌz','ðæt wʌz').replace('aɪvbɪn','aɪv bɪn').replace('ðɛɹwʌz','ðɛɹ wʌz').replace('ðɛɹwˌʌz','ðɛɹ wˌʌz').replace('wʌzɐ','wʌz ɐ').replace('hizoʊ','hiz oʊ')
     for a,b in L.get('fix',[]): ph=ph.replace(a,b)
+    if len(ph.split(' '))<len(W): ph=separa(ph,W); print('separado:',ph)
     T=tk.tokenize(ph); inp={'tokens':np.array([[0,*T,0]]),'style':V[min(len(T),509)].reshape(1,-1).astype(np.float32),'speed':np.array([sp*L.get('v',1)],np.float32 if 'float' in s.get_inputs()[2].type else np.int32)}
     a,d=s.run(None,inp); a=a.squeeze().astype(np.float32); c=np.concatenate([[0],np.cumsum(d.squeeze()*600/R)])
     ix=[j for j,x in enumerate(ph) if x==' ']; b=[0]+[j+1 for j in ix]; e=ix+[len(ph)]

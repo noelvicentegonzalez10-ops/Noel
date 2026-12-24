@@ -1,0 +1,120 @@
+[
+ {
+  "g": 0.22,
+  "t": [
+   [
+    "N",
+    "This man has been fishing in the same spot for twenty years. And he has never caught a single fish."
+   ]
+  ]
+ },
+ {
+  "g": 0.2,
+  "t": [
+   [
+    "N",
+    "Not one. He caught a boot. He caught another boot. At least they matched."
+   ]
+  ]
+ },
+ {
+  "g": 0.22,
+  "t": [
+   [
+    "N",
+    "Everybody laughed at him."
+   ],
+   [
+    "W",
+    "Just buy one!"
+   ],
+   [
+    "N",
+    "said his wife."
+   ]
+  ]
+ },
+ {
+  "g": 0.22,
+  "t": [
+   [
+    "N",
+    "But every morning, at six o'clock, he put a fresh worm on the hook, and he waited."
+   ]
+  ]
+ },
+ {
+  "g": 0.22,
+  "t": [
+   [
+    "N",
+    "He waited in the rain. He waited on his birthday. A seagull moved in on his head."
+   ]
+  ]
+ },
+ {
+  "g": 0.3,
+  "t": [
+   [
+    "F",
+    "Tomorrow,"
+   ],
+   [
+    "N",
+    "he always said."
+   ],
+   [
+    "F",
+    "Tomorrow is the day."
+   ]
+  ]
+ },
+ {
+  "g": 0.5,
+  "t": [
+   [
+    "N",
+    "But under the water, there was something he didn't know."
+   ]
+  ]
+ },
+ {
+  "g": 0.4,
+  "t": [
+   [
+    "H",
+    "Table for four?"
+   ],
+   [
+    "N",
+    "said the waiter."
+   ],
+   [
+    "H",
+    "Right this way."
+   ]
+  ]
+ },
+ {
+  "g": 0.4,
+  "t": [
+   [
+    "N",
+    "It was the best restaurant in the ocean. Twenty years. Free delivery. Every single morning."
+   ]
+  ]
+ },
+ {
+  "g": 1.4,
+  "t": [
+   [
+    "K",
+    "What if he ever stops?"
+   ],
+   [
+    "N",
+    "asked the little one. And they all looked up... and pulled the line. Just a little."
+   ]
+  ]
+ }
+]

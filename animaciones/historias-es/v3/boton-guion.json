@@ -1,0 +1,96 @@
+[
+ {
+  "g": 0.22,
+  "t": [
+   [
+    "N",
+    "This man found a red button in the middle of nowhere. The sign said, do not press."
+   ]
+  ]
+ },
+ {
+  "g": 0.2,
+  "t": [
+   [
+    "N",
+    "So he walked away. For about four seconds."
+   ]
+  ]
+ },
+ {
+  "g": 0.25,
+  "t": [
+   [
+    "N",
+    "He pressed it. Nothing happened. He pressed it again. Nothing."
+   ]
+  ]
+ },
+ {
+  "g": 0.22,
+  "t": [
+   [
+    "N",
+    "He came back every single day. He pressed it with his elbow. He pressed it with his nose. He pressed it four hundred times."
+   ]
+  ]
+ },
+ {
+  "g": 0.22,
+  "t": [
+   [
+    "N",
+    "His friends told him to stop."
+   ],
+   [
+    "F",
+    "But it doesn't do anything!"
+   ]
+  ]
+ },
+ {
+  "g": 0.45,
+  "t": [
+   [
+    "N",
+    "Meanwhile, on the other side of the world, a man was trying to take a shower."
+   ]
+  ]
+ },
+ {
+  "g": 0.3,
+  "t": [
+   [
+    "N",
+    "Hot. Cold. Hot. Cold. Hot. Cold."
+   ]
+  ]
+ },
+ {
+  "g": 0.3,
+  "t": [
+   [
+    "N",
+    "Three years. Four plumbers. One divorce."
+   ]
+  ]
+ },
+ {
+  "g": 0.3,
+  "t": [
+   [
+    "N",
+    "One day, he couldn't take it anymore. He packed his bags, and walked away from everything."
+   ]
+  ]
+ },
+ {
+  "g": 1.4,
+  "t": [
+   [
+    "N",
+    "And in the middle of nowhere... he found a red button."
+   ]
+  ]
+ }
+]
