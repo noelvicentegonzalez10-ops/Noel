@@ -2,7 +2,7 @@
 window.REAL = async (H, T3, necesita) => {
  const { W, HH, cam3, out } = H, { sin, cos, PI, max, min, abs, hypot, floor, ceil } = Math, R = H.D.R, V3 = T3.Vector3;
  const { GLTFLoader } = await import('/three/examples/jsm/loaders/GLTFLoader.js'), { RGBELoader } = await import('/three/examples/jsm/loaders/RGBELoader.js'), { OBJLoader } = await import('/three/examples/jsm/loaders/OBJLoader.js');
- const gl = new T3.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true }); gl.setSize(W, HH, false); gl.outputColorSpace = T3.SRGBColorSpace; gl.toneMapping = T3.ACESFilmicToneMapping; gl.autoClear = false; gl.shadowMap.enabled = true; gl.shadowMap.type = T3.PCFSoftShadowMap; gl.shadowMap.autoUpdate = false; gl.setClearColor(0, 0); const CV = gl.domElement;
+ const gl = new T3.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true }); gl.setSize(W, HH, false); gl.outputColorSpace = T3.SRGBColorSpace; gl.toneMapping = T3.ACESFilmicToneMapping; gl.autoClear = false; gl.shadowMap.enabled = true; gl.shadowMap.type = T3.PCFSoftShadowMap; gl.shadowMap.autoUpdate = false; gl.setClearColor(0, 0); const CV = gl.domElement; window.GLX = gl.getContext();
  // ---- texturas y materiales ----
  const TL = new T3.TextureLoader(), img = async (u, srgb, an = 4) => { const t = await TL.loadAsync(u); t.wrapS = t.wrapT = T3.RepeatWrapping; t.colorSpace = srgb ? T3.SRGBColorSpace : T3.NoColorSpace; t.anisotropy = an; return t; };
  const TX = {}, conj = async n => TX[n] || (TX[n] = Promise.all([img(`/ph/t/${n}_d.jpg`, 1), img(`/ph/t/${n}_n.jpg`), img(`/ph/t/${n}_r.jpg`)]).then(([map, normalMap, roughnessMap]) => ({ map, normalMap, roughnessMap })));

@@ -138,7 +138,7 @@ function ojo(x, y, g, kx, q, P, i) {
     const pr = r * Math.min(.86, Math.max(.1, q.pu)), lk = [(q.lx ?? P.look[0]) * 1.55, (q.ly ?? P.look[1]) * 1.4], lim = Math.max(4, r - pr - 2), d = Math.hypot(...lk), m = d > lim ? lim / d : 1, tx = q.tem * 1.6 * Math.sin(T * 61 + i), px = lk[0] * m + tx, py = lk[1] * m + 1;
     path(c => c.arc(px, py, pr, 0, 7)); fs('#1c1412', 0);
     if (pr > 8) { path(c => c.arc(px + pr * .34, py - pr * .36, pr * .3, 0, 7)); fs('#fff', 0); path(c => c.arc(px - pr * .36, py + pr * .38, pr * .15, 0, 7)); fs('#fff', 0); }
-    if (q.wa > .05) { path(c => { c.ellipse(px, py + pr * .62, pr * .72, pr * .26 * q.wa + 1.5 * Math.sin(T * 7), 0, 0, 7); }); fs(`rgba(150,205,255,${.75 * q.wa})`, 0); path(c => c.ellipse(0, r * .82, r * .8, 7 * q.wa, 0, 0, 7)); fs('rgba(170,215,255,.9)', 0); }
+    if (q.wa > .05) { path(c => { c.ellipse(px, py + pr * .62, pr * .72, Math.max(.5, pr * .26 * q.wa + 1.5 * q.wa * Math.sin(T * 7)), 0, 0, 7); }); fs(`rgba(150,205,255,${.75 * q.wa})`, 0); path(c => c.ellipse(0, r * .82, r * .8, 7 * q.wa, 0, 0, 7)); fs('rgba(170,215,255,.9)', 0); }
     const tapa_ = Math.min(1, Math.max(0, Math.max(q.tl, b))), ang = q.ta * .36 * g; if (tapa_ > .01 || Math.abs(ang) > .03) { ctx.save(); ctx.translate(0, -r + 2 * r * tapa_); ctx.rotate(ang); ctx.fillStyle = '#e9e4e2'; ctx.fillRect(-90, -120, 180, 120); ctx.fillStyle = INK; ctx.fillRect(-90, -4, 180, 8.5); ctx.restore(); }
     if (q.bl > .01) { ctx.save(); ctx.translate(0, r - 2 * r * q.bl); ctx.fillStyle = '#e9e4e2'; ctx.beginPath(); ctx.ellipse(0, 60, 80, 62, 0, 0, 7); ctx.fill(); ctx.strokeStyle = INK; ctx.lineWidth = 6; ctx.stroke(); ctx.restore(); }
     ctx.restore(); path(c => c.ellipse(0, 0, r * .93, r, 0, 0, 7)); fs(null, 7.5);
