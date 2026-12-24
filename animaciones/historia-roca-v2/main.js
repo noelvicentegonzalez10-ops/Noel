@@ -21,16 +21,17 @@ function setCam(c) { if (Array.isArray(c)) c = { p: c, l: [c[0], c[1], c[2] - 1]
 const proj = (x, y, z) => { _v.set(x, y, z).applyMatrix4(cam.matrixWorldInverse); const d = Math.max(.05, -_v.z), px = H / (2 * TAN * d); return { x: W / 2 + _v.x * px, y: H / 2 - _v.y * px, px, d }; };
 const toC = M => { M.s = Math.hypot(M[2], M[3]); return M; };
 const mat = (x, z, flip = 1, sc = 1, y = 0, rot = 0, sx = 1, sy = 1) => { const P = proj(x, y, z), s = P.px / 400 * sc, a = CR + rot * RAD, c = Math.cos(a) * s, n = Math.sin(a) * s, M = [c * flip * sx, n * flip * sx, -n * sy, c * sy, 0, 0]; M[4] = P.x - (140 * M[0] + 1065 * M[2]); M[5] = P.y - (140 * M[1] + 1065 * M[3]); M.s = s; return M; };
+const [B2, L2] = [0, 1].map(() => Object.assign(document.createElement('canvas'), { width: W / 2, height: H / 2 }).getContext('2d')), SHC = Object.assign(document.createElement('canvas'), { width: W / 4, height: H / 4 }).getContext('2d');
 function layer(draw, M, o = {}) {
   const s = M.s, bw = (o.bw || 5.2) * s; lx.setTransform(1, 0, 0, 1, 0, 0); lx.globalCompositeOperation = 'source-over'; lx.globalAlpha = 1; lx.clearRect(0, 0, W, H);
   let X0 = 0, Y0 = 0, X1 = W, Y1 = H; if (o.box) { const [p, q, u, v] = o.box, xs = [], ys = []; for (const [i, j] of [[p, q], [u, q], [p, v], [u, v]]) { xs.push(M[0] * i + M[2] * j + M[4]); ys.push(M[1] * i + M[3] * j + M[5]); } X0 = cl(Math.floor(Math.min(...xs)), 0, W); X1 = cl(Math.ceil(Math.max(...xs)), 0, W); Y0 = cl(Math.floor(Math.min(...ys)), 0, H); Y1 = cl(Math.ceil(Math.max(...ys)), 0, H); } const w = X1 - X0, h = Y1 - Y0; if (w < 2 || h < 2) return;
   D.use(lx); lx.save(); lx.setTransform(...M); draw(); lx.restore(); lx.setTransform(1, 0, 0, 1, 0, 0);
-  bx.globalCompositeOperation = 'source-over'; bx.clearRect(0, 0, W, H); const n = bw > 9 ? 24 : 14; for (let i = 0; i < n; i++) bx.drawImage(L, X0, Y0, w, h, X0 + Math.cos(i / n * 6.2832) * bw, Y0 + S(i / n * 6.2832) * bw, w, h);
+  /* borde a media resolucion: 4 veces mas rapido y no se nota */ const bx = B2, B = B2.canvas, x0 = X0 >> 1, y0 = Y0 >> 1, w2 = Math.min(W / 2 - x0, (w >> 1) + 2), h2 = Math.min(H / 2 - y0, (h >> 1) + 2); L2.globalCompositeOperation = 'copy'; L2.drawImage(L, 0, 0, W / 2, H / 2); bx.globalCompositeOperation = 'source-over'; bx.globalAlpha = 1; bx.clearRect(0, 0, W, H); const n = bw > 9 ? 24 : 14; for (let i = 0; i < n; i++) bx.drawImage(L2.canvas, x0, y0, w2, h2, x0 + Math.cos(i / n * 6.2832) * bw / 2, y0 + S(i / n * 6.2832) * bw / 2, w2, h2);
   bx.globalCompositeOperation = 'source-in'; bx.fillStyle = D.BORDER; bx.fillRect(0, 0, W, H);
-  if (o.sh) { out.save(); out.globalAlpha = .32; out.filter = `blur(${bw * 2.4}px) brightness(0)`; out.drawImage(B, bw * o.sh, bw * o.sh * .9); out.restore(); }
+  if (o.sh) { SHC.globalCompositeOperation = 'copy'; SHC.filter = `blur(${bw * .6}px) brightness(0)`; SHC.drawImage(B, 0, 0, W / 4, H / 4); SHC.filter = 'none'; out.save(); out.globalAlpha = .32; out.drawImage(SHC.canvas, bw * o.sh, bw * o.sh * .9, W, H); out.restore(); }
   lx.globalCompositeOperation = 'source-atop'; lx.globalAlpha = .07; lx.fillStyle = grain; lx.fillRect(X0, Y0, w, h); lx.globalAlpha = 1;
   for (const [x, k] of [[lx, 1], [bx, .85]]) { x.globalCompositeOperation = 'source-atop'; if (tint > 0) { x.fillStyle = `rgba(30,52,120,${.33 * tint * k})`; x.fillRect(X0 - 40, Y0 - 40, w + 80, h + 80); } if (warm > 0) { x.fillStyle = `rgba(255,150,80,${.13 * warm})`; x.fillRect(X0 - 40, Y0 - 40, w + 80, h + 80); } }
-  if (!o.clear) out.drawImage(B, 0, 0); out.drawImage(L, 0, 0);
+  if (!o.clear) out.drawImage(B, 0, 0, W, H); out.drawImage(L, X0, Y0, w, h, X0, Y0, w, h);
 }
 const shadow = (x, z, w = 1) => { const M = mat(x, z), s = M.s; out.save(); out.setTransform(...M); out.filter = `blur(${5 * s}px)`; out.fillStyle = 'rgba(5,20,30,.45)'; out.beginPath(); out.ellipse(152, 1066, 78 * w, 12, 0, 0, 7); out.fill(); out.restore(); };
 const def = (o = {}) => ({ lean: 0, tilt: S(T * 3) * .6, dy: S(T * 5.2) * 1, squash: 0, hat: 0, swing: S(T * 4) * 2, blink: 0, look: [2, 2], brow: 0, smile: .1, ...o });
@@ -41,12 +42,12 @@ function person(k, P, o) {
   if (!o.noshadow && Math.abs(o.rot || 0) < 40) shadow(o.x, o.z || 0, Math.sqrt(w) * (o.sc || 1) / (1 + 1.5 * (o.y || 0))); const sx = P.front ? 44 * (w > 1.5 ? 1.45 : 1) : 0, sB = P.front ? [139 - sx, 634 + P.dy + dy] : [150, 636 + P.dy + dy], sF = P.front ? [139 + sx, 634 + P.dy + dy] : [137 + P.lean * .75 + (w > 1.5 ? -14 : 0), 636 + P.dy + dy], LL = w > 1.5 ? 250 : 215;
   if (o.stool) layer(() => D.stool(o.stool[0], o.stool[1]), M, { box: BOX });
   layer(() => D.legs({ ...P, dy: P.dy + dy }, c), M, { box: BOX });
-  if (o.armB && !P.front) layer(() => { D.freeArm(sB, o.armB, c, o.bendB ?? 1, LL); D.fist(...o.armB); if (o.holdB) o.holdB(); }, M);
+  if (o.armB && !P.front) layer(() => { D.freeArm(sB, o.armB, c, o.bendB ?? 1, LL); D.fist(...o.armB); if (o.holdB) o.holdB(); }, M, { box: BOX });
   layer(() => { const L_ = lx; L_.save(); L_.translate(0, dy); D.body(P, c); D.head(P, c); L_.restore(); }, M, { box: BOX });
-  if (o.mid) layer(o.mid, M, { sh: 4 });
-  if (o.armB && P.front) layer(() => { D.freeArm(sB, o.armB, c, o.bendB ?? 1, LL); D.fist(...o.armB); if (o.holdB) o.holdB(); }, M);
-  if (o.armF) layer(() => { if (o.under) o.under(); D.freeArm(sF, o.armF, c, o.bendF ?? -1, LL); if (o.hold) o.hold(); else D.fist(...o.armF); }, M, { sh: 4 });
-  if (o.fx) layer(o.fx, M, { bw: 3 });
+  if (o.mid) layer(o.mid, M, { sh: 4, box: BOX });
+  if (o.armB && P.front) layer(() => { D.freeArm(sB, o.armB, c, o.bendB ?? 1, LL); D.fist(...o.armB); if (o.holdB) o.holdB(); }, M, { box: BOX });
+  if (o.armF) layer(() => { if (o.under) o.under(); D.freeArm(sF, o.armF, c, o.bendF ?? -1, LL); if (o.hold) o.hold(); else D.fist(...o.armF); }, M, { sh: 4, box: BOX });
+  if (o.fx) layer(o.fx, M, { bw: 3, box: BOX });
 }
 /* ---- granjero que riega la grieta ---- */
 const crackAt = (x, z = 0) => { const M = mat(x, z), P = proj(C.x, C.y, C.z), dx = P.x - M[4], dy = P.y - M[5], D_ = M[0] * M[3] - M[1] * M[2]; return [(dx * M[3] - dy * M[2]) / D_, (dy * M[0] - dx * M[1]) / D_]; };

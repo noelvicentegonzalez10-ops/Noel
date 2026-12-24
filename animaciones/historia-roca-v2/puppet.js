@@ -62,7 +62,7 @@ export function head(P, K = {}) {
   // barba de pocos dias
   if (P.front) for (const x of [88, 212]) { ctx.fillStyle = rad(x, 486, 30, [0, 'rgba(236,105,85,.42)'], [1, 'rgba(236,105,85,0)']); ctx.fillRect(x - 40, 440, 80, 90); }
   if (!K.smooth) for (let i = 0; i < 74; i++) { const x = (P.front ? 78 : 128) + R(i) * (P.front ? 148 : 128), y = 494 + R(i + 80) * 50; if (Math.hypot((x - (P.front ? 150 : 209)) / 25, (y - 487) / 13) < 1) continue; ctx.save(); ctx.translate(x, y); ctx.rotate(1.1 + R(i + 9)); ctx.fillStyle = 'rgba(88,50,34,.62)'; ctx.fillRect(-2.4, -1, 4.8, 2.1); ctx.restore(); }
-  ctx.restore(); if (P.nohat) { ctx.fillStyle = SK; ctx.fillRect(86, 316, 134, 34); path(c => { c.moveTo(77, 345); c.bezierCurveTo(52, 385, 34, 425, 36, 480); c.bezierCurveTo(37, 535, 72, 553, 150, 554); c.bezierCurveTo(230, 555, 262, 535, 264, 478); c.bezierCurveTo(265, 420, 252, 375, 228, 345); }); fs(null, 11); } else { path(shape); fs(null, 11); }
+  ctx.restore(); if (P.nohat) { ctx.fillStyle = SK; ctx.fillRect(98, 316, 109, 34); path(c => { c.moveTo(77, 345); c.bezierCurveTo(52, 385, 34, 425, 36, 480); c.bezierCurveTo(37, 535, 72, 553, 150, 554); c.bezierCurveTo(230, 555, 262, 535, 264, 478); c.bezierCurveTo(265, 420, 252, 375, 228, 345); }); fs(null, 11); } else { path(shape); fs(null, 11); }
   face(P, K); if (!P.nohat) (K.hat || hat)(P); ctx.restore();
 }
 function hat(P) {
