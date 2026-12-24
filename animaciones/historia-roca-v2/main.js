@@ -3,7 +3,7 @@ import { build, C, G, parts, setChunks } from './world.js';
 import SHOTS from './shots.js';
 import * as D from './puppet.js';
 const TM = await (await fetch('timing.json')).json();
-const [W, H] = window.SIZE || [1080, 1920],  SS = 1, FOV = 35, TAN = Math.tan(FOV / 2 * Math.PI / 180), RAD = Math.PI / 180, K = D.CAST;
+const [W, H] = window.SIZE || [1080, 1920],  SS = 1, TAN = Math.tan(35 / 2 * Math.PI / 180) * (window.LENTE || 1), FOV = Math.atan(TAN) * 360 / Math.PI, RAD = Math.PI / 180, K = D.CAST;
 const cv = document.getElementById('c'), out = cv.getContext('2d'); cv.width = W; cv.height = H;
 const gl = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true }); gl.setSize(W * SS, H * SS, false); gl.outputColorSpace = THREE.LinearSRGBColorSpace;
 const cam = new THREE.PerspectiveCamera(FOV, W / H, .05, 80), scene = build();
