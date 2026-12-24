@@ -1,0 +1,109 @@
+[
+ {
+  "g": 0.2,
+  "t": [
+   [
+    "N",
+    "A pirate was stuck on a tiny island. So he put a letter in a bottle, and threw it into the sea. It said, help."
+   ]
+  ]
+ },
+ {
+  "g": 0.35,
+  "t": [
+   [
+    "N",
+    "Three months later, a bottle came back. It said, who is this?"
+   ]
+  ]
+ },
+ {
+  "g": 0.3,
+  "t": [
+   [
+    "N",
+    "He sent her a drawing of himself. She said it was the worst drawing she had ever seen. And she hung it on her wall."
+   ]
+  ]
+ },
+ {
+  "g": 0.35,
+  "t": [
+   [
+    "N",
+    "They wrote about everything. The stars. The storms. Their favorite soup. For seven years."
+   ]
+  ]
+ },
+ {
+  "g": 0.35,
+  "t": [
+   [
+    "N",
+    "Until one day, he wrote, I wish you were here."
+   ]
+  ]
+ },
+ {
+  "g": 0.5,
+  "t": [
+   [
+    "N",
+    "And nothing came back. Three months. Six months. A whole year. He checked the beach every morning."
+   ]
+  ]
+ },
+ {
+  "g": 0.5,
+  "t": [
+   [
+    "N",
+    "Then, one day, there was something on the water. It wasn't a bottle. It was a boat."
+   ]
+  ]
+ },
+ {
+  "g": 0.4,
+  "t": [
+   [
+    "W",
+    "I didn't write back,"
+   ],
+   [
+    "N",
+    "she said,"
+   ],
+   [
+    "W",
+    "because I was building this."
+   ]
+  ]
+ },
+ {
+  "g": 0.4,
+  "t": [
+   [
+    "N",
+    "He laughed. He cried. And behind them, very slowly... the boat sank."
+   ]
+  ]
+ },
+ {
+  "g": 0.7,
+  "t": [
+   [
+    "N",
+    "They looked at the sea. They looked at each other."
+   ]
+  ]
+ },
+ {
+  "g": 0.4,
+  "t": [
+   [
+    "N",
+    "And they never sent another bottle again."
+   ]
+  ]
+ }
+]

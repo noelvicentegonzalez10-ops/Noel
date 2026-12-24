@@ -1,0 +1,109 @@
+[
+ {
+  "g": 0.2,
+  "t": [
+   [
+    "N",
+    "A thief broke into the king's bedroom, in the middle of the night."
+   ]
+  ]
+ },
+ {
+  "g": 0.3,
+  "t": [
+   [
+    "N",
+    "The king woke up. And he smiled."
+   ],
+   [
+    "R",
+    "Finally! Somebody came to visit."
+   ]
+  ]
+ },
+ {
+  "g": 0.3,
+  "t": [
+   [
+    "N",
+    "The thief didn't know what to say. So he stayed for dinner."
+   ]
+  ]
+ },
+ {
+  "g": 0.25,
+  "t": [
+   [
+    "N",
+    "They played cards. They laughed until four in the morning. And on his way out, the thief stole a spoon."
+   ]
+  ]
+ },
+ {
+  "g": 0.3,
+  "t": [
+   [
+    "N",
+    "The next night, he came back. And the next. And the next. Every night, dinner. Every night, one more spoon."
+   ]
+  ]
+ },
+ {
+  "g": 0.3,
+  "t": [
+   [
+    "N",
+    "The king knew. Of course he knew. He just kept buying spoons."
+   ]
+  ]
+ },
+ {
+  "g": 0.45,
+  "t": [
+   [
+    "N",
+    "Then one night, the thief didn't come. The king waited until morning."
+   ]
+  ]
+ },
+ {
+  "g": 0.4,
+  "t": [
+   [
+    "N",
+    "So he took off his crown, walked across the whole city, and climbed in through a window."
+   ]
+  ]
+ },
+ {
+  "g": 0.4,
+  "t": [
+   [
+    "N",
+    "The thief was in bed. Sick, and all alone. With four hundred spoons on the wall."
+   ]
+  ]
+ },
+ {
+  "g": 0.5,
+  "t": [
+   [
+    "N",
+    "He opened his eyes. And he smiled."
+   ],
+   [
+    "T",
+    "Finally. Somebody came to visit."
+   ]
+  ]
+ },
+ {
+  "g": 0.6,
+  "t": [
+   [
+    "N",
+    "The king had brought soup. And luckily... they had plenty of spoons."
+   ]
+  ]
+ }
+]

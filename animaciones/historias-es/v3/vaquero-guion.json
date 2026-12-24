@@ -1,0 +1,104 @@
+[
+ {
+  "g": 0.2,
+  "t": [
+   [
+    "N",
+    "This is the slowest cowboy in the West. And he has never lost a duel."
+   ]
+  ]
+ },
+ {
+  "g": 0.3,
+  "t": [
+   [
+    "N",
+    "His first duel was at noon. He showed up at six. The other guy had already fainted from the heat."
+   ]
+  ]
+ },
+ {
+  "g": 0.3,
+  "t": [
+   [
+    "N",
+    "On his way to the second one, he stopped to help an old lady. By the time he arrived, the other guy was married, with three kids."
+   ]
+  ]
+ },
+ {
+  "g": 0.35,
+  "t": [
+   [
+    "N",
+    "Then came Black Jack. The most dangerous man in the West."
+   ],
+   [
+    "B",
+    "Tomorrow. Noon. Don't be late."
+   ]
+  ]
+ },
+ {
+  "g": 0.3,
+  "t": [
+   [
+    "N",
+    "The whole town came to watch. Noon. One o'clock. Two o'clock. The sun went down. Black Jack didn't move."
+   ]
+  ]
+ },
+ {
+  "g": 0.35,
+  "t": [
+   [
+    "N",
+    "He waited for a whole week. Somebody brought him soup. A kid taught him how to play cards. The baker needed a hand."
+   ]
+  ]
+ },
+ {
+  "g": 0.35,
+  "t": [
+   [
+    "N",
+    "And then, finally, the cowboy arrived."
+   ],
+   [
+    "K",
+    "Okay. I'm ready."
+   ]
+  ]
+ },
+ {
+  "g": 0.6,
+  "t": [
+   [
+    "N",
+    "Black Jack was wearing an apron."
+   ],
+   [
+    "B",
+    "Can we do this some other day? I have bread in the oven."
+   ]
+  ]
+ },
+ {
+  "g": 0.5,
+  "t": [
+   [
+    "N",
+    "The cowboy nodded. He turned around. And he went home. Slowly."
+   ]
+  ]
+ },
+ {
+  "g": 0.5,
+  "t": [
+   [
+    "N",
+    "Still undefeated."
+   ]
+  ]
+ }
+]

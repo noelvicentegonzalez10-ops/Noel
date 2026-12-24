@@ -1,0 +1,130 @@
+[
+ {
+  "g": 0.2,
+  "t": [
+   [
+    "N",
+    "Every year, this village sends its bravest knight to fight the dragon. And not one of them has ever come back."
+   ]
+  ]
+ },
+ {
+  "g": 0.3,
+  "t": [
+   [
+    "N",
+    "This year, there were no knights left. So they sent Tim. Tim sells onions."
+   ]
+  ]
+ },
+ {
+  "g": 0.3,
+  "t": [
+   [
+    "N",
+    "They gave him a sword. He dropped it. They gave him a shield. He fell over."
+   ]
+  ]
+ },
+ {
+  "g": 0.3,
+  "t": [
+   [
+    "N",
+    "He walked for two days, until he found the cave. There was smoke. There were helmets everywhere."
+   ]
+  ]
+ },
+ {
+  "g": 0.35,
+  "t": [
+   [
+    "N",
+    "He closed his eyes, and walked in."
+   ],
+   [
+    "F",
+    "Please don't eat me!"
+   ]
+  ]
+ },
+ {
+  "g": 0.6,
+  "t": [
+   [
+    "N",
+    "Nothing happened. So he opened one eye."
+   ]
+  ]
+ },
+ {
+  "g": 0.35,
+  "t": [
+   [
+    "N",
+    "All the knights were sitting at a long table. And the dragon was wearing an apron."
+   ]
+  ]
+ },
+ {
+  "g": 0.3,
+  "t": [
+   [
+    "D",
+    "Are you with the group?"
+   ],
+   [
+    "N",
+    "said the dragon."
+   ],
+   [
+    "D",
+    "Sit down. Dinner is almost ready."
+   ]
+  ]
+ },
+ {
+  "g": 0.3,
+  "t": [
+   [
+    "N",
+    "In three hundred years, nobody had ever asked him what he wanted. He just wanted to cook."
+   ]
+  ]
+ },
+ {
+  "g": 0.35,
+  "t": [
+   [
+    "D",
+    "There is only one problem,"
+   ],
+   [
+    "N",
+    "he said."
+   ],
+   [
+    "D",
+    "We ran out of onions."
+   ]
+  ]
+ },
+ {
+  "g": 0.6,
+  "t": [
+   [
+    "N",
+    "Tim smiled. It was the best day of his life."
+   ]
+  ]
+ },
+ {
+  "g": 0.35,
+  "t": [
+   [
+    "N",
+    "The next year, the village sent another hero. He didn't come back either."
+   ]
+  ]
+ }
+]

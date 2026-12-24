@@ -1,0 +1,112 @@
+[
+ {
+  "g": 0.2,
+  "t": [
+   [
+    "N",
+    "Every night, this baker makes one loaf too many."
+   ]
+  ]
+ },
+ {
+  "g": 0.25,
+  "t": [
+   [
+    "N",
+    "And every night, he leaves it on the window."
+   ],
+   [
+    "C",
+    "Oops,"
+   ],
+   [
+    "N",
+    "he says."
+   ],
+   [
+    "C",
+    "I made too much again."
+   ]
+  ]
+ },
+ {
+  "g": 0.35,
+  "t": [
+   [
+    "N",
+    "He never says who it's for. But on that street, there is a kid who never goes to bed hungry."
+   ]
+  ]
+ },
+ {
+  "g": 0.35,
+  "t": [
+   [
+    "N",
+    "Then winter came. Flour got expensive. The baker sold his watch. And he still made one too many."
+   ]
+  ]
+ },
+ {
+  "g": 0.4,
+  "t": [
+   [
+    "N",
+    "Years went by. The kid grew up, and moved away."
+   ]
+  ]
+ },
+ {
+  "g": 0.4,
+  "t": [
+   [
+    "N",
+    "The baker got old. And one night, for the first time, the oven stayed cold."
+   ]
+  ]
+ },
+ {
+  "g": 0.5,
+  "t": [
+   [
+    "N",
+    "He sat there, alone, in the dark."
+   ]
+  ]
+ },
+ {
+  "g": 0.7,
+  "t": [
+   [
+    "N",
+    "And then, he smelled something. Bread. Fresh bread."
+   ]
+  ]
+ },
+ {
+  "g": 0.45,
+  "t": [
+   [
+    "N",
+    "He opened the door. And there was a young man, with a warm loaf in his hands."
+   ]
+  ]
+ },
+ {
+  "g": 0.6,
+  "t": [
+   [
+    "K",
+    "Oops,"
+   ],
+   [
+    "N",
+    "he said."
+   ],
+   [
+    "K",
+    "I made too much again."
+   ]
+  ]
+ }
+]
