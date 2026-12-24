@@ -9,7 +9,7 @@ const gl = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: tru
 const cam = new THREE.PerspectiveCamera(FOV, W / H, .05, 80), scene = build();
 const mk = () => { const c = document.createElement('canvas'); c.width = W; c.height = H; return c; }; const L = mk(), lx = L.getContext('2d'), B = mk(), bx = B.getContext('2d');
 const grain = (() => { const c = document.createElement('canvas'); c.width = c.height = 512; const x = c.getContext('2d'), d = x.createImageData(512, 512); for (let i = 0; i < 262144; i++) { const v = 128 + (D.R(i * .37) - .5) * 60; d.data.set([v, v, v, 255], i * 4); } x.putImageData(d, 0, 0); return lx.createPattern(c, 'repeat'); })();
-await document.fonts.load('700 80px Fredoka'); 
+await Promise.all([document.fonts.load('700 80px Fredoka'), document.fonts.load('800 80px Montserrat')]); 
 const cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), ss = x => { x = cl(x); return x * x * (3 - 2 * x); }, ramp = (t, a, b) => ss((t - a) / (b - a)), io = x => { x = cl(x); return x < .5 ? 8 * x ** 4 : 1 - (-2 * x + 2) ** 4 / 2; };
 const back = (x, k = 1.5) => { x = cl(x); return 1 + (k + 1) * (x - 1) ** 3 + k * (x - 1) ** 2; }, mix = (a, b, t) => a + (b - a) * t, S = Math.sin, bump = (d, w) => Math.exp(-(d * d) / w);
 const words = TM.lines.flatMap(l => l.w), talk = t => { const w = words.find(w => t >= w[1] - .02 && t <= w[2] + .03); return w ? .35 + .65 * Math.abs(S((t - w[1]) * 17 + 1)) : 0; };
@@ -23,13 +23,13 @@ const toC = M => { M.s = Math.hypot(M[2], M[3]); return M; };
 const mat = (x, z, flip = 1, sc = 1, y = 0, rot = 0, sx = 1, sy = 1) => { const P = proj(x, y, z), s = P.px / 400 * sc, a = CR + rot * RAD, c = Math.cos(a) * s, n = Math.sin(a) * s, M = [c * flip * sx, n * flip * sx, -n * sy, c * sy, 0, 0]; M[4] = P.x - (140 * M[0] + 1065 * M[2]); M[5] = P.y - (140 * M[1] + 1065 * M[3]); M.s = s; return M; };
 const [B2, L2] = [0, 1].map(() => Object.assign(document.createElement('canvas'), { width: W / 2, height: H / 2 }).getContext('2d')), SHC = Object.assign(document.createElement('canvas'), { width: W / 4, height: H / 4 }).getContext('2d');
 function layer(draw, M, o = {}) {
-  const s = M.s, bw = (o.bw || 5.2) * s; lx.setTransform(1, 0, 0, 1, 0, 0); lx.globalCompositeOperation = 'source-over'; lx.globalAlpha = 1; lx.clearRect(0, 0, W, H);
+  const s = M.s, bw = (o.bw || 4.2) * s; lx.setTransform(1, 0, 0, 1, 0, 0); lx.globalCompositeOperation = 'source-over'; lx.globalAlpha = 1; lx.clearRect(0, 0, W, H);
   let X0 = 0, Y0 = 0, X1 = W, Y1 = H; if (o.box) { const [p, q, u, v] = o.box, xs = [], ys = []; for (const [i, j] of [[p, q], [u, q], [p, v], [u, v]]) { xs.push(M[0] * i + M[2] * j + M[4]); ys.push(M[1] * i + M[3] * j + M[5]); } X0 = cl(Math.floor(Math.min(...xs)), 0, W); X1 = cl(Math.ceil(Math.max(...xs)), 0, W); Y0 = cl(Math.floor(Math.min(...ys)), 0, H); Y1 = cl(Math.ceil(Math.max(...ys)), 0, H); } const w = X1 - X0, h = Y1 - Y0; if (w < 2 || h < 2) return;
   D.use(lx); lx.save(); lx.setTransform(...M); draw(); lx.restore(); lx.setTransform(1, 0, 0, 1, 0, 0);
   /* borde a media resolucion: 4 veces mas rapido y no se nota */ const bx = B2, B = B2.canvas, x0 = X0 >> 1, y0 = Y0 >> 1, w2 = Math.min(W / 2 - x0, (w >> 1) + 2), h2 = Math.min(H / 2 - y0, (h >> 1) + 2); L2.globalCompositeOperation = 'copy'; L2.drawImage(L, 0, 0, W / 2, H / 2); bx.globalCompositeOperation = 'source-over'; bx.globalAlpha = 1; bx.clearRect(0, 0, W, H); const n = bw > 9 ? 24 : 14; for (let i = 0; i < n; i++) bx.drawImage(L2.canvas, x0, y0, w2, h2, x0 + Math.cos(i / n * 6.2832) * bw / 2, y0 + S(i / n * 6.2832) * bw / 2, w2, h2);
   bx.globalCompositeOperation = 'source-in'; bx.fillStyle = D.BORDER; bx.fillRect(0, 0, W, H);
   if (o.sh) { SHC.globalCompositeOperation = 'copy'; SHC.filter = `blur(${bw * .6}px) brightness(0)`; SHC.drawImage(B, 0, 0, W / 4, H / 4); SHC.filter = 'none'; out.save(); out.globalAlpha = .32; out.drawImage(SHC.canvas, bw * o.sh, bw * o.sh * .9, W, H); out.restore(); }
-  lx.globalCompositeOperation = 'source-atop'; lx.globalAlpha = .07; lx.fillStyle = grain; lx.fillRect(X0, Y0, w, h); lx.globalAlpha = 1;
+  lx.globalCompositeOperation = 'source-atop'; lx.globalAlpha = .13; lx.fillStyle = grain; lx.fillRect(X0, Y0, w, h); lx.globalAlpha = 1;
   for (const [x, k] of [[lx, 1], [bx, .85]]) { x.globalCompositeOperation = 'source-atop'; if (tint > 0) { x.fillStyle = `rgba(30,52,120,${.33 * tint * k})`; x.fillRect(X0 - 40, Y0 - 40, w + 80, h + 80); } if (warm > 0) { x.fillStyle = `rgba(255,150,80,${.13 * warm})`; x.fillRect(X0 - 40, Y0 - 40, w + 80, h + 80); } }
   if (!o.clear) out.drawImage(B, 0, 0, W, H); out.drawImage(L, X0, Y0, w, h, X0, Y0, w, h);
 }
@@ -42,11 +42,11 @@ function person(k, P, o) {
   if (!o.noshadow && Math.abs(o.rot || 0) < 40) shadow(o.x, o.z || 0, Math.sqrt(w) * (o.sc || 1) / (1 + 1.5 * (o.y || 0))); const sx = P.front ? 44 * (w > 1.5 ? 1.45 : 1) : 0, sB = P.front ? [139 - sx, 634 + P.dy + dy] : [150, 636 + P.dy + dy], sF = P.front ? [139 + sx, 634 + P.dy + dy] : [137 + P.lean * .75 + (w > 1.5 ? -14 : 0), 636 + P.dy + dy], LL = w > 1.5 ? 250 : 215;
   if (o.stool) layer(() => D.stool(o.stool[0], o.stool[1]), M, { box: BOX });
   layer(() => D.legs({ ...P, dy: P.dy + dy }, c), M, { box: BOX });
-  if (o.armB && !P.front) layer(() => { D.freeArm(sB, o.armB, c, o.bendB ?? 1, LL); D.fist(...o.armB); if (o.holdB) o.holdB(); }, M, { box: BOX });
+  if (o.armB && !P.front) layer(() => { D.freeArm(sB, o.armB, c, o.bendB ?? 1, LL); o.holdB ? D.fist(...o.armB) : D.mano(...o.armB); if (o.holdB) o.holdB(); }, M, { box: BOX });
   layer(() => { const L_ = lx; L_.save(); L_.translate(0, dy); D.body(P, c); D.head(P, c); L_.restore(); }, M, { box: BOX });
   if (o.mid) layer(o.mid, M, { sh: 4, box: BOX });
-  if (o.armB && P.front) layer(() => { D.freeArm(sB, o.armB, c, o.bendB ?? 1, LL); D.fist(...o.armB); if (o.holdB) o.holdB(); }, M, { box: BOX });
-  if (o.armF) layer(() => { if (o.under) o.under(); D.freeArm(sF, o.armF, c, o.bendF ?? -1, LL); if (o.hold) o.hold(); else D.fist(...o.armF); }, M, { sh: 4, box: BOX });
+  if (o.armB && P.front) layer(() => { D.freeArm(sB, o.armB, c, o.bendB ?? 1, LL); o.holdB ? D.fist(...o.armB) : D.mano(...o.armB); if (o.holdB) o.holdB(); }, M, { box: BOX });
+  if (o.armF) layer(() => { if (o.under) o.under(); D.freeArm(sF, o.armF, c, o.bendF ?? -1, LL); if (o.hold) o.hold(); else D.mano(...o.armF); }, M, { sh: 4, box: BOX });
   if (o.fx) layer(o.fx, M, { bw: 3, box: BOX });
 }
 /* ---- granjero que riega la grieta ---- */
