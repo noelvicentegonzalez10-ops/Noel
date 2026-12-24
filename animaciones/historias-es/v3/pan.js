@@ -1,8 +1,14 @@
 window.VOZ = { joven: 'K', baker: 'C' };
 window.COLOR = { K: '#8fe3ff', C: '#ffd84a' };
+window.CARAS = {
+ baker: [[0, 'orgullo'], [.9, 'feliz'], [1.8, 'piensa'], [2.5, 'picaro'], [3.25, 'feliz'], [5.4, 'vergüenza'], [6.3, 'guino'], [7.3, 'contento'], [8.3, 'picaro'], [9.3, 'tierno'], [15.3, 'triste'], [16.1, 'pena'], [17.0, 'puchero'], [18.2, 'triste'], [19.0, 'tierno'], [20.1, 'feliz'], [23.15, 'emocion'], [23.9, 'llora']],
+ viejo: [[24.45, 'cansado'], [25.4, 'sueno'], [26.0, 'triste'], [27.6, 'pena'], [29.45, 'llora'], [31.0, 'llanto'], [31.95, 'duda'], [32.8, 'tierno'], [33.6, 'sorpresa'], [34.6, 'emocion'], [35.55, 'duda'], [36.2, 'miedo'], [37.2, 'shock'], [38.4, 'emocion'], [40.55, 'puchero'], [42.0, 'llora'], [42.7, 'lagrimaFeliz']],
+ kid: [[0, 'neutro'], [10.15, 'duda'], [10.9, 'hambre'], [11.7, 'estrellas'], [12.2, 'risa'], [12.9, 'amor'], [21.0, 'contento'], [21.8, 'lengua']],
+ joven: [[0, 'feliz'], [23.15, 'triste'], [24.0, 'decidido'], [35.55, 'emocion'], [37.2, 'feliz'], [39.0, 'emocion'], [40.55, 'vergüenza'], [41.1, 'guino'], [41.9, 'feliz'], [42.7, 'lagrimaFeliz']],
+ mayor: [[0, 'neutro'], [17.0, 'sospecha'], [18.0, 'estrellas']] };
 window.NECESITA = ['plaza', 'cocina', 'cielo:taberna', 'cielo:noche', 'cielo:alba', 'mesa', 'olla', 'cebolla', 'estante', 'lampara', 'barriles', 'caja', 'registradora', 'latas'];
 window.HISTORIA = E => {
- const { D, W, HH, out, lx, S, def, laugh, person, proj, back, ss, cl, bump, mix, ramp, INK, R, ln, put, pon, mundo, vuelca, tapa, ob, fondo, grade, vin, luz, flash, enP, enS, habla, monta } = E, { orb, mesaD, cora, vapor, conf, parp, boca, BAJO, PICO, FRENTE, sudor, lloro, pinta, lluvia, nieve } = COMUN(E);
+ const { D, W, HH, out, lx, S, def, laugh, person, proj, back, ss, cl, bump, mix, ramp, INK, R, ln, put, pon, mundo, vuelca, tapa, ob, fondo, grade, vin, luz, flash, enP, enS, habla, monta } = E, { orb, mesaD, cora, estr, zz, colch, vapor, conf, parp, boca, BAJO, PICO, FRENTE, sudor, lloro, pinta, lluvia, nieve } = COMUN(E);
  const NO = '#a2b0e4', calle = (t, o = {}) => { const x = o.x ?? .35; put('ventanal' + (o.luz ?? 1), x, 0, -.95, { sc: 1.06 }); put('rotPan', x, 2.32, -.72, { sc: 1.05 }); if (o.pan !== 0) put('hogaza', x, 1.22 + (o.py || 0), -.72, { sc: .95 }); fondo('#0a1020', '#1a2440'); mundo('plaza', o.alba ? { amanece: 1 } : { noche: 1 }); if (!o.alba) grade(NO, .45); if ((o.luz ?? 1)) { const p = proj(x, 1.45, -.8); luz(p.x, p.y, p.px * 1.3, '255,190,90', .42); } };
  const copos = t => nieve(t, .95), hogar = (t, frio) => { fondo('#0a0705', '#0a0705'); mundo('cocina', frio ? { sol: frio === 2 ? 1.3 : .8, rel: .45, frio: frio !== 2 } : {}); };
  const pana = (t, P = {}, o = {}, k = 'baker') => person(k, def({ eye: 'wide', brow: 4, look: [6, 0], ...P }), { x: 0, z: 0, ...BAJO, ...o });
