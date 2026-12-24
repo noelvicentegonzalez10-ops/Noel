@@ -1,0 +1,116 @@
+[
+ {
+  "g": 0.22,
+  "t": [
+   [
+    "N",
+    "This guard has protected the same door for thirty years. And he has no idea what's behind it."
+   ]
+  ]
+ },
+ {
+  "g": 0.2,
+  "t": [
+   [
+    "N",
+    "One night, thieves offered him a mountain of gold. He said no."
+   ]
+  ]
+ },
+ {
+  "g": 0.2,
+  "t": [
+   [
+    "N",
+    "A storm flooded the hallway, up to his neck. He didn't move."
+   ]
+  ]
+ },
+ {
+  "g": 0.25,
+  "t": [
+   [
+    "N",
+    "His wife wrote to him:"
+   ],
+   [
+    "W",
+    "Come home!"
+   ],
+   [
+    "N",
+    "He wrote back:"
+   ],
+   [
+    "G",
+    "I can't. The door."
+   ]
+  ]
+ },
+ {
+  "g": 0.22,
+  "t": [
+   [
+    "N",
+    "Soon, the whole kingdom was obsessed. Some said it was treasure. Some said it was a monster. The baker said it was a bathroom."
+   ]
+  ]
+ },
+ {
+  "g": 0.25,
+  "t": [
+   [
+    "N",
+    "Until the king couldn't sleep anymore."
+   ],
+   [
+    "R",
+    "Open it! That's an order!"
+   ]
+  ]
+ },
+ {
+  "g": 0.55,
+  "t": [
+   [
+    "N",
+    "The guard took out the key. His hands were shaking. Thirty years... One turn... Click."
+   ]
+  ]
+ },
+ {
+  "g": 1.15,
+  "t": [
+   [
+    "N",
+    "And behind the door... there was another guard."
+   ]
+  ]
+ },
+ {
+  "g": 0.7,
+  "t": [
+   [
+    "H",
+    "Finally!"
+   ],
+   [
+    "N",
+    "he said."
+   ],
+   [
+    "H",
+    "I've been guarding this door for thirty years. What's on your side?"
+   ]
+  ]
+ },
+ {
+  "g": 1.5,
+  "t": [
+   [
+    "N",
+    "They stared at each other. And very slowly... they closed the door."
+   ]
+  ]
+ }
+]

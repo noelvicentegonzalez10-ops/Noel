@@ -1,4 +1,4 @@
-"""Mezcla de las historias: voz + musica + efectos. uso: sonido.py <pirata|luna> voz.wav salida.wav  (voz '-' = sin voz)"""
+"""Mezcla de las historias: voz + musica + efectos. uso: sonido.py <pirata|luna|guardia> voz.wav salida.wav  (voz '-' = sin voz)"""
 import sys,json,numpy as np,soundfile as sf
 from scipy.signal import resample_poly,butter,sosfilt,fftconvolve
 SR=48000; NOM=sys.argv[1]; TM=json.load(open(NOM+'.json')); D=TM['dur']; N=int(D*SR); rng=np.random.default_rng(4)
@@ -92,6 +92,36 @@ if NOM=='pirata':
     whoosh(30.05); agua(30.15,.8,.35); [plop(30.2+.2*i,.35) for i in range(4)]; whoosh(31.26); [thud(31.3+i*.09,.22,110) for i in range(10)]; risa(31.4,1.5,.12); whoosh(32.14); [risa(32.2+.4*i,1+.25*i,.09) for i in range(4)]; [plop(32.3+.15*i,.25) for i in range(8)]
     whoosh(33.6); pop(33.9,.35); coin(34.85,.55); whoosh(35.46); [coin(35.55+i*.085,.13) for i in range(28)]; risa(36.6,.95,.15)
     whoosh(38.06); whoosh(39.3); whoosh(39.6,.4,.3); coin(40.02,.5); boing(40.02,.2); whoosh(41.0); tink(41.5,.15); whoosh(42.24); [thud(42.35+.24*i,.13,150) for i in range(4)]; whoosh(45.02,.5,.35); whoosh(46.42,.35,.3); [pop(46.6,.2),pop(46.85,.2)]; whoosh(48.15,.3,.3); tink(48.4,.35); whoosh(49.0,.25,.35); pop(49.3,.25)
+elif NOM=='guardia':
+    def trueno(t,g=.8): put(fx,lp(nz(2.4),420)*np.exp(-tt(2.4)*1.7)*(1+.6*np.sin(tt(2.4)*19)),t,g*1.5); put(fx,bp(nz(.2)*np.exp(-tt(.2)*18),900,8000),t,g*.7)
+    def fuego_(a,b_,g=.03):
+        put(fx,lp(nz(b_-a),700)*(1+.4*np.sin(tt(b_-a)*7)),a,g)
+        for i in range(int((b_-a)*5)): put(fx,bp(nz(.02)*np.exp(-tt(.02)*220),1500,9000),a+(b_-a)*rng.random(),g*4*rng.random())
+    def paso(t,g=.2): put(fx,bp(nz(.05)*np.exp(-tt(.05)*70),500,3500),t,g); thud(t,g*.5,120)
+    def murmullo(a,d,g=.12):
+        for k in range(9):
+            f=110+22*k; q=tt(d); ph=np.cumsum(f*(1+.10*np.sin(q*(5+k)+k)))/SR; sil=np.clip(np.sin(q*(17+2.3*k)+k*2),0,1); put(fx,(bp(2*(ph%1)-1,400+70*k,1100+120*k))*sil*np.minimum(1,q/.15)*np.minimum(1,(d-q)/.2),a,g/2.2)
+    def clic(t): put(fx,bp(nz(.03)*np.exp(-tt(.03)*160),1500,9000),t,1.0); q=tt(.25); put(fx,(np.sin(2*np.pi*310*q)+.6*np.sin(2*np.pi*870*q)+.4*np.sin(2*np.pi*1930*q))*np.exp(-q*26),t+.004,.6); thud(t+.02,.7,75)
+    comic(.1,2.2); comic(3.75,6.3); comic(6.42,9.2); triste(9.5); put(mus,pad([40,47,52,55],3.0,.4),10.45,.8); comic(14.25,15.4); triste(17.0); comic(18.5,20.7); fan(21.0,(60,64,67,72,76,79,84),.4); tensa(22.6,1.6,.9); comic(24.75,26.25); put(mus,pad([45,52,57,60],2.0,.4),26.35,.7); [put(mus,bell(m,1.0),26.5+.42*i,.16) for i,m in enumerate((81,76,72,69))]; fan(28.4,(57,60,64),.3)
+    tensa(30.4,2.8,.5); q=tt(2.1); put(mus,np.sin(2*np.pi*52*q)*(((q*2.2)%1)<.12),33.1,.6); tensa(36.2,1.8,.8); oh(38.3,.55)
+    comic(40.95,43.5); comic(47.15,49.4); fan(50.0,(72,76,79,84),.3)
+    fuego_(0,51,.022); whoosh(.35,.6,.25); thud(.12,.6,50)
+    for i in range(14): beep(2.25+i*.093,900 if i%2 else 1250,.03,.16)
+    slide(2.25,250,900,1.2,.10); pop(3.6,.35); whoosh(5.1,.3,.25); creak(5.35,.35,.3,70)
+    whoosh(6.4); [tink(6.55+.08*i,.25) for i in range(6)]; coin(7.8,.3); risa(8.35,.8,.16); whoosh(9.2,.25,.3); thud(9.72,.5)
+    whoosh(10.42); trueno(10.5,.9); agua(10.5,1.8,.55); lluvia(10.42,13.1,.10); trueno(11.9,.5); [plop(12.4+.3*i,.25) for i in range(3)]; whoosh(13.2,.25,.3); [put(fx,bp(2*((np.cumsum(520+500*np.sin(np.pi*tt(.13)/.13))/SR)%1)-1,900,2600)*np.sin(np.pi*tt(.13)/.13),13.86+.17*i,.45) for i in range(2)]; mar(13.2,14.2,.12)
+    whoosh(14.2); [put(fx,bp(nz(.09)*np.exp(-tt(.09)*30),2500,9000),14.5+.35*i,.18) for i in range(3)]; boing(15.45,.2); whoosh(16.2); [put(fx,bp(nz(.09)*np.exp(-tt(.09)*30),2500,9000),16.4+.22*i,.16) for i in range(3)]; whoosh(17.5,.25,.25); triste
+    whoosh(18.44); murmullo(18.45,2.3,.34); whoosh(20.72); creak(20.92,.3,.4); [coin(21.05+.07*i,.16) for i in range(16)]
+    whoosh(22.34); creak(22.7,.45,.55,60); q=tt(1.3); ph=np.cumsum(62+14*np.sin(q*9)+9*np.sin(q*47))/SR; put(fx,np.tanh(3*lp(2*(ph%1)-1,520))*np.sin(np.pi*q/1.3)**.5,22.8,.42); [thud(22.85+.16*i,.35,55) for i in range(6)]
+    whoosh(24.16); creak(24.5,.3,.35); pop(24.9,.4); q=tt(1.1); put(fx,bp(nz(1.1),300,2600)*np.sin(np.pi*q/1.1)*(1+.6*np.sin(q*60*(1+q))),25.1,.30); [plop(25.7+.12*i,.3) for i in range(3)]
+    whoosh(26.3); [put(fx,sum(np.sin(2*np.pi*f*tt(.05)) for f in (4100,4350))*np.sin(np.pi*tt(.05)/.05)*(np.sin(2*np.pi*70*tt(.05))>0),26.45+.42*i+.07*j,.05) for i in range(5) for j in range(3)]; creak(27.6,.3,.2,80)
+    whoosh(28.36); thud(29.6,.6); thud(30.0,.5); whoosh(30.36); [put(fx,bell(93+rng.integers(0,8),.18),31.75+.075*i,.13) for i in range(17)]; tink(30.85,.3)
+    whoosh(33.1); put(fx,bp(nz(.35)*np.sin(np.pi*tt(.35)/.35),1200,5000),33.6,.28); creak(34.5,.85,.5,45); clic(35.42)
+    whoosh(36.1,.3,.2); creak(36.35,1.9,.75,52); thud(38.2,.5,48)
+    boing(39.95,.22); [paso(39.95+.24*i,.22) for i in range(4)]; whoosh(41.0,.3,.25); whoosh(44.15,.3,.25); [pop(x,.16) for x in (45.3,45.55,46.25,46.45,46.98)]
+    [put(fx,sum(np.sin(2*np.pi*f*tt(.05)) for f in (4100,4350))*np.sin(np.pi*tt(.05)/.05)*(np.sin(2*np.pi*70*tt(.05))>0),46.6+.07*j,.05) for j in range(3)]
+    creak(47.35,2.2,.65,50); thud(49.7,1.0,46); put(fx,lp(nz(.5),700)*np.exp(-tt(.5)*9),49.7,.7); pop(50.15,.18)
+    if sys.argv[2]=='-': comic(15.4,16.9); put(mus,pad([45,52,57,60],2.2,.4),39.9,.0)
 else:
     comic(.1,2.8); triste(3.5); comic(4.95,8.7); fan(9.0,(72,76,79,84),.35); comic(10.15,13.4); tensa(13.5,2.1,.5); fan(15.72,(60,64,67,72),.3); put(mus,pad([45,52,57,60],3.0,.5),17.9,.8); comic(20.85,25.5,True); comic(27.3,32.2,True); fan(33.05,(72,76,79,84,88),.35); put(mus,pad([48,55,60,64,67],2.0,.3),33.9,.7); comic(35.7,37.0,True); triste(39.1); comic(40.3,42.0); put(mus,pad([48,55,64,67],2.3,.5),42.15,.7); put(mus,pad([53,57,60,65],2.0,.4),44.4,.75); fan(45.25,(72,76,79,84),.3); comic(46.3,48.4,True); tensa(48.6,3.3,.5); comic(52.1,54.3); fan(54.45,(48,),.4)
     [put(fx,bell(100+(i%2)*3,.15),.25+.35*i,.16) for i in range(7)]; motor(1.0,4.9,.5); boom(1.75,.35); whoosh(2.86); whoosh(4.9); [beep(5.0+.5*i,900,.08,.15) for i in range(4)]; whoosh(7.24); whoosh(8.74); pop(9.02,.5); boing(9.06,.2); q=tt(.6); put(fx,lp(np.sign(np.sin(2*np.pi*np.cumsum(60+25*np.sin(q*21))/SR)),420)*np.sin(np.pi*q/.6),9.45,.3)
