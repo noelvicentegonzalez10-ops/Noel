@@ -103,7 +103,7 @@ else:
 if sys.argv[2]=='-' and NOM=='luna': comic(37.0,39.0,True); put(mus,pad([45,52,57,60],1.8,.4),16.3,.7)
 if sys.argv[2]=='-': v=e=np.zeros(N)   # sin voz: solo musica y efectos
 else:
-    v,r_=sf.read(sys.argv[2]); v=resample_poly(v,2,1); v=v[:N]; v=np.pad(v,(0,N-len(v))); v=sosfilt(butter(2,85,'high',fs=SR,output='sos'),v); v+=.25*bp(v,2500,6000); e=np.sqrt(np.convolve(v**2,np.ones(2400)/2400,'same')); v=v*np.clip((.10/(e+.02)),.6,1.6)**.35; v/=np.abs(v).max()
+    v,r_=sf.read(sys.argv[2]); v=resample_poly(v,SR//r_,1) if r_<SR else v; v=v[:N]; v=np.pad(v,(0,N-len(v))); v=sosfilt(butter(2,85,'high',fs=SR,output='sos'),v); v+=(.25 if r_<SR else .06)*bp(v,2500,6000); e=np.sqrt(np.convolve(v**2,np.ones(2400)/2400,'same')); v=v*np.clip((.10/(e+.02)),.6,1.6)**.35; v/=np.abs(v).max()
 env=np.convolve((e>.012)*1.,np.hanning(9600)/np.hanning(9600).sum(),'same'); ir=nz(.4)*np.exp(-tt(.4)*10); ir/=np.sqrt((ir**2).sum()); wet=lambda x,g:x+g*fftconvolve(x,ir)[:len(x)]
 m_,f_=wet(mus,.15)[:N],wet(fx,.12)[:N]; ch=[]; k_=int(.15*SR)
 for g in (0,1): x=.95*v+.55*np.roll(m_,int(.008*SR)*g)*(1-.55*env)+.42*f_*(1-.35*env); x[-k_:]*=np.linspace(1,0,k_); ch.append(np.tanh(x*.9))
