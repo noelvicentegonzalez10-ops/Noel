@@ -1,4 +1,4 @@
-"""Mezcla de las historias: voz + musica + efectos. uso: sonido.py <pirata|luna> voz.wav salida.wav"""
+"""Mezcla de las historias: voz + musica + efectos. uso: sonido.py <pirata|luna> voz.wav salida.wav  (voz '-' = sin voz)"""
 import sys,json,numpy as np,soundfile as sf
 from scipy.signal import resample_poly,butter,sosfilt,fftconvolve
 SR=48000; NOM=sys.argv[1]; TM=json.load(open(NOM+'.json')); D=TM['dur']; N=int(D*SR); rng=np.random.default_rng(4)
@@ -100,8 +100,11 @@ else:
     whoosh(27.24,.4,.5); whoosh(27.7,.5,.4); whoosh(28.34,.3,.3); [beep(28.75+.12*i,1700+200*(i%3),.06,.13) for i in range(6)]; whoosh(29.58,.3,.3); muu(30.12,.75,.55); whoosh(30.8,.3,.3); [pop(31.15,.2),pop(31.35,.2)]
     slide(32.3,1100,240,.7,.13); boom(33.05,.6); thud(33.07,.9); whoosh(33.86); llanto(34.1,3,1.3,.13); whoosh(35.66); whoosh(37.03,.25,.35); thud(37.1,.4); whoosh(39.04); [put(fx,bp(nz(.06)*np.exp(-tt(.06)*45),700,4000),39.15+.21*i,.35) for i in range(5)]; whoosh(40.24,.35,.4); motor(40.24,42.1,.14); tink(40.5,.2)
     whoosh(42.12); q=tt(.7); put(fx,bp(nz(.7),500,2400)*np.sin(np.pi*q/.7)**2,43.3,.12); whoosh(44.36); pop(45.2,.4); whoosh(46.18); [put(fx,bp(nz(.06)*np.exp(-tt(.06)*50),1200,7000),46.3+i*.26,.28) for i in range(8)]; whoosh(48.42); boing(49.05,.2,150); whoosh(50.1); plop(50.75,.8); plop(51.0,.6); whoosh(51.1,.6,.4); whoosh(52.08); whoosh(54.4,.3,.3); muu(54.7,1.0,.75)
-v,r_=sf.read(sys.argv[2]); v=resample_poly(v,2,1); v=v[:N]; v=np.pad(v,(0,N-len(v))); v=sosfilt(butter(2,85,'high',fs=SR,output='sos'),v); v+=.25*bp(v,2500,6000); e=np.sqrt(np.convolve(v**2,np.ones(2400)/2400,'same')); v=v*np.clip((.10/(e+.02)),.6,1.6)**.35; v/=np.abs(v).max()
+if sys.argv[2]=='-' and NOM=='luna': comic(37.0,39.0,True); put(mus,pad([45,52,57,60],1.8,.4),16.3,.7)
+if sys.argv[2]=='-': v=e=np.zeros(N)   # sin voz: solo musica y efectos
+else:
+    v,r_=sf.read(sys.argv[2]); v=resample_poly(v,2,1); v=v[:N]; v=np.pad(v,(0,N-len(v))); v=sosfilt(butter(2,85,'high',fs=SR,output='sos'),v); v+=.25*bp(v,2500,6000); e=np.sqrt(np.convolve(v**2,np.ones(2400)/2400,'same')); v=v*np.clip((.10/(e+.02)),.6,1.6)**.35; v/=np.abs(v).max()
 env=np.convolve((e>.012)*1.,np.hanning(9600)/np.hanning(9600).sum(),'same'); ir=nz(.4)*np.exp(-tt(.4)*10); ir/=np.sqrt((ir**2).sum()); wet=lambda x,g:x+g*fftconvolve(x,ir)[:len(x)]
 m_,f_=wet(mus,.15)[:N],wet(fx,.12)[:N]; ch=[]; k_=int(.15*SR)
 for g in (0,1): x=.95*v+.55*np.roll(m_,int(.008*SR)*g)*(1-.55*env)+.42*f_*(1-.35*env); x[-k_:]*=np.linspace(1,0,k_); ch.append(np.tanh(x*.9))
-o=np.stack(ch,1); sf.write(sys.argv[3],o/np.abs(o).max()*.95,SR); r=lambda a:20*np.log10(np.sqrt((a**2).mean())+1e-9); w=env>.6; print(NOM,'voz',r(v[w]),'mus',r((.55*m_*(1-.55*env))[w]),'fx',r((.42*f_*(1-.35*env))[w]))
+o=np.stack(ch,1); sf.write(sys.argv[3],o/np.abs(o).max()*.95,SR); r=lambda a:20*np.log10(np.sqrt((a**2).mean())+1e-9); w=env>(.6 if v.any() else -1); print(NOM,'voz',r(v[w]),'mus',r((.55*m_*(1-.55*env))[w]),'fx',r((.42*f_*(1-.35*env))[w]))
