@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" width="1640" height="1640" fill="none" stroke="#fff">
+<mask id="m" maskUnits="userSpaceOnUse" x="0" y="0" width="1000" height="1000"><rect width="1000" height="1000" fill="#fff" stroke="none"/><path d="M660 170L397 696" stroke="#000" stroke-width="96"/></mask>
+<circle cx="500" cy="500" r="470" stroke-width="30"/>
+<g mask="url(#m)"><path transform="translate(500 475) skewX(-26.5)" stroke-width="58" d="M165 -125H-55C-150 -125 -150 -10 -55 0H55C150 10 150 125 55 125H-185"/></g>
+<path d="M652 186L397 696H760" stroke-width="58" stroke-miterlimit="10"/>
+</svg>
