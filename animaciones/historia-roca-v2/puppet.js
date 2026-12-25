@@ -135,9 +135,10 @@ export function gesto(P) { // mezcla de la cara anterior y la nueva
   if (Array.isArray(C) && C[2] < 1) { const a = g(C[0]), k = C[2], u = 1 + 2.7 * (k - 1) ** 3 + 1.7 * (k - 1) ** 2, z = k < .4 ? a : q; const r = { ...z }; for (const i in NEU) if (typeof a[i] === 'number' && typeof q[i] === 'number' && i !== 'e2') r[i] = a[i] + (q[i] - a[i]) * u; q = r; }
   if (P.mouth === 'open' && !(q.m === 'O' && q.o > .8)) { const o = P.open || 0; if (o > .05) { if (q.m !== 'die') q.m = 'o'; q.o = Math.max(o * 1.05, .15); q.w = Math.max(.85, q.w * .85 + o * .25); } } return q; }
 const EJE = F => F ? [[104, 1, 1], [196, -1, 1]] : [[136, 1, 1], [217, -1, .86]];
+const OJ = .72;   // tamano de los ojos respecto al original
 function ojo(x, y, g, kx, q, P, i) {
-  const T = window.TIEMPO || 0, tipo = i && q.e2 ? q.e2 : q.e, r = 33 * Math.min(1.3, Math.max(.7, q.r)), L = (f, w = 9) => { path(f); ctx.strokeStyle = INK; ctx.lineWidth = w; ctx.lineCap = ctx.lineJoin = 'round'; ctx.stroke(); }, b = P.blink || 0;
-  ctx.save(); ctx.translate(x, y); ctx.scale(kx, 1);
+  const T = window.TIEMPO || 0, tipo = i && q.e2 ? q.e2 : q.e, r = 33 * Math.min(1.3, Math.max(.7, q.r)), L = (f, w = 9) => { path(f); ctx.strokeStyle = INK; ctx.lineWidth = w * 1.2; ctx.lineCap = ctx.lineJoin = 'round'; ctx.stroke(); }, b = P.blink || 0;
+  ctx.save(); ctx.translate(x, y); ctx.scale(kx * OJ, OJ);
   if (tipo === 'arc') L(c => { c.moveTo(-27, 11); c.bezierCurveTo(-20, -23, 20, -23, 27, 11); }, 11);
   else if (tipo === 'gt') L(c => { c.moveTo(-22 * g, -18); c.lineTo(20 * g, 1); c.lineTo(-22 * g, 19); }, 10.5);
   else if (tipo === 'x') L(c => { c.moveTo(-20, -20); c.lineTo(20, 20); c.moveTo(20, -20); c.lineTo(-20, 20); }, 11);
@@ -153,7 +154,7 @@ function ojo(x, y, g, kx, q, P, i) {
     if (q.wa > .05) { path(c => { c.ellipse(px, py + pr * .62, pr * .72, Math.max(.5, pr * .26 * q.wa + 1.5 * q.wa * Math.sin(T * 7)), 0, 0, 7); }); fs(`rgba(150,205,255,${.75 * q.wa})`, 0); path(c => c.ellipse(0, r * .82, r * .8, 7 * q.wa, 0, 0, 7)); fs('rgba(170,215,255,.9)', 0); }
     const tapa_ = Math.min(1, Math.max(0, Math.max(q.tl, b))), ang = q.ta * .36 * g; if (tapa_ > .01 || Math.abs(ang) > .03) { ctx.save(); ctx.translate(0, -r + 2 * r * tapa_); ctx.rotate(ang); ctx.fillStyle = '#e9e4e2'; ctx.fillRect(-90, -120, 180, 120); ctx.fillStyle = INK; ctx.fillRect(-90, -4, 180, 8.5); ctx.restore(); }
     if (q.bl > .01) { ctx.save(); ctx.translate(0, r - 2 * r * q.bl); ctx.fillStyle = '#e9e4e2'; ctx.beginPath(); ctx.ellipse(0, 60, 80, 62, 0, 0, 7); ctx.fill(); ctx.strokeStyle = INK; ctx.lineWidth = 6; ctx.stroke(); ctx.restore(); }
-    ctx.restore(); path(c => c.ellipse(0, 0, r * .93, r, 0, 0, 7)); fs(null, 7.5);
+    ctx.restore(); path(c => c.ellipse(0, 0, r * .93, r, 0, 0, 7)); fs(null, 9);
   }
   ctx.restore();
 }
@@ -175,7 +176,7 @@ function face(P, K) {
   const T = window.TIEMPO || 0, F = P.front, q = gesto(P), E = EJE(F), ey = 432, mx = F ? 150 : 180, my = 503;
   if (q.fr > .03) { ctx.save(); path(c => c.arc(150, 436, 122, 0, 7)); ctx.clip(); ctx.fillStyle = lin(0, 320, 0, 445, [0, `rgba(70,80,190,${.75 * q.fr})`], [1, 'rgba(120,140,230,0)']); ctx.fillRect(0, 300, 300, 160); for (let i = 0; i < 7; i++) line(c => { c.moveTo((F ? 60 : 90) + i * 13, 372); c.lineTo((F ? 60 : 90) + i * 13, 395 + 13 * R(i)); }, 3.5, `rgba(50,55,140,${.6 * q.fr})`); ctx.restore(); }
   if (q.col > .03) for (const [x, , k] of E) { const cx = x + (x < mx ? -14 : 14) * k; ctx.save(); path(c => c.arc(150, 436, 122, 0, 7)); ctx.clip(); path(c => c.ellipse(cx, 485, 25 * k, 14, 0, 0, 7)); fs(`rgba(255,92,112,${Math.min(.75, .45 * q.col)})`, 0); for (const d of [-9, 0, 9]) line(c => { c.moveTo(cx + d * k + 3, 479); c.lineTo(cx + d * k - 3, 491); }, 3, `rgba(225,60,85,${Math.min(.8, .5 * q.col)})`); ctx.restore(); }
-  E.forEach(([x, g, k], i) => { ojo(x, ey, g, k, q, P, i); if (!K.sinceja) { const y = ey - 47 - q.b * .85 - (i ? q.b2 : 0), a = q.ba * 13; ctx.save(); ctx.translate(x, Math.max(y, 338)); ctx.scale(k * g, 1); path(c => { c.moveTo(-27, 3 - a * .75); c.quadraticCurveTo(-2, -10 - Math.max(0, 4 - Math.abs(a)), 26, 1 + a); }); ctx.strokeStyle = K.brow || INK; ctx.lineWidth = (K.bw || 8.5) + 2.5; ctx.lineCap = 'round'; ctx.stroke(); ctx.restore(); } });
+  E.forEach(([x, g, k], i) => { ojo(x, ey, g, k, q, P, i); if (!K.sinceja) { const y = ey - 38 - q.b * .85 - (i ? q.b2 : 0), a = q.ba * 13; ctx.save(); ctx.translate(x, Math.max(y, 338)); ctx.scale(k * g, 1); path(c => { c.moveTo(-27, 3 - a * .75); c.quadraticCurveTo(-2, -10 - Math.max(0, 4 - Math.abs(a)), 26, 1 + a); }); ctx.strokeStyle = K.brow || INK; ctx.lineWidth = (K.bw || 8.5) + 2.5; ctx.lineCap = 'round'; ctx.stroke(); ctx.restore(); } });
   if (K.beard) { ctx.save(); K.beard(P, mx - (F ? 0 : 4), my - 8, 0, 0); ctx.restore(); }
   boca_(mx, my, q, F ? 1 : .94); if (K.bigote) K.bigote(P, mx, my);
   if (q.te > .05) for (const [i, [x, g, k]] of E.entries()) for (let j = 0; j < 3; j++) { const u = (T * 1.25 + j / 3 + i * .17) % 1, X = x - g * 17 * k - g * 15 * u, Y = ey + 27 + 92 * u * u + 14 * u; ctx.save(); ctx.translate(X, Y); const z = (.62 + .5 * u) * Math.min(1.2, .6 + .5 * q.te); ctx.scale(z, z); path(c => { c.moveTo(0, -21); c.bezierCurveTo(4, -8, 14, 0, 14, 8); c.arc(0, 8, 14, 0, 3.1416); c.bezierCurveTo(-14, 0, -4, -8, 0, -21); }); fs('#8fd3ff', 5.5); path(c => c.arc(-4, 9, 4, 0, 7)); fs('#fff', 0); ctx.restore(); }
