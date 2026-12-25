@@ -1,12 +1,16 @@
+window.SUAVE = .34;
 window.VOZ = { dueno: 'F' };
 window.COLOR = { F: '#8fe3ff', G: '#c9b8ff' };
-window.NECESITA = ['campo', 'vacio', 'cuarto', 'cielo:dia', 'cielo:alba', 'cielo:noche', 'cielo:taberna', 'roca', 'roca2', 'cama', 'ph:painted_wooden_chair_01', 'ph:wooden_ladder'];
+window.NECESITA = ['campo', 'vacio', 'cuarto', 'cielo:dia', 'cielo:alba', 'cielo:noche', 'cielo:taberna', 'roca', 'roca2', 'cama', 'jardin', 'ph:fancy_picture_frame_01', 'ph:painted_wooden_chair_01', 'ph:wooden_ladder'];
 window.HISTORIA = E => {
- const { D, W, HH, out, lx, S, def, laugh, person, proj, back, ss, cl, bump, mix, ramp, INK, R, ln, put, pon, mundo, vuelca, tapa, ob, fondo, grade, vin, luz, flash, enP, enS, habla, monta } = E, { orb, colch, vapor, parp, boca, BAJO, PICO, FRENTE, sudor, pinta } = COMUN(E);
- const noche = '#7f92d4', silla = 'ph:painted_wooden_chair_01';
- const fuera = (t, o = {}) => { fondo('#7fa6cc', '#dfe9f2'); if (o.cartel !== 0) put('sevende', .62, o.cy || 0, -.35, { sc: 1.5, ry: -.1, rot: o.cr || 0 }); put('casa1', -1.05, 0, -4.0, { sc: 1.75, ry: .22 }); mundo('campo', o); };
+ const { D, W, HH, out, lx, S, def, laugh, person, proj, back, ss, cl, bump, mix, ramp, INK, R, ln, put, pon, mundo, vuelca, tapa, ob, fondo, grade, vin, luz, flash, enP, enS, habla, monta } = E, { orb: orb0, colch, vapor, parp, boca, BAJO, PICO, FRENTE, sudor, pinta } = COMUN(E);
+ // camara tranquila: giros a la mitad, acercamientos cortos y sin latigazos
+ const orb = (a, b, w, p, d0, d1, g0, g1, h0 = 0, h1 = 0) => orb0(a, b, 0, p, mix(d0, d1, .3), mix(d0, d1, .85), g0 * .45, g1 * .45, h0 * .5, h1 * .5);
+ const PI = Math.PI, noche = '#7f92d4', silla = 'ph:painted_wooden_chair_01';
+ const fuera = (t, o = {}) => { fondo('#7fa6cc', '#dfe9f2'); if (o.cartel !== 0) put('sevende', .62, o.cy || 0, -.35, { sc: 1.5, ry: -.1, rot: o.cr || 0 }); const C = { sc: 1.75, ry: .22 }; put('casa1', -1.05, 0, -4.0, C); put('fachada', -1.05, 0, -4.0, C); if (o.noche || o.amanece) put('luzV', -1.05, 0, -4.0, C); put('valla', 2.35, 0, -3.3, { sc: 1.25, ry: -.05 }); put('valla', -2.9, 0, -2.3, { sc: 1.2, ry: .3 }); put('camino', -.75, 0, -.75, { sc: 1.0, ry: .12 }); put('buzon', 1.62, 0, -.9, { sc: .95, ry: -.35 }); mundo('campo', o); };
  // cuarto: puerta a la izquierda, cama a la derecha. ab = apertura de la puerta (0..1), os = a oscuras
- const cuarto = (t, ab = 0, o = {}) => { put('marcoP', -1.22, 0, -1.84, { sc: 2.0 }); put('puertaM', -1.69, 0, -1.80, { sc: 1.98, ry: -1.9 * ab }); if (!o.sincama) put('cama', .72, 0, -.35, { sc: 1 }); fondo('#0a0705', '#0a0705'); mundo('cuarto', { apagado: o.os }); if (o.pared) o.pared(); };
+ const cuarto = (t, ab = 0, o = {}) => { put('marcoP', -1.22, 0, -1.84, { sc: 2.0 }); put('puertaM', -1.69, 0, -1.80, { sc: 1.98, ry: -1.9 * ab }); if (!o.sincama) put('cama', .72, 0, -.35, { sc: 1 }); put('ventanaC', 1.42, 1.5, -1.87, { sc: 1.15 }); put('alfombra', .1, 0, .55, { sc: 1.05, ry: .03 }); put('telarana', -2.0, 3.95, -1.8, { sc: 1.5 }); put('telarana', 2.2, 3.7, -1.8, { sc: 1.3, ry: PI }); put('telarana', -.7, 2.2, -1.82, { sc: .8 }); if (o.pared) { put('retrato0', -.42, 2.95, -1.86, { sc: .95 }); put('retrato1', .42, 0, -1.7, { sc: 1.0, rx: -.2 }); put('ph:fancy_picture_frame_01', .98, 0, -1.7, { sc: .52, rx: -.2, ry: -.1 }); } else { put('retrato1', -.24, 1.9, -1.86, { sc: 1.15 }); put('retrato0', -.42, 2.95, -1.86, { sc: .95 }); put('ph:fancy_picture_frame_01', .42, 2.05, -1.86, { sc: .46, rot: o.os ? -5 : 0 }); } if (!o.sincama) { put('zapatillas', -.15, .02, .72, { sc: .95, ry: .3 }); }
+  fondo('#0a0705', '#0a0705'); mundo('cuarto', { apagado: o.os, vacio: o.sincama }); if (o.pared) o.pared(); };
  const enlacama = (t, P = {}, o = {}) => { person('dueno', def({ front: 1, ...P }), { x: .82, y: .04, z: .05, noshadow: 1, ...BAJO, ...o }); colch(.76, .0, .14, 310, 225); };
  const fan = (t, x, P = {}, o = {}) => enP(x, (o.y ?? .12) + .05 * S(t * 2.6), o.z ?? .1, () => { if (o.antes) o.antes(); D.fantasma(P, t); if (o.luego) o.luego(); }, { flip: o.flip || 1, sc: o.sc || .92, rot: o.rot || 0, bw: 6 });
  const yo = (t, P, o) => person('dueno', def(P), { x: 0, z: 0, ...BAJO, ...o });
@@ -16,7 +20,7 @@ window.HISTORIA = E => {
    if (c > 0) { const X = 10 + 135 + 8, Y = 1100; lx.strokeStyle = '#1f49b8'; lx.lineCap = 'round'; lx.lineWidth = 17; const a = cl(c / .3), b = cl((c - .3) / .35); lx.beginPath(); lx.moveTo(X - 85, Y + 40); lx.lineTo(X - 85 + 170 * a, Y + 40 - 100 * a); lx.stroke(); if (b > 0) { lx.save(); lx.beginPath(); lx.rect(X - 80, Y + 40, 180 * b, 200); lx.clip(); lx.fillStyle = '#1f49b8'; lx.font = '700 165px Fredoka'; lx.fillText('U', X, Y + 200); lx.restore(); } if (c > .75) { lx.font = '700 120px Fredoka'; lx.fillStyle = '#1f49b8'; lx.save(); lx.translate(440, 1235); lx.rotate(-.12); lx.fillText('4/10', 0, 0); lx.restore(); } } }, { bw: 0 });
  const maleta = (x, y, s = .9, r = 0) => () => { ob('maleta', x, y + 98, { sc: s, rot: r }); };
  const CAMARA = [
-  { a: 0, k: [[0, -17, 3, 5.7, .1, 1.5, -.5], [1.3, -8, 2, 4.9, .2, 1.4, -.4], [2.1, 4, 0, 3.7, .5, 1.35, -.3], [3.3, 8, 0, 3.4, .5, 1.35, -.3]] },
+  { a: 0, k: [[0, -8, 2, 5.7, .1, 1.5, -.5], [1.6, -3, 1, 5.05, .2, 1.43, -.42], [3.3, 2, 0, 4.4, .3, 1.38, -.35]] },
   orb(3.3, 7.1, 1, [-.05, 1.35], 6.2, 4.4, 14, -6, 2, 0), orb(7.1, 9.08, -1, [.12, 1.3], 5.2, 4.3, -14, 3),
   orb(9.08, 11.35, 1, [.5, 1.25], 5.2, 3.9, 14, 2, 2, 0), orb(11.35, 13.35, -1, [-.65, 1.35], 4.6, 3.3, -4, 10), orb(13.35, 14.72, 1, [-.3, 1.3], 4.4, 3.9, 10, 0), orb(14.72, 15.62, 0, [-.3, 1.35], 2.9, 2.6, 0, -4),
   orb(15.62, 16.8, -1, [.82, 1.32], 3.0, 2.4, 8, -2), orb(16.8, 18.2, 1, [.24, 1.25], 5.0, 4.5, -10, 4),
@@ -25,7 +29,7 @@ window.HISTORIA = E => {
   orb(27.88, 29.68, 1, [.24, 1.3], 5.1, 4.4, 12, -4), orb(29.68, 31.48, -1, [.2, 1.3], 4.7, 4.4, -6, 6),
   orb(31.48, 34.5, 1, [-.35, 1.2], 4.6, 2.9, 10, -4), orb(34.5, 36.58, -1, [-.1, 1.15], 4.6, 3.6, -12, 4), orb(36.58, 37.62, 1, [0, 1.35], 5.6, 5.0, 12, 4),
   orb(37.62, 39.05, -1, [.2, 1.3], 4.9, 4.4, -10, 2),
-  { a: 39.05, k: [[39.05, 2, 0, 4.4, .2, 1.3, -.3], [40.6, -2, 1, 4.7, .18, 1.4, -.35], [42.474, -17, 3, 5.7, .1, 1.5, -.5]] }];
+  { a: 39.05, k: [[39.05, 1, 0, 4.6, .2, 1.32, -.3], [40.7, -3, 1, 5.05, .16, 1.41, -.4], [42.474, -8, 2, 5.7, .1, 1.5, -.5]] }];
  const huye = (t, k, x0, x1, z, f, d = 0) => { const w = cl((t - 3.3 - d) / 2.6); person(k, def({ eye: 'wide', brow: 15, mouth: 'open', open: .75 + .25 * S(t * 17 + d * 9), big: 1.3, lean: 9, tilt: 4 * S(t * 13 + d), walk: t * 17 + d * 5, stride: 62, dy: -8 * Math.abs(S(t * 17)) }), { x: mix(x0, x1, w), z, flip: f, armF: [292, 470 + 24 * S(t * 19 + d)], bendF: 1, armB: [-8, 470 - 24 * S(t * 19)], bendB: -1 }); };
  monta([
  { b: 3.3, draw: t => { fuera(t, { amanece: 1 }); } },
@@ -48,5 +52,5 @@ window.HISTORIA = E => {
  { b: 37.62, draw: t => { const w = (t - 36.58) / 1.04; fuera(t, { amanece: 1, cartel: 0 }); fan(t, mix(-.95, .35, w), { arms: .02, eye: 'lid', brow: 8, smile: -.6, ojeras: 1, look: [6, 3], tilt: 6 + 3 * S(t * 7) }, { y: .1, luego: () => ob('maleta', 306, 850, { sc: .85, rot: 6 * S(t * 9) }) }); } },
  { b: 39.05, draw: t => { const c = back(cl((t - 37.95) / .28), 1.4), g = t > 38.35; fuera(t, { amanece: 1, cy: 1.1 * (1 - ss((t - 37.95) / .2)), cr: t > 38.1 ? 5 * Math.exp(-(t - 38.15) * 7) * S((t - 38.15) * 40) : 0, cartel: t > 37.85 ? 1 : 0 }); fan(t, -.38, { arms: t > 37.85 && t < 38.5 ? .9 : .3, eye: g ? 'happy' : 'lid', brow: 9, smile: g ? 1 : -.2, ojeras: 1, look: [8, 0], tilt: g ? -4 : 5 }, { y: .1 }); } },
  { b: 99, draw: t => { const w = ss((t - 40.7) / 1.5); fuera(t, { amanece: 1 }); if (t > 40.9 && t < 42.3) enP(-1.5, 2.75, -3.6, () => D.zzz(140, 1000, t), { bw: 0, sc: 2.2 }); if (w < 1) fan(t, mix(-.38, -2.6, w), { arms: t > 40.0 && t < 40.9 ? .9 + .15 * S(t * 18) : .1, armsB: .05, eye: t < 40.9 ? 'happy' : 'lid', brow: 9, smile: .9, ojeras: 1, look: [t < 40.8 ? 0 : 7, 0], tilt: 4 * S(t * 4) }, { y: mix(.1, .5, w), flip: w > .02 ? -1 : 1 }); } },
- ], CAMARA, [[14.74, .025], [21.0, .008], [28.0, .008], [38.12, .02]]);
+ ], CAMARA, [[14.74, .009], [38.12, .008]]);
 };
