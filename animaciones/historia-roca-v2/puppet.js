@@ -135,6 +135,7 @@ export function gesto(P) { // mezcla de la cara anterior y la nueva
   if (Array.isArray(C) && C[2] < 1) { const a = g(C[0]), k = C[2], u = 1 + 2.7 * (k - 1) ** 3 + 1.7 * (k - 1) ** 2, z = k < .4 ? a : q; const r = { ...z }; for (const i in NEU) if (typeof a[i] === 'number' && typeof q[i] === 'number' && i !== 'e2') r[i] = a[i] + (q[i] - a[i]) * u; q = r; }
   if (P.mouth === 'open' && !(q.m === 'O' && q.o > .8)) { const o = P.open || 0; if (o > .05) { if (q.m !== 'die') q.m = 'o'; q.o = Math.max(o * 1.05, .15); q.w = Math.max(.85, q.w * .85 + o * .25); } } return q; }
 const EJE = F => F ? [[104, 1, 1], [196, -1, 1]] : [[136, 1, 1], [217, -1, .86]];
+const RUBOR = 0;   // coloretes apagados
 const OJ = .72;   // tamano de los ojos respecto al original
 function ojo(x, y, g, kx, q, P, i) {
   const T = window.TIEMPO || 0, tipo = i && q.e2 ? q.e2 : q.e, r = 33 * Math.min(1.3, Math.max(.7, q.r)), L = (f, w = 9) => { path(f); ctx.strokeStyle = INK; ctx.lineWidth = w * 1.2; ctx.lineCap = ctx.lineJoin = 'round'; ctx.stroke(); }, b = P.blink || 0;
@@ -175,7 +176,7 @@ function boca_(x, y, q, kx) {
 function face(P, K) {
   const T = window.TIEMPO || 0, F = P.front, q = gesto(P), E = EJE(F), ey = 432, mx = F ? 150 : 180, my = 503;
   if (q.fr > .03) { ctx.save(); path(c => c.arc(150, 436, 122, 0, 7)); ctx.clip(); ctx.fillStyle = lin(0, 320, 0, 445, [0, `rgba(70,80,190,${.75 * q.fr})`], [1, 'rgba(120,140,230,0)']); ctx.fillRect(0, 300, 300, 160); for (let i = 0; i < 7; i++) line(c => { c.moveTo((F ? 60 : 90) + i * 13, 372); c.lineTo((F ? 60 : 90) + i * 13, 395 + 13 * R(i)); }, 3.5, `rgba(50,55,140,${.6 * q.fr})`); ctx.restore(); }
-  if (q.col > .03) for (const [x, , k] of E) { const cx = x + (x < mx ? -14 : 14) * k; ctx.save(); path(c => c.arc(150, 436, 122, 0, 7)); ctx.clip(); path(c => c.ellipse(cx, 485, 25 * k, 14, 0, 0, 7)); fs(`rgba(255,92,112,${Math.min(.75, .45 * q.col)})`, 0); for (const d of [-9, 0, 9]) line(c => { c.moveTo(cx + d * k + 3, 479); c.lineTo(cx + d * k - 3, 491); }, 3, `rgba(225,60,85,${Math.min(.8, .5 * q.col)})`); ctx.restore(); }
+  if (RUBOR && q.col > .03) for (const [x, , k] of E) { const cx = x + (x < mx ? -14 : 14) * k; ctx.save(); path(c => c.arc(150, 436, 122, 0, 7)); ctx.clip(); path(c => c.ellipse(cx, 485, 25 * k, 14, 0, 0, 7)); fs(`rgba(255,92,112,${Math.min(.75, .45 * q.col)})`, 0); for (const d of [-9, 0, 9]) line(c => { c.moveTo(cx + d * k + 3, 479); c.lineTo(cx + d * k - 3, 491); }, 3, `rgba(225,60,85,${Math.min(.8, .5 * q.col)})`); ctx.restore(); }
   E.forEach(([x, g, k], i) => { ojo(x, ey, g, k, q, P, i); if (!K.sinceja) { const y = ey - 38 - q.b * .85 - (i ? q.b2 : 0), a = q.ba * 13; ctx.save(); ctx.translate(x, Math.max(y, 338)); ctx.scale(k * g, 1); path(c => { c.moveTo(-27, 3 - a * .75); c.quadraticCurveTo(-2, -10 - Math.max(0, 4 - Math.abs(a)), 26, 1 + a); }); ctx.strokeStyle = K.brow || INK; ctx.lineWidth = (K.bw || 8.5) + 2.5; ctx.lineCap = 'round'; ctx.stroke(); ctx.restore(); } });
   if (K.beard) { ctx.save(); K.beard(P, mx - (F ? 0 : 4), my - 8, 0, 0); ctx.restore(); }
   boca_(mx, my, q, F ? 1 : .94); if (K.bigote) K.bigote(P, mx, my);

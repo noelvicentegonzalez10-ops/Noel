@@ -161,11 +161,16 @@ elif NOM=='casa':
     [spray(26.12+.12*i,.09,.16) for i in range(9)]; coin(27.0,.28); slide(27.2,420,180,.4,.12); [uuu(27.92+.42*i,.6,.17,480+70*(i%2)) for i in range(4)]; [ronq(29.72+.9*i,.62,.5) for i in range(2)]; whoosh(30.5,.6,.35); whoosh(31.2,.5,.3)
     [ronq(31.9+1.25*i,.20) for i in range(2)]; [pop(x,.12) for x in (32.9,33.9)]; pop(34.97,.35); creak(35.2,.2,.2,150); thud(35.65,.35,130); [paso(36.65+.2*i,.12) for i in range(5)]; whoosh(37.95,.3,.35); thud(38.12,.95); crack(38.14,.25); [pop(x,.14) for x in (40.05,40.3)]; ronq(40.95,.3,.6)
 elif NOM=='torre':
+    WT=json.load(open('torre-tiempos.json')); WO=[w for w in WT if w[1]<90]; inv=lambda t: float(np.interp(t,[w[1] for w in WO],[w[0] for w in WO])); T0=[w[0] for w in WT if w[1]>=100]; put0,comic0=put,comic; MAPA=[1]
+    def put(b_,x,t,g=1): put0(b_,x,inv(t) if MAPA[0] else t,g)
+    def comic(a,b_,m=False): MAPA[0]=0; comic0(inv(a),inv(b_),m); MAPA[0]=1
+    MAPA[0]=0; comic0(T0[0],T0[1],True); [paso(T0[0]+.09*i,.3) for i in range(int((T0[1]-T0[0])/.09))]; put(fx,sum(np.sin(2*np.pi*f*tt(.35)) for f in (2900,3100))*(1+.6*np.sin(2*np.pi*28*tt(.35)))*np.sin(np.pi*tt(.35)/.35)**.4,T0[0]+.15,.07); whoosh(T0[0],.4,.4); whoosh(T0[1],.35,.35); MAPA[0]=1
+    [whoosh(x,.26,.13) for x in (2.12,6.0,7.35,8.7,10.15,12.05,13.42,14.45,15.7,16.72,17.6,18.66,19.86,20.8,22.0,23.5,24.78,25.85,27.0,28.66,29.75,30.7,32.5,34.4,36.15,37.8,39.1,40.5,42.48,43.7)]
     def sello(t): thud(t,.8,95); thud(t+.02,.4,190); put(fx,bp(nz(.06)*np.exp(-tt(.06)*60),300,2500),t,.4)
     def papel_(t,d=.18,g=.16): q=tt(d); put(fx,bp(nz(d),1800,8000)*np.sin(np.pi*q/d)*(1+.6*np.sin(q*160)),t,g)
     def tren_(a,b_,g=.3): [(thud(x,g,85),thud(x+.13,g*.7,75)) for x in np.arange(a,b_,.52)]; q=tt(b_-a); put(fx,lp(nz(b_-a),420)*np.minimum(1,q/.2)*np.minimum(1,(b_-a-q)/.3),a,g*.35)
-    comic(.05,3.4,True); triste(3.65); comic(5.7,8.6); fan(9.12,(67,72,76,79),.35); comic(10.2,16.6,True); tensa(16.7,1.0,.8); tensa(18.6,1.1,.8); comic(19.9,26.9,True); oh(27.7,.5); comic(28.75,32.4,True); triste(32.6); comic(34.5,37.7); suave(37.9,2.5,.7); triste(40.55); tensa(42.45,1.2,.6); comic(43.7,46.85,True)
-    murmullo(0,3.4,.07); sello(1.02); coin(1.1,.35); put(fx,bell(91,1.0),2.8,.25); papel_(3.75); papel_(4.6); pop(5.2,.3); [tink(6.2+.42*i,.3) for i in range(5)]; creak(6.1,.8,.25,60); creak(7.4,.9,.25,52); put(fx,bell(96,1.2),9.15,.35); pop(9.12,.35)
+    comic(.05,3.4,True); comic(3.85,8.6); fan(9.12,(67,72,76,79),.35); comic(10.2,16.6,True); tensa(16.7,1.0,.8); tensa(18.6,1.1,.8); comic(19.9,26.9,True); oh(27.7,.5); comic(28.75,32.4,True); triste(32.6); comic(34.5,37.7); suave(37.9,2.5,.7); triste(40.55); tensa(42.45,1.2,.6); comic(43.7,46.85,True)
+    murmullo(0,3.4,.07); sello(.72); coin(.8,.35); put(fx,bell(91,1.0),2.8,.25); papel_(3.75); papel_(4.6); pop(5.2,.3); [tink(6.2+.42*i,.3) for i in range(5)]; creak(6.1,.8,.25,60); creak(7.4,.9,.25,52); put(fx,bell(96,1.2),9.15,.35); pop(9.12,.35)
     [sello(x) for x in (10.72,11.3,11.8)]; papel_(10.95); papel_(11.5); [paso(12.15+.26*i,.2) for i in range(6)]; put(fx,bell(93,1.4),13.8,.3); [pop(14.9+.16*i,.25,420+70*i) for i in range(5)]; [murmullo(15.0,1.6,.07)]
     creak(17.65,.7,.45,48); boom(18.1,.9); crack(18.15,.5); [tink(18.0+.09*i,.35) for i in range(7)]; whoosh(18.7,.4,.2); murmullo(18.7,1.0,.14)
     put(fx,bell(98,1.0),20.85,.3); put(fx,bell(103,1.0),20.95,.25); [paso(20.2+.42*i,.12) for i in range(4)]; thud(22.7,.5,75); coin(23.35,.4); [coin(23.5+.22*i,.2) for i in range(5)]; papel_(25.3,.3,.2); pop(25.9,.3); coin(26.1,.3)

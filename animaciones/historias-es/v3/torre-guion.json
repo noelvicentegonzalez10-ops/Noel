@@ -1,11 +1,96 @@
 [
-{"g":0.1,"t":[["N","This man sold the Eiffel Tower. And it wasn't even his."]]},
-{"g":0.28,"t":[["N","A hundred years ago, he read that the tower was rusting, and fixing it cost a fortune. So he got an idea."]]},
-{"g":0.28,"t":[["N","He made fake government papers, went to the fanciest hotel in Paris, and invited five scrap dealers."]]},
-{"g":0.25,"t":[["N","Then he whispered."],["O","We are tearing it down. Tell nobody."]]},
-{"g":0.3,"t":[["N","One of them believed every word. He paid for seven thousand tons of iron. He even paid a bribe, just to win."]]},
-{"g":0.3,"t":[["N","When he finally understood, the seller was already on a train, with a suitcase full of cash."]]},
-{"g":0.3,"t":[["N","But here is the crazy part. The buyer was so embarrassed, he never told the police."]]},
-{"g":0.3,"t":[["N","So the man opened the newspaper every morning. Nothing. Not one word."]]},
-{"g":0.3,"t":[["N","And that's when he smiled, packed his suitcase, went right back to Paris, and..."]]}
+{
+"g": 0.08,
+"t": [
+[
+"N",
+"This man sold the Eiffel Tower. And it wasn't even his."
+]
+]
+},
+{
+"g": 0.13,
+"t": [
+[
+"N",
+"And you won't believe how he got away with it."
+]
+]
+},
+{
+"g": 0.13,
+"t": [
+[
+"N",
+"A hundred years ago, he read that the tower was rusting, and fixing it cost a fortune. So he got an idea."
+]
+]
+},
+{
+"g": 0.13,
+"t": [
+[
+"N",
+"He made fake government papers, went to the fanciest hotel in Paris, and invited five scrap dealers."
+]
+]
+},
+{
+"g": 0.13,
+"t": [
+[
+"N",
+"Then he whispered."
+],
+[
+"O",
+"We are tearing it down. Tell nobody."
+]
+]
+},
+{
+"g": 0.13,
+"t": [
+[
+"N",
+"One of them believed every word. He paid for seven thousand tons of iron. He even paid a bribe, just to win."
+]
+]
+},
+{
+"g": 0.13,
+"t": [
+[
+"N",
+"When he finally understood, the seller was already on a train, with a suitcase full of cash."
+]
+]
+},
+{
+"g": 0.13,
+"t": [
+[
+"N",
+"But here is the crazy part. The buyer was so embarrassed, he never told the police."
+]
+]
+},
+{
+"g": 0.13,
+"t": [
+[
+"N",
+"So the man opened the newspaper every morning. Nothing. Not one word."
+]
+]
+},
+{
+"g": 0.13,
+"t": [
+[
+"N",
+"And that's when he smiled, packed his suitcase, went right back to Paris, and..."
+]
+]
+}
 ]
