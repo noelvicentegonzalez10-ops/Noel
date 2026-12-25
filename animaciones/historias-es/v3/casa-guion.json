@@ -1,0 +1,95 @@
+[
+ {
+  "g": 0.15,
+  "t": [
+   [
+    "N",
+    "This house costs one dollar. And there is a reason."
+   ]
+  ]
+ },
+ {
+  "g": 0.3,
+  "t": [
+   [
+    "N",
+    "Everybody who buys it runs away on the very first night. This man bought it anyway."
+   ]
+  ]
+ },
+ {
+  "g": 0.35,
+  "t": [
+   [
+    "N",
+    "At three in the morning, the lights went out. The door opened by itself. And a ghost appeared."
+   ],
+   [
+    "G",
+    "Boo!"
+   ]
+  ]
+ },
+ {
+  "g": 0.45,
+  "t": [
+   [
+    "N",
+    "The man looked at him."
+   ],
+   [
+    "F",
+    "Do you pay rent?"
+   ]
+  ]
+ },
+ {
+  "g": 0.35,
+  "t": [
+   [
+    "N",
+    "The next night, the ghost tried harder. He moved all the chairs."
+   ],
+   [
+    "F",
+    "Oh! That looks much better."
+   ]
+  ]
+ },
+ {
+  "g": 0.35,
+  "t": [
+   [
+    "N",
+    "He wrote on the wall. Get out. The man fixed the spelling."
+   ]
+  ]
+ },
+ {
+  "g": 0.35,
+  "t": [
+   [
+    "N",
+    "He screamed all night long. The man snored louder."
+   ]
+  ]
+ },
+ {
+  "g": 0.4,
+  "t": [
+   [
+    "N",
+    "After one week, the ghost had not slept at all. So he packed his little suitcase, walked outside, and put up a sign."
+   ]
+  ]
+ },
+ {
+  "g": 0.4,
+  "t": [
+   [
+    "N",
+    "This house costs one dollar. And there is a reason."
+   ]
+  ]
+ }
+]
