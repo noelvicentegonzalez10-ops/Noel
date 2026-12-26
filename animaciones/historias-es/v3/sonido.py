@@ -160,6 +160,21 @@ elif NOM=='casa':
     uuu(18.3,1.0,.12); [(whoosh(20.55+.32*i,.4,.35),thud(21.05+.32*i,.55,110),creak(21.06+.32*i,.12,.2,140)) for i in range(3)]; boing(22.15,.18); slide(23.32,480,200,.4,.12); [spray(24.3+.215*i) for i in range(7)]; uuu(24.2,1.2,.06,260)
     [spray(26.12+.12*i,.09,.16) for i in range(9)]; coin(27.0,.28); slide(27.2,420,180,.4,.12); [uuu(27.92+.42*i,.6,.17,480+70*(i%2)) for i in range(4)]; [ronq(29.72+.9*i,.62,.5) for i in range(2)]; whoosh(30.5,.6,.35); whoosh(31.2,.5,.3)
     [ronq(31.9+1.25*i,.20) for i in range(2)]; [pop(x,.12) for x in (32.9,33.9)]; pop(34.97,.35); creak(35.2,.2,.2,150); thud(35.65,.35,130); [paso(36.65+.2*i,.12) for i in range(5)]; whoosh(37.95,.3,.35); thud(38.12,.95); crack(38.14,.25); [pop(x,.14) for x in (40.05,40.3)]; ronq(40.95,.3,.6)
+elif NOM=='robot':
+    def tic(a,b_,p=.18,g=.16): [tink(x,g) for x in np.arange(a,b_,p)]; [put(fx,bp(nz(.03)*np.exp(-tt(.03)*150),1500,6000),x,g*1.6) for x in np.arange(a,b_,p)]
+    def pieza(t,g=.5): thud(t,g,230); put(fx,bp(nz(.05)*np.exp(-tt(.05)*110),700,4500),t,g*.8)
+    def servo(t,d=.45,g=.10): creak(t,d,g*2,150); tic(t,t+d,.07,g)
+    def lluviap(t,n=22,d=1.1): [pieza(t+d*rng.random()**1.4,.16+.3*rng.random()) for _ in range(n)]
+    tensa(.05,1.0,.7); comic(1.0,2.6); comic(2.7,4.4); tensa(4.45,1.9,.9); comic(6.4,10.5,True); tensa(10.6,1.25,.6); comic(11.9,14.1,True); comic(14.2,19.0); tensa(19.1,1.4,.6); tensa(20.5,2.4,1.0); [put(mus,bell(m,1.0),21.3+.22*i,.16) for i,m in enumerate((76,75,71,69,65))]
+    fan(23.0,(60,64,67,72),.3); comic(23.7,26.6,True); comic(26.7,31.2); comic(31.3,33.0,True); tensa(33.05,.8,1.0); triste(36.5); comic(35.45,36.4); tensa(37.85,2.4,.9); fan(40.45,(67,72,76,79),.35); comic(41.9,49.1); comic(49.16,53.4,True); tensa(53.55,2.0,.5); fan(55.65,(67,72,76,79),.35)
+    [whoosh(x,.34,.42) for x in (.7,2.2,16.94,18.5,18.86,25.8,34.5,37.1,39.55,40.55,45.0,56.55)]; [whoosh(x,.24,.10) for x in (2.66,4.42,6.36,8.46,10.62,11.87,14.22,19.13,20.52,22.95,28.34,29.55,31.3,33.02,35.45,36.4,41.86,46.88,48.05,49.16,53.55)]
+    servo(.05,.4); thud(1.1,.8,75); whoosh(1.1,.3,.6); lluviap(1.3); servo(3.0,.55); creak(5.0,.7,.4,60); [pop(x,.22) for x in (5.62,5.7)]; creak(8.7,.45,.35,75); creak(8.95,.45,.3,90); thud(9.2,.4,110); tic(9.2,10.6,.12,.18); [creak(10.9+.2*i,.12,.3,170) for i in range(5)]; put(fx,bell(96,1.0),11.75,.25)
+    servo(12.05,.5,.13); pieza(12.55,.3); servo(12.75,.4,.13); pieza(13.24,.8); murmullo(13.1,1.1,.14); aplauso(13.3,.85,.14); servo(16.15,.4); pieza(16.62,.8); boing(16.9,.2); [llanto(18.2,1,.4,.10)]; [thud(x,.4,90) for x in (18.62,18.95)]; murmullo(19.2,1.3,.10); boom(21.25,.35); slide(21.3,260,620,1.2,.12); slide(21.5,620,300,1.2,.08)
+    [paso(23.0+.35*i,.3) for i in range(5)]; put(fx,bell(91,1.0),24.45,.2); slide(26.2,300,700,.3,.10); pieza(26.55,.5); servo(26.75,.4,.13); pieza(27.8,.8); servo(27.95,.35); pop(28.0,.25); slide(28.75,300,700,.35,.10); pieza(29.2,.5); servo(29.6,.45,.13); slide(30.15,300,900,.5,.12); pop(30.6,.3)
+    [pieza(31.5+.14*i,.35) for i in range(10)]; [risa(31.6+.3*i,f,.12) for i,f in enumerate((.8,.9,.8,.95))]; [creak(33.05+.12*i,.1,.35,190+30*i) for i in range(6)]; tic(33.05,33.8,.05,.2); whoosh(33.9,.35,.8); boom(33.96,.8); lluviap(34.1,34,1.3); boing(34.6,.15)
+    servo(35.8,.35); pieza(36.2,.6); pieza(36.72,.7); pieza(36.84,.35); boom(36.75,.3); llanto(37.15,2,.4,.12); creak(38.7,.5,.4,65); tic(39.2,41.6,.13,.2); [creak(39.4+.3*i,.25,.14,70) for i in range(4)]; pop(40.95,.35); boing(40.97,.15)
+    [latido(x,.5) for x in (42.0,42.6)]; creak(42.2,.6,.3,70); put(fx,bp(nz(.7),300,1500)*np.sin(np.pi*tt(.7)/.7),43.12,.35); thud(43.85,.5,100); tic(41.9,46.8,.24,.07); [put(fx,bell(100+3*(i%3),.3),45.5+.11*i,.14) for i in range(11)]; [creak(46.95+.45*i,.3,.3,85) for i in range(3)]; servo(48.1,.4,.13); pieza(48.86,.8)
+    murmullo(49.16,4.3,.12); aplauso(49.3,4.0,.22); [pop(x,.14) for x in (50.0,51.2,52.3)]; servo(53.8,.5,.08); creak(55.6,.3,.4,80); pop(55.72,.4); boing(55.75,.16)
 elif NOM=='torre':
     WT=json.load(open('torre-tiempos.json')); WO=[w for w in WT if w[1]<90]; inv=lambda t: float(np.interp(t,[w[1] for w in WO],[w[0] for w in WO])); T0=[w[0] for w in WT if w[1]>=100]; put0,comic0=put,comic; MAPA=[1]
     def put(b_,x,t,g=1): put0(b_,x,inv(t) if MAPA[0] else t,g)
