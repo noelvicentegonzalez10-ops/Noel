@@ -160,6 +160,26 @@ elif NOM=='casa':
     uuu(18.3,1.0,.12); [(whoosh(20.55+.32*i,.4,.35),thud(21.05+.32*i,.55,110),creak(21.06+.32*i,.12,.2,140)) for i in range(3)]; boing(22.15,.18); slide(23.32,480,200,.4,.12); [spray(24.3+.215*i) for i in range(7)]; uuu(24.2,1.2,.06,260)
     [spray(26.12+.12*i,.09,.16) for i in range(9)]; coin(27.0,.28); slide(27.2,420,180,.4,.12); [uuu(27.92+.42*i,.6,.17,480+70*(i%2)) for i in range(4)]; [ronq(29.72+.9*i,.62,.5) for i in range(2)]; whoosh(30.5,.6,.35); whoosh(31.2,.5,.3)
     [ronq(31.9+1.25*i,.20) for i in range(2)]; [pop(x,.12) for x in (32.9,33.9)]; pop(34.97,.35); creak(35.2,.2,.2,150); thud(35.65,.35,130); [paso(36.65+.2*i,.12) for i in range(5)]; whoosh(37.95,.3,.35); thud(38.12,.95); crack(38.14,.25); [pop(x,.14) for x in (40.05,40.3)]; ronq(40.95,.3,.6)
+elif NOM=='muro':
+    def viento(a,d,g=.05,lo=250,hi=1200): q=tt(d); put(fx,bp(nz(d),lo,hi)*np.sin(np.pi*q/d)**.6*(1+.5*np.sin(q*3.1)),a,g)
+    def lluviaS(a,b_,g=.09): q=tt(b_-a); put(fx,bp(nz(b_-a),1500,8500)*np.minimum(1,q/.3)*np.minimum(1,(b_-a-q)/.25),a,g)
+    def trueno(t,g=.8): q=tt(1.7); put(fx,lp(nz(1.7),210)*np.exp(-q*2.2)*(1+.6*np.sin(q*37)),t,g*2.2); put(fx,bp(nz(.25)*np.exp(-tt(.25)*16),400,7000),t,g*.5)
+    def fuegoS(a,b_,g=.10): q=tt(b_-a); put(fx,lp(nz(b_-a),500)*(1+.6*np.sin(q*31))*np.minimum(1,q/.1)*np.minimum(1,(b_-a-q)/.15),a,g*1.8)
+    [whoosh(x,.34,.4) for x in (3.38,13.62,26.64,34.38,42.64)]; [whoosh(x,.22,.10) for x in (1.5,5.5,7.2,8.5,9.58,11.7,15.6,18.05,19.35,20.66,23.05,28.66,31.3,32.5,36.2,39.5,41.1,44.5,45.5,47.38,49.8,51.12,52.6,53.98,55.9,56.75)]
+    comic(.05,3.4,True); comic(3.55,5.5); tensa(5.6,1.3,.9); comic(7.2,9.5); comic(9.6,13.6,True); tensa(13.8,1.9,.8); comic(15.7,18.0); comic(18.05,20.6,True); comic(20.7,23.0); tensa(24.2,2.4,1.0); tensa(26.9,1.7,.9); tensa(28.7,1.3,1.1); triste(31.3); comic(32.5,34.3,True); fan(34.55,(60,63),.25); comic(35.3,39.4); comic(39.5,41.0,True); fan(41.15,(60,64,67,72),.4); comic(42.9,47.3,True); comic(47.4,51.0,True); comic(51.2,53.9); comic(54.0,57.4,True)
+    [(tink(x,.35),thud(x,.22,220)) for x in (.21,.63,1.05,1.47)]; viento(1.5,1.3,.05); pop(2.76,.25); fan(2.95,(72,76),.2)
+    [paso(3.6+.28*i,.24) for i in range(6)]; slide(5.75,.9,250,1500,.10); boom(6.62,.3); fuegoS(6.6,9.58); [thud(7.25+.25*i,.15,90) for i in range(8)]; pop(9.02,.25)
+    boing(9.7,.12); [thud(x,.18,150) for x in (10.0,10.4)]; put(fx,bell(96,.8),12.8,.12); put(fx,bell(100,.8),13.1,.12)
+    fuegoS(13.8,18.05,.12); boom(13.85,.35); boom(17.35,.25); [thud(13.9+.2*i,.2,85) for i in range(8)]
+    risa(18.1); risa(18.55); risa(19.75); whoosh(19.3,.2,.25); thud(19.52,.7,95); crack(19.52,.25)
+    [put(fx,np.sin(2*np.pi*4300*tt(.05))*np.sin(np.pi*tt(.05)/.05)*(1+np.sin(2*np.pi*60*tt(.05))),x,.03) for x in np.arange(20.75,24.0,.19)]; creak(22.3,.45,.12,180)
+    for x in (23.15,33.0): put(fx,lp(nz(.7),380)*np.sin(np.pi*tt(.7)/.7)*(1+.9*np.sin(2*np.pi*27*tt(.7))),x,.5)
+    lluviaS(24.1,34.45); viento(24.1,10.3,.13,180,1000); trueno(24.62,.5); trueno(25.52,.55); trueno(26.12,.9); trueno(27.25,.5); trueno(33.0,.4); [viento(x,.9,.12,400,2400) for x in (26.8,27.7,28.7,29.4)]
+    thud(27.3,.6,70); [(thud(x,.35,80),tink(x+.03,.12)) for x in np.arange(28.7,29.95,.14)]; creak(29.2,.8,.4,70); whoosh(29.95,.32,.5); boom(30.27,1.0); thud(30.27,1.0,55); [(crack(30.3+.07*i,.25*(1-i/12)),thud(30.33+.08*i,.3*(1-i/12),120+20*i)) for i in range(10)]; put(fx,lp(nz(.4),500)*np.exp(-tt(.4)*9),31.0,.5); llanto(31.45,3,.35,.13)
+    pop(34.8,.3,300); [put(fx,bp(nz(.09)*np.exp(-tt(.09)*30),1800,9000),x,.16) for x in (35.4,36.25,36.6)]; put(fx,bp(nz(.4),900,5000)*np.sin(np.pi*tt(.4)/.4),38.2,.13); thud(38.62,.3,190)
+    [(put(fx,bp(nz(.1)*np.exp(-tt(.1)*28),2200,9500),x,.24),tink(x,.08)) for x in (39.95,40.15,40.35,40.55,40.75,40.92)]; pop(41.12,.35); [put(fx,bell(b,.7),x,.14) for x,b in ((41.45,91),(41.75,96))]; viento(42.0,.6,.12,500,3000)
+    viento(44.5,1.0,.13,300,2200); [thud(x,.4,85) for x in (45.12,45.2)]; [pop(45.5+.16*i,.2) for i in range(4)]; slide(45.6,1.1,500,1300,.07); pop(48.62,.35); tink(48.62,.35); [thud(49.98+.571*i,.45,95) for i in range(2)]; creak(50.0,.5,.10,140)
+    [put(fx,np.sin(2*np.pi*np.cumsum((3000+900*np.sin(2*np.pi*13*tt(.18))))/SR)*np.sin(np.pi*tt(.18)/.18),x,.035) for x in (51.2,51.5,52.4,53.2,54.1)]; [(thud(x,.65,150),tink(x,.08)) for x in (54.74,54.95,55.16)]; creak(55.35,.45,.4,90); fan(56.78,(67,72),.3); pop(57.0,.2)
 elif NOM=='emu':
     def emu_(t,g=.4,f=62,d=.5):   # tamborileo grave del emu
         q=tt(d); put(fx,np.sin(2*np.pi*f*q)*np.maximum(0,np.sin(2*np.pi*9*q))**.6*np.sin(np.pi*q/d)**.5,t,g); put(fx,np.sin(2*np.pi*f*3.1*q)*np.maximum(0,np.sin(2*np.pi*9*q))**.6*np.sin(np.pi*q/d)**.5,t,g*.3)
