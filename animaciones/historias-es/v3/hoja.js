@@ -1,0 +1,4 @@
+window.NECESITA = ['hotel', 'cielo:taberna', 'cielo:dia']; window.SUAVE = 0;
+window.HISTORIA = E => { const { def, person, mundo, fondo, monta } = E, { orb } = COMUN(E);
+ const L = [['lustig', 'chulo'], ['chatarra', 'sorpresa'], ['gendarme', 'enfado'], ['otis', 'contento'], ['hachero', 'miedo'], ['mayor', 'sospecha'], ['woman', 'feliz'], ['abuela', 'aburrido'], ['old', 'triste'], ['neighbor', 'carcajada'], ['king', 'grita'], ['joven', 'decidido']];
+ monta([{ b: 99, draw: t => { fondo('#2a0a10', '#2a0a10'); mundo('hotel', {}); const i = Math.floor(t); [0, 1].forEach(j => { const [k, c] = L[(i * 2 + j) % 12]; person(k, def({ front: 1 - (i % 2 && j ? 1 : 0), cara: c, look: [j ? -5 : 5, 0] }), { x: j ? .5 : -.5, z: .1, flip: j && i % 2 ? -1 : 1, armF: j ? [262, 430] : [214, 640], bendF: 1 }); }); } }], [orb(0, 99, 0, [0, 1.35, 0], 4.2, 4.2, 0, 0, 0, 0)]); };
