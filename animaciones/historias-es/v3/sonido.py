@@ -161,6 +161,9 @@ elif NOM=='casa':
     [spray(26.12+.12*i,.09,.16) for i in range(9)]; coin(27.0,.28); slide(27.2,420,180,.4,.12); [uuu(27.92+.42*i,.6,.17,480+70*(i%2)) for i in range(4)]; [ronq(29.72+.9*i,.62,.5) for i in range(2)]; whoosh(30.5,.6,.35); whoosh(31.2,.5,.3)
     [ronq(31.9+1.25*i,.20) for i in range(2)]; [pop(x,.12) for x in (32.9,33.9)]; pop(34.97,.35); creak(35.2,.2,.2,150); thud(35.65,.35,130); [paso(36.65+.2*i,.12) for i in range(5)]; whoosh(37.95,.3,.35); thud(38.12,.95); crack(38.14,.25); [pop(x,.14) for x in (40.05,40.3)]; ronq(40.95,.3,.6)
 elif NOM=='robot':
+    WT=json.load(open('robot-tiempos.json')); inv=lambda t: float(np.interp(t,[w[1] for w in WT],[w[0] for w in WT])); put0,comic0=put,comic; MAPA=[1]
+    def put(b_,x,t,g=1): put0(b_,x,inv(t) if MAPA[0] else t,g)
+    def comic(a,b_,m=False): MAPA[0]=0; comic0(inv(a),inv(b_),m); MAPA[0]=1
     def tic(a,b_,p=.18,g=.16): [tink(x,g) for x in np.arange(a,b_,p)]; [put(fx,bp(nz(.03)*np.exp(-tt(.03)*150),1500,6000),x,g*1.6) for x in np.arange(a,b_,p)]
     def pieza(t,g=.5): thud(t,g,230); put(fx,bp(nz(.05)*np.exp(-tt(.05)*110),700,4500),t,g*.8)
     def servo(t,d=.45,g=.10): creak(t,d,g*2,150); tic(t,t+d,.07,g)

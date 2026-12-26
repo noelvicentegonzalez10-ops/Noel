@@ -1,7 +1,7 @@
 """Narracion de una voz, parrafo a parrafo sin trocear, con tiempos por palabra. uso: voz_seguida.py <modelos kokoro> <historia> <voz> <velocidad> <salida.wav>"""
 import json,sys,re,numpy as np,soundfile as sf,onnxruntime as ort
 from kokoro_onnx import Kokoro
-M,nom,vn,sp,O=sys.argv[1:6]; sp=float(sp); s=ort.InferenceSession(M+'/kd.onnx'); k=Kokoro(M+'/k.onnx',M+'/voices.bin'); tk=k.tokenizer; R=24000; V=k.get_voice_style(vn); G=json.load(open(nom+'-guion.json'))
+M,nom,vn,sp,O=sys.argv[1:6]; sp=float(sp); s=ort.InferenceSession(M+'/kd.onnx'); k=Kokoro(M+'/k.onnx',M+'/voices.bin'); tk=k.tokenizer; R=24000; mez=[q.split(':') for q in vn.split('+')]; V=sum(k.get_voice_style(q[0])*float(q[1] if len(q)>1 else 1) for q in mez); import os; AG=float(os.environ.get('AGUDO',1)); sp/=AG; G=json.load(open(nom+'-guion.json'))
 def ed(a,b):
     p=list(range(len(b)+1))
     for i,x in enumerate(a,1):
@@ -53,6 +53,11 @@ for L in G:
         ws.append([w,round(max(.02,c[x+1]+o),3),round(c[min(y2+1,len(c)-1)]+o,3),q])
     a=a[lo:hi].copy(); a[:480]*=np.linspace(0,1,480); a[-1900:]*=np.linspace(1,0,1900)**1.5; out.append(a); t+=len(a)/R
     J.append(dict(s=ws[0][1],e=ws[-1][2],w=ws)); n=int(L['g']*R); out.append(np.zeros(n,np.float32)); t+=n/R
-x=np.concatenate(out); sf.write(O,x,R)
+x=np.concatenate(out)
+if AG!=1:
+    from scipy.signal import resample_poly
+    x=resample_poly(x,1000,round(1000*AG)).astype(np.float32); q=lambda v:round(v/AG,3)
+    for l in J: l['s']=q(l['s']); l['e']=q(l['e']); l['w']=[[a,q(b),q(c),d] for a,b,c,d in l['w']]
+sf.write(O,x,R)
 if len(sys.argv)<7: json.dump(dict(dur=round(len(x)/R,3),lines=J),open(nom+'.json','w'),ensure_ascii=False)
 print(nom,vn,len(x)/R); [print(' '.join(f"{w}@{a:.2f}" for w,a,b,_ in q['w'])) for q in J]
